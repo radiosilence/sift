@@ -528,14 +528,21 @@ jobs:
     timeout-minutes: 30
     needs: [changes, checks, build, macos-release]
     if: ${{ !cancelled() && needs.changes.result == 'success' && needs.checks.result == 'success' && needs.build.result == 'success' && needs.macos-release.result == 'success' && github.event_name != 'pull_request' && needs.changes.outputs.release == 'true' }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # stable
         with:
           toolchain: stable
+      # A short-lived token from crates.io's trusted publishing, exchanged for
+      # this workflow's OIDC identity, so no registry secret is kept.
+      - id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - name: Publish
         env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
           VERSION: ${{ needs.changes.outputs.version }}
         run: |
           if curl -sf https://index.crates.io/si/ft/sift-music | grep -q "\"vers\":\"${VERSION}\""; then
