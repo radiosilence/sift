@@ -66,7 +66,7 @@ beets is the reference: the match weights, query syntax, config keys and
 path templates follow it, and its distance tests are ported. sift exists
 for the places beets does not fit.
 
-- **It is a library first.** koan and slsk-mcp file downloads by calling
+- **It is a library first.** koan and séanced file downloads by calling
   sift as a Rust dependency, and expose its commands over GraphQL and MCP.
   From a Rust service, beets is a subprocess: a Python environment and its
   plugins installed beside every deployment, and output to parse.

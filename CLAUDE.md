@@ -1,6 +1,6 @@
 # sift
 
-Music tagger and library organiser, published to crates.io as `sift-music`. koan and slsk-mcp depend on the library.
+Music tagger and library organiser, published to crates.io as `sift-music`. koan and séanced depend on the library.
 
 ## Git
 
