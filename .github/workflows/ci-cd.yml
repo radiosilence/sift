@@ -527,7 +527,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: [changes, checks, build]
-    if: ${{ !cancelled() && needs.changes.result == 'success' && needs.checks.result == 'success' && needs.build.result == 'success' && needs.macos-release.result == 'success' && github.event_name != 'pull_request' && needs.changes.outputs.release == 'true' }}
+    if: ${{ !cancelled() && needs.changes.result == 'success' && needs.checks.result == 'success' && needs.build.result == 'success' && github.event_name != 'pull_request' && needs.changes.outputs.release == 'true' }}
     permissions:
       contents: read
       id-token: write
