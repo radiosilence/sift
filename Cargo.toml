@@ -23,6 +23,7 @@ required-features = ["tagger"]
 [features]
 default = ["tagger"]
 tagger = [
+    "dep:mimalloc",
     "dep:anyhow",
     "dep:bytes",
     "dep:clap",
@@ -47,6 +48,7 @@ tagger = [
     "dep:tracing-subscriber",
     "dep:unicode-normalization",
 ]
+mimalloc = ["dep:mimalloc"]
 
 [dependencies]
 anyhow = { version = "1.0.104", optional = true }
@@ -74,6 +76,7 @@ tracing = { version = "0.1.44", optional = true }
 # Only the binary installs a subscriber; library callers bring their own.
 tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std", "ansi"], optional = true }
 unicode-normalization = { version = "0.1.26", optional = true }
+mimalloc = { version = "0.1.52", optional = true }
 
 [dev-dependencies]
 proptest = "1.12.0"
