@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.1
+
+### Changed
+
+- **mimalloc is the global allocator.** It is faster than musl's allocator under concurrent load and returns freed memory to the system.
+
+### Internal
+
+- **Releases publish to crates.io through trusted publishing.** The publish job exchanges its OIDC identity for a short-lived crates.io token, so no registry credential is stored in the repository.
+- **séanced's name.** The documentation names séanced, slsk-mcp's new name, and links its repository at radiosilence/seanced.
+
 ## 0.14.0
 
 ### Changed
