@@ -3086,7 +3086,7 @@ mod tests {
         );
         assert!(unavailable.is_some());
         assert!(
-            log.contains("discogs used because musicbrainz was unavailable"),
+            log.contains("musicbrainz unavailable") && log.contains("using discogs' matches"),
             "{log}"
         );
     }
@@ -3103,17 +3103,48 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn files_naming_their_musicbrainz_release_wait_for_it() {
-        let importer = musicbrainz_down(vec![(200, "", r#"{"results":[{"id":1}]}"#)]).await;
+    async fn files_naming_their_musicbrainz_release_match_on_discogs_through_an_outage() {
+        let importer = musicbrainz_down(vec![
+            (200, "", r#"{"results":[{"id":1811056}]}"#),
+            (
+                200,
+                "",
+                r#"{"title": "Geogaddi",
+                    "artists": [{"name": "Boards of Canada", "join": ""}],
+                    "tracklist": [
+                        {"position": "A1", "type_": "track", "title": "Ready Lets Go", "duration": "0:59"},
+                        {"position": "A2", "type_": "track", "title": "Music Is Math", "duration": "5:21"}
+                    ]}"#,
+            ),
+        ])
+        .await;
         let mut tracks = geogaddi();
         for t in &mut tracks {
             t.mb_album_id = Some("6f5e0b1c-1f1a-4d0e-9a8e-2a3c4b5d6e7f".into());
         }
-        let err = importer
+        let (matches, unavailable) = importer
             .candidates(Path::new("a"), &tracks, &mut String::new())
             .await
-            .unwrap_err();
-        assert!(matches!(err, ImportError::MusicBrainz(_)), "{err}");
+            .unwrap();
+        assert_eq!(matches[0].release.id, "discogs:1811056");
+        assert!(unavailable.is_some());
+    }
+
+    #[test]
+    fn musicbrainz_wins_a_near_tie_and_discogs_a_clear_lead() {
+        let release = |id: &str| -> Release {
+            serde_json::from_str(&format!(r#"{{"id": "{id}", "title": "Geogaddi"}}"#)).unwrap()
+        };
+        let at = |id: &str, distance: f64| Match {
+            distance,
+            ..matching::score(&geogaddi(), &release(id))
+        };
+        let mut near = [at("discogs:1", 0.020), at("mb", 0.025)];
+        near.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+        assert_eq!(near[0].release.id, "mb");
+        let mut clear = [at("mb", 0.100), at("discogs:1", 0.020)];
+        clear.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+        assert_eq!(clear[0].release.id, "discogs:1");
     }
 
     #[test]
