@@ -1,5 +1,5 @@
-//! Discogs, over its JSON web service — consulted when MusicBrainz has no
-//! strong match.
+//! Discogs, over its JSON web service — searched beside MusicBrainz for
+//! every import, the two competing on distance.
 //!
 //! Discogs releases are mapped into the same [`Release`] shape MusicBrainz
 //! releases use, so matching, tagging and filing do not need to know which
