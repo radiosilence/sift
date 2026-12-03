@@ -189,6 +189,22 @@ pub fn source_of(id: &str) -> Source {
     }
 }
 
+/// How long an import waits on Discogs before going on without it: its
+/// search and five lookups take about six seconds at its rate limit.
+const DISCOGS_WAIT: std::time::Duration = std::time::Duration::from_secs(20);
+
+/// How much closer a Discogs release must be to rank above a MusicBrainz
+/// one: MusicBrainz's carry recording and artist ids, so they win a near tie.
+const DISCOGS_HANDICAP: f64 = 0.01;
+
+/// A candidate's place in the ranking, lowest first.
+fn rank(m: &Match) -> f64 {
+    match source_of(&m.release.id) {
+        Source::MusicBrainz => m.distance,
+        Source::Discogs => m.distance + DISCOGS_HANDICAP,
+    }
+}
+
 /// The release the files say they come from, as an id
 /// [`Importer::release`] takes. beets' discogs plugin writes the Discogs
 /// number into the MusicBrainz album id, which no MusicBrainz id is, so a
@@ -912,7 +928,7 @@ impl Importer {
             );
         }
 
-        let (mut matches, musicbrainz_unavailable) = match release_id {
+        let (matches, musicbrainz_unavailable) = match release_id {
             Some(id) => {
                 crate::progress::report(crate::progress::Stage::AskingMusicBrainz);
                 (
@@ -922,10 +938,9 @@ impl Importer {
             }
             None => self.candidates(dir, &tracks, &mut log).await?,
         };
-        matches.sort_by(|a, b| a.distance.total_cmp(&b.distance));
         let Some(best) = matches.first() else {
             return Ok(Outcome::Review {
-                reason: "no candidates found on MusicBrainz".into(),
+                reason: "no candidates found".into(),
                 candidates: Vec::new(),
                 log,
                 musicbrainz_unavailable,
@@ -946,7 +961,9 @@ impl Importer {
         {
             let reason = match &musicbrainz_unavailable {
                 Some(e) => {
-                    format!("{reason}; Discogs searched because MusicBrainz was unavailable ({e})")
+                    format!(
+                        "{reason}; only Discogs' releases compared because MusicBrainz was unavailable ({e})"
+                    )
                 }
                 None => reason,
             };
@@ -1050,13 +1067,12 @@ impl Importer {
     /// choice rather than apply it.
     pub async fn rematch(&self, dir: &Path) -> Result<Rematch, ImportError> {
         let (tracks, _) = one_copy_each(read_dir(dir).await?);
-        let (mut matches, _) = self.candidates(dir, &tracks, &mut String::new()).await?;
-        matches.sort_by(|a, b| a.distance.total_cmp(&b.distance));
+        let (matches, _) = self.candidates(dir, &tracks, &mut String::new()).await?;
         Ok(Rematch {
             best: matches.first().map(|m| comparison(&tracks, m)),
             review: match matches.first() {
                 Some(m) => self.review_reason(m),
-                None => Some("no candidates found on MusicBrainz".into()),
+                None => Some("no candidates found".into()),
             },
             candidates: matches.iter().take(5).map(Candidate::from).collect(),
         })
@@ -1172,11 +1188,15 @@ impl Importer {
         }
     }
 
-    /// Releases the files might be, scored: MusicBrainz's, with Discogs'
-    /// beside them when MusicBrainz found nothing strong. When MusicBrainz is
-    /// unavailable, Discogs is searched in its place and the error comes
-    /// back beside its matches; only when Discogs has nothing either is the
-    /// error returned, for the import to be put off.
+    /// Releases the files might be, scored and ranked closest first:
+    /// MusicBrainz's and Discogs' searched together, so the two compete on
+    /// distance. On a near tie MusicBrainz leads, since its releases carry
+    /// recording and artist ids a Discogs release lacks. Discogs is given
+    /// [`DISCOGS_WAIT`] and left out if it takes longer, so its outage holds
+    /// nothing up. When MusicBrainz is unavailable, the import goes ahead
+    /// only on a Discogs match strong enough to apply; anything less is
+    /// better decided once MusicBrainz answers, so the error is returned for
+    /// the import to be put off.
     async fn candidates(
         &self,
         dir: &Path,
@@ -1184,68 +1204,87 @@ impl Importer {
         log: &mut String,
     ) -> Result<(Vec<Match>, Option<String>), ImportError> {
         let (artist, album) = self.query_terms(dir, tracks);
-        let (mut matches, unavailable) = match self
-            .musicbrainz_candidates(tracks, &artist, &album, log)
-            .await
-        {
-            Ok(matches) => (matches, None),
-            // Not for files that name their MusicBrainz release: that is
-            // the answer, and it is worth waiting for.
-            Err(e @ ImportError::MusicBrainz(_))
-                if e.is_transient()
-                    && self.discogs.is_some()
-                    && self
-                        .tagged_release(tracks)
-                        .is_none_or(|id| source_of(&id) != Source::MusicBrainz) =>
-            {
-                let _ = writeln!(
-                    log,
-                    "musicbrainz unavailable ({e}); searching discogs in its place"
-                );
-                (Vec::new(), Some(e))
+        let mut discogs_log = String::new();
+        if self.discogs.is_some() {
+            crate::progress::report(crate::progress::Stage::AskingDiscogs);
+        }
+        let (musicbrainz, discogs) = tokio::join!(
+            self.musicbrainz_candidates(tracks, &artist, &album, log),
+            tokio::time::timeout(
+                DISCOGS_WAIT,
+                self.discogs_candidates(tracks, &artist, &album, &mut discogs_log),
+            ),
+        );
+        log.push_str(&discogs_log);
+        let mut matches = discogs.unwrap_or_else(|_| {
+            let _ = writeln!(
+                log,
+                "discogs took longer than {} s; left out",
+                DISCOGS_WAIT.as_secs()
+            );
+            Vec::new()
+        });
+        let unavailable = match musicbrainz {
+            Ok(found) => {
+                for m in found {
+                    if !matches.iter().any(|d| d.release.id == m.release.id) {
+                        matches.push(m);
+                    }
+                }
+                None
+            }
+            Err(e @ ImportError::MusicBrainz(_)) if e.is_transient() => {
+                matches.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+                if !matches
+                    .first()
+                    .is_some_and(|m| self.review_reason(m).is_none())
+                {
+                    let _ = writeln!(
+                        log,
+                        "musicbrainz unavailable ({e}) and discogs has no strong match; waiting for musicbrainz"
+                    );
+                    return Err(e);
+                }
+                let _ = writeln!(log, "musicbrainz unavailable ({e}); using discogs' match");
+                Some(e.to_string())
             }
             Err(e) => return Err(e),
         };
+        matches.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+        Ok((matches, unavailable))
+    }
 
-        // MusicBrainz found nothing worth applying on its own: ask Discogs
-        // for the same artist and album, and let the two compete on distance.
-        let best = matches
-            .iter()
-            .map(|m| m.distance)
-            .fold(f64::INFINITY, f64::min);
-        if let Some(discogs) = &self.discogs
-            && best > self.cfg.strong_threshold
-        {
-            let _ = writeln!(log, "searching discogs for {artist:?} — {album:?}");
-            crate::progress::report(crate::progress::Stage::AskingDiscogs);
-            match discogs.search(&artist, &album).await {
-                Ok(ids) => {
-                    let index_tracks = self.cfg.discogs.as_ref().is_some_and(|d| d.index_tracks);
-                    for id in ids.into_iter().take(5) {
-                        match discogs.release(id, index_tracks).await {
-                            Ok(r) => matches.push(matching::score(tracks, &r)),
-                            Err(e) => {
-                                let _ = writeln!(log, "discogs release {id}: {e}");
-                            }
-                        }
-                    }
-                }
+    /// Discogs' releases for the artist and album, scored; none when Discogs
+    /// is off or fails, which is logged and left at that.
+    async fn discogs_candidates(
+        &self,
+        tracks: &[Track],
+        artist: &str,
+        album: &str,
+        log: &mut String,
+    ) -> Vec<Match> {
+        let Some(discogs) = &self.discogs else {
+            return Vec::new();
+        };
+        let _ = writeln!(log, "searching discogs for {artist:?} — {album:?}");
+        let ids = match discogs.search(artist, album).await {
+            Ok(ids) => ids,
+            Err(e) => {
+                let _ = writeln!(log, "discogs search failed: {e}");
+                return Vec::new();
+            }
+        };
+        let index_tracks = self.cfg.discogs.as_ref().is_some_and(|d| d.index_tracks);
+        let mut matches = Vec::new();
+        for id in ids.into_iter().take(5) {
+            match discogs.release(id, index_tracks).await {
+                Ok(r) => matches.push(matching::score(tracks, &r)),
                 Err(e) => {
-                    let _ = writeln!(log, "discogs search failed: {e}");
+                    let _ = writeln!(log, "discogs release {id}: {e}");
                 }
             }
         }
-        match unavailable {
-            Some(e) if matches.is_empty() => {
-                let _ = writeln!(log, "discogs had nothing either; waiting for musicbrainz");
-                Err(e)
-            }
-            Some(e) => {
-                let _ = writeln!(log, "discogs used because musicbrainz was unavailable");
-                Ok((matches, Some(e.to_string())))
-            }
-            None => Ok((matches, None)),
-        }
+        matches
     }
 
     /// MusicBrainz's candidates: the release the files name, a search by
@@ -3080,7 +3119,7 @@ mod tests {
         );
         assert!(unavailable.is_some());
         assert!(
-            log.contains("discogs used because musicbrainz was unavailable"),
+            log.contains("musicbrainz unavailable") && log.contains("using discogs' match"),
             "{log}"
         );
     }
@@ -3097,17 +3136,72 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn files_naming_their_musicbrainz_release_wait_for_it() {
-        let importer = musicbrainz_down(vec![(200, "", r#"{"results":[{"id":1}]}"#)]).await;
+    async fn a_weak_discogs_match_waits_for_musicbrainz() {
+        let importer = musicbrainz_down(vec![
+            (200, "", r#"{"results":[{"id":1}]}"#),
+            (
+                200,
+                "",
+                r#"{"title": "Music Has the Right to Children",
+                    "artists": [{"name": "Boards of Canada", "join": ""}],
+                    "tracklist": [
+                        {"position": "A1", "type_": "track", "title": "Wildlife Analysis", "duration": "1:17"}
+                    ]}"#,
+            ),
+        ])
+        .await;
+        let mut log = String::new();
+        let err = importer
+            .candidates(Path::new("a"), &geogaddi(), &mut log)
+            .await
+            .unwrap_err();
+        assert!(err.is_transient(), "{err}");
+        assert!(log.contains("waiting for musicbrainz"), "{log}");
+    }
+
+    #[tokio::test]
+    async fn files_naming_their_musicbrainz_release_match_on_discogs_through_an_outage() {
+        let importer = musicbrainz_down(vec![
+            (200, "", r#"{"results":[{"id":1811056}]}"#),
+            (
+                200,
+                "",
+                r#"{"title": "Geogaddi",
+                    "artists": [{"name": "Boards of Canada", "join": ""}],
+                    "tracklist": [
+                        {"position": "A1", "type_": "track", "title": "Ready Lets Go", "duration": "0:59"},
+                        {"position": "A2", "type_": "track", "title": "Music Is Math", "duration": "5:21"}
+                    ]}"#,
+            ),
+        ])
+        .await;
         let mut tracks = geogaddi();
         for t in &mut tracks {
             t.mb_album_id = Some("6f5e0b1c-1f1a-4d0e-9a8e-2a3c4b5d6e7f".into());
         }
-        let err = importer
+        let (matches, unavailable) = importer
             .candidates(Path::new("a"), &tracks, &mut String::new())
             .await
-            .unwrap_err();
-        assert!(matches!(err, ImportError::MusicBrainz(_)), "{err}");
+            .unwrap();
+        assert_eq!(matches[0].release.id, "discogs:1811056");
+        assert!(unavailable.is_some());
+    }
+
+    #[test]
+    fn musicbrainz_wins_a_near_tie_and_discogs_a_clear_lead() {
+        let release = |id: &str| -> Release {
+            serde_json::from_str(&format!(r#"{{"id": "{id}", "title": "Geogaddi"}}"#)).unwrap()
+        };
+        let at = |id: &str, distance: f64| Match {
+            distance,
+            ..matching::score(&geogaddi(), &release(id))
+        };
+        let mut near = [at("discogs:1", 0.020), at("mb", 0.025)];
+        near.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+        assert_eq!(near[0].release.id, "mb");
+        let mut clear = [at("mb", 0.100), at("discogs:1", 0.020)];
+        clear.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+        assert_eq!(clear[0].release.id, "discogs:1");
     }
 
     #[test]

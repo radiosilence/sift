@@ -124,9 +124,13 @@ under the same relative name, its `include:` list kept, only the keys sift
 reads, and path templates translated to fb2k syntax. Comments are not
 carried over, and it refuses to overwrite any file already there.
 
-Discogs is consulted as a second source, as beets' `discogs` plugin does,
-when MusicBrainz has no match under `match.strong_rec_thresh` and the
-`plugins` list includes `discogs`. It needs a personal access token, from
+With `discogs` in the `plugins` list, Discogs is searched beside MusicBrainz
+for every import and the two compete on distance. A MusicBrainz release wins
+a near tie, since it carries recording and artist ids a Discogs release
+lacks. Discogs is given 20 seconds and left out after that, so its outage
+holds nothing up. While MusicBrainz is unavailable, an import goes ahead on
+a Discogs match strong enough to apply, even for files that name a
+MusicBrainz release; with anything weaker it waits for MusicBrainz. It needs a personal access token, from
 `discogs.user_token` or the `DISCOGS_TOKEN` environment variable, generated
 at <https://www.discogs.com/settings/developers>; `discogs.index_tracks`
 (default off) prefixes a medley's sub-tracks with the enclosing index
