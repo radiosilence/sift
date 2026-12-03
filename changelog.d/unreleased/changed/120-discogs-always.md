@@ -1,0 +1,1 @@
+- **Discogs is searched beside MusicBrainz for every import.** The two compete on distance, MusicBrainz winning a near tie for its recording and artist ids, and a MusicBrainz outage no longer holds up files that name a MusicBrainz release when Discogs has a match.
