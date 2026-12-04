@@ -317,6 +317,9 @@ new job under that output's `if:`, and add the job to `Checks`'s `needs`.
 `just release patch|minor|major` opens a release pull request with the
 version bumped and the changelog written; the Release workflow does the same
 from GitHub. Merging it publishes `sift-music` to crates.io, then the GitHub
-release with the binaries, then the Homebrew formula. CI creates the tag;
+release with the Linux binaries, then the notarised macOS binary once its
+slower build finishes, then the Homebrew formula. CI creates the tag;
 tags are never pushed by hand. If a publish fails, running CI on main by hand
-retries whatever is not yet released.
+retries whatever is not yet released. A macOS build that fails after the
+release is out is retried by re-running the release run's failed jobs
+(`gh run rerun <id> --failed`).
