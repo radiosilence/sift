@@ -1104,7 +1104,7 @@ impl Importer {
                 )
             })
             .collect();
-        let planned = self.destinations(&tracks, &entries, Some(&release), true);
+        let planned = self.destinations(&tracks, &entries, Some(&release), true, false);
         // A refused plan still shows each file's changes, and the path each
         // would take where one could be made, so the clash can be fixed.
         let mut listings = paths::Listings::default();
@@ -1504,19 +1504,56 @@ impl Importer {
     /// Where each `(file, tags)` would be filed, refused if two would land
     /// on one path. In place, a file whose destination is itself is not
     /// occupying it: it is the file being retagged.
+    ///
+    /// Where the album's folder already holds another release (a second
+    /// recording of a work, filed under its composer by a template with no
+    /// year), the album goes beside it as "Album (1959)", else "Album (2)",
+    /// "Album (3)"… unless `replacing`, which sets that folder aside instead.
     fn destinations(
         &self,
         tracks: &[Track],
         entries: &[(usize, Tags)],
         release: Option<&Release>,
         in_place: bool,
+        replacing: bool,
     ) -> Result<Vec<Destination>, ImportError> {
+        let mut listings = paths::Listings::default();
+        let mut tos = entries
+            .iter()
+            .map(|(l, tags)| self.destination(&tracks[*l], tags, release, &mut listings))
+            .collect::<Result<Vec<PathBuf>, _>>()?;
+        if !replacing
+            && let Some(release) = release
+            && let Some(dir) = album_dir(&tos)
+        {
+            let sources: Vec<&Path> = tracks.iter().map(|t| t.path.as_path()).collect();
+            let other = |d: &Path| holds_other_release(d, &release.id, &sources);
+            if dir != self.cfg.directory && other(&dir) {
+                let tags = &entries[0].1;
+                let date = if self.cfg.original_date {
+                    tags.original_date.as_deref().or(tags.date.as_deref())
+                } else {
+                    tags.date.as_deref()
+                };
+                let year = paths::year(date).map(|y| format!(" ({y})"));
+                let name = dir.file_name().unwrap_or_default().to_string_lossy();
+                let free = year
+                    .into_iter()
+                    .chain((2..).map(|n| format!(" ({n})")))
+                    .map(|suffix| dir.with_file_name(format!("{name}{suffix}")))
+                    .find(|d| !d.exists() || !other(d))
+                    .expect("an unbounded run of names");
+                for to in &mut tos {
+                    if let Ok(rest) = to.strip_prefix(&dir) {
+                        *to = free.join(rest);
+                    }
+                }
+            }
+        }
         let mut plan = Vec::with_capacity(entries.len());
         let mut claimed = std::collections::HashMap::new();
-        let mut listings = paths::Listings::default();
-        for (l, tags) in entries {
+        for ((l, tags), to) in entries.iter().zip(tos) {
             let local = &tracks[*l];
-            let to = self.destination(local, tags, release, &mut listings)?;
             if let Some(other) = claimed.insert(paths::collision_key(&to), *l) {
                 return Err(ImportError::Conflict(format!(
                     "{} and {} would both be filed as {}",
@@ -1549,7 +1586,8 @@ impl Importer {
         log: &mut String,
     ) -> Result<PathBuf, ImportError> {
         let in_place = matches!(filing, Filing::InPlace);
-        let plan = self.destinations(tracks, entries, release, in_place)?;
+        let replacing = matches!(filing, Filing::Replacing(_));
+        let plan = self.destinations(tracks, entries, release, in_place, replacing)?;
         // Every destination already there, each the same recording as its
         // source, is this album filed once before: a repeated import (a
         // retry, a second request queued behind the first) succeeds and
@@ -2716,6 +2754,33 @@ async fn read_dir(dir: &Path) -> Result<Vec<Track>, ImportError> {
     })
     .await
     .expect("reader panicked")
+}
+
+/// The folder every destination shares: the album's own, under a template
+/// that gives each album one.
+fn album_dir(tos: &[PathBuf]) -> Option<PathBuf> {
+    let mut dir = tos.first()?.parent()?.to_path_buf();
+    while !tos.iter().all(|t| t.starts_with(&dir)) {
+        dir = dir.parent()?.to_path_buf();
+    }
+    Some(dir)
+}
+
+/// Whether `dir` holds a release other than `release_id`, as the first of
+/// its files (other than `sources`, the album being filed) to name one says.
+/// Files naming no release prove nothing.
+fn holds_other_release(dir: &Path, release_id: &str, sources: &[&Path]) -> bool {
+    let mut files = walk(dir);
+    files.sort();
+    files
+        .iter()
+        .filter(|f| !sources.iter().any(|s| same_file(s, f)))
+        .filter_map(|f| meta::read(f).ok())
+        .find_map(|t| {
+            t.mb_album_id
+                .or_else(|| t.discogs_album_id.map(|d| format!("discogs:{d}")))
+        })
+        .is_some_and(|id| id != release_id)
 }
 
 fn walk(dir: &Path) -> Vec<PathBuf> {
