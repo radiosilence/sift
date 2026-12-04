@@ -181,6 +181,26 @@ instead of disambiguated.
   of `enrich`): from the release when MusicBrainz has it, otherwise by
   splitting the credit only where every part is an artist the library
   already holds, since "&", "," and " x " also occur inside band names.
+- **Classical releases are credited by their relationships.** MusicBrainz
+  credits a classical release as its sleeve does ("Dvořák; Royal
+  Philharmonic Orchestra, Antal Doráti") and each track to the composer, so
+  taken as they stand every recording of a work files under a different
+  album artist and no track names who plays it. For a classical release,
+  `albumartist` is the composer the release's credit names first, by the
+  composer's own MusicBrainz name rather than as credited, so every Dvořák
+  album files under "Antonín Dvořák"; `ALBUMARTISTS` lists every composer on
+  it. `artist` is the recording's performers, soloists first, then
+  orchestras, ensembles and choirs, then the conductor; with no performer
+  relationships, the release's credit without its composers. `COMPOSER` and
+  `CONDUCTOR` are written per track. A release counts as classical when its
+  recordings perform works with composers and a composer is credited on it
+  without performing, beside someone who does, or when MusicBrainz's genres
+  for it are classical ones. Songs have works too, but their writers either
+  perform them or are not credited on the release, so popular music is
+  credited as before, and its `COMPOSER` is left as the file has it. A
+  composer performing their own work (Bernstein conducting Bernstein) is
+  recognised only through the genres. Everything comes from the one release
+  lookup, so it costs no extra request; re-importing an album applies it.
 - **Every album is typed.** `RELEASETYPE` (`MusicBrainz Album Type` in ID3
   and MP4) holds the release group's types as Picard writes them, lower case
   and primary first, since players sort an artist's singles and EPs apart

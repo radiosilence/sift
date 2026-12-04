@@ -1,0 +1,1136 @@
+{
+ "release-group": {
+  "first-release-date": "1994-09-23",
+  "secondary-types": [],
+  "genres": [
+   {
+    "count": 9,
+    "id": "ceeaa283-5d7b-4202-8d1d-e25d116b2a18",
+    "disambiguation": "",
+    "name": "alternative rock"
+   },
+   {
+    "disambiguation": "",
+    "name": "grunge",
+    "id": "3f08faa9-6c3e-4b6d-b4b8-08eea45954e2",
+    "count": 1
+   },
+   {
+    "count": 1,
+    "id": "cd99451c-f6d5-47c7-8d49-6c08b51e61aa",
+    "disambiguation": "",
+    "name": "neo-psychedelia"
+   },
+   {
+    "disambiguation": "",
+    "name": "power pop",
+    "id": "618704fc-daac-44a2-92c9-89e3b1a2fc8c",
+    "count": 1
+   },
+   {
+    "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798",
+    "name": "rock",
+    "disambiguation": "",
+    "count": 7
+   }
+  ],
+  "artist-credit": [
+   {
+    "joinphrase": "",
+    "artist": {
+     "name": "R.E.M.",
+     "type": "Group",
+     "id": "ea4dfa26-f633-4da6-a52a-f49ea4897b58",
+     "disambiguation": "American rock band"
+    },
+    "name": "R.E.M."
+   }
+  ],
+  "disambiguation": "",
+  "primary-type": "Album",
+  "id": "2a71baeb-0c95-3d3a-aef9-8d5fe17a8038",
+  "title": "Monster"
+ },
+ "title": "Monster",
+ "id": "af1f13bd-552d-3683-a28d-ce2996eef73c",
+ "artist-credit": [
+  {
+   "artist": {
+    "type": "Group",
+    "disambiguation": "American rock band",
+    "id": "ea4dfa26-f633-4da6-a52a-f49ea4897b58",
+    "genres": [
+     {
+      "count": 1,
+      "disambiguation": "",
+      "name": "acoustic rock",
+      "id": "00055e8b-b951-46e2-af1e-58b5624e7952"
+     },
+     {
+      "count": 2,
+      "id": "5f9cba3d-1a9f-46cd-8c49-7ed78d1f3354",
+      "name": "alternative country",
+      "disambiguation": ""
+     },
+     {
+      "count": 17,
+      "id": "ceeaa283-5d7b-4202-8d1d-e25d116b2a18",
+      "name": "alternative rock",
+      "disambiguation": ""
+     },
+     {
+      "disambiguation": "",
+      "name": "chamber pop",
+      "id": "f0843e91-c025-4dd7-8aef-6fe3d35470d9",
+      "count": 2
+     },
+     {
+      "disambiguation": "",
+      "name": "electronic rock",
+      "id": "c4a69842-f891-4569-9506-1882aa5db433",
+      "count": 1
+     },
+     {
+      "id": "445dc48f-5233-4b4f-987f-867ff9ade836",
+      "disambiguation": "",
+      "name": "folk rock",
+      "count": 4
+     },
+     {
+      "count": 2,
+      "disambiguation": "",
+      "name": "glam rock",
+      "id": "54d89e62-5bfb-42bc-a321-9230e6fdcd75"
+     },
+     {
+      "disambiguation": "",
+      "name": "grunge",
+      "id": "3f08faa9-6c3e-4b6d-b4b8-08eea45954e2",
+      "count": 2
+     },
+     {
+      "id": "6c207307-cac0-43cf-be8f-e2dde68a92f1",
+      "name": "jangle pop",
+      "disambiguation": "",
+      "count": 8
+     },
+     {
+      "count": 2,
+      "id": "cd99451c-f6d5-47c7-8d49-6c08b51e61aa",
+      "disambiguation": "",
+      "name": "neo-psychedelia"
+     },
+     {
+      "name": "pop rock",
+      "disambiguation": "",
+      "id": "797e2e85-5ffd-495c-a757-8b4079052f0e",
+      "count": 6
+     },
+     {
+      "count": 4,
+      "id": "618704fc-daac-44a2-92c9-89e3b1a2fc8c",
+      "name": "power pop",
+      "disambiguation": ""
+     },
+     {
+      "count": 5,
+      "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798",
+      "disambiguation": "",
+      "name": "rock"
+     }
+    ],
+    "name": "R.E.M."
+   },
+   "name": "R.E.M.",
+   "joinphrase": ""
+  }
+ ],
+ "relations": [
+  {
+   "direction": "backward",
+   "target-type": "artist",
+   "type": "art direction",
+   "artist": {
+    "type": "Person",
+    "id": "e52de46b-cf3f-4542-89ed-186397cff435",
+    "disambiguation": "",
+    "name": "Chris Bilheimer"
+   },
+   "attributes": []
+  },
+  {
+   "artist": {
+    "id": "9baf2321-054d-4904-930f-012d48dbc92b",
+    "disambiguation": "",
+    "type": "Person",
+    "name": "Tom Recchion"
+   },
+   "type": "art direction",
+   "direction": "backward",
+   "target-type": "artist",
+   "attributes": []
+  },
+  {
+   "direction": "backward",
+   "target-type": "artist",
+   "artist": {
+    "id": "905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1",
+    "disambiguation": "",
+    "type": "Person",
+    "name": "Michael Stipe"
+   },
+   "type": "art direction",
+   "attributes": []
+  },
+  {
+   "artist": {
+    "name": "Chris Bilheimer",
+    "type": "Person",
+    "id": "e52de46b-cf3f-4542-89ed-186397cff435",
+    "disambiguation": ""
+   },
+   "type": "graphic design",
+   "target-type": "artist",
+   "direction": "backward",
+   "attributes": []
+  },
+  {
+   "attributes": [],
+   "direction": "backward",
+   "target-type": "artist",
+   "type": "graphic design",
+   "artist": {
+    "name": "Tom Recchion",
+    "disambiguation": "",
+    "id": "9baf2321-054d-4904-930f-012d48dbc92b",
+    "type": "Person"
+   }
+  },
+  {
+   "attributes": [],
+   "type": "graphic design",
+   "artist": {
+    "type": "Person",
+    "disambiguation": "",
+    "id": "905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1",
+    "name": "Michael Stipe"
+   },
+   "direction": "backward",
+   "target-type": "artist"
+  },
+  {
+   "attribute-credits": {},
+   "direction": "backward",
+   "target-type": "artist",
+   "artist": {
+    "name": "Bill Berry",
+    "type": "Person",
+    "disambiguation": "R.E.M. drummer",
+    "id": "098ae3cc-2ca3-4fb2-a6d8-2a7c1a6b3565"
+   },
+   "type": "instrument",
+   "attributes": [
+    "bass guitar",
+    "percussion"
+   ]
+  },
+  {
+   "attributes": [
+    "organ",
+    "piano"
+   ],
+   "attribute-credits": {},
+   "target-type": "artist",
+   "direction": "backward",
+   "artist": {
+    "name": "Mike Mills",
+    "type": "Person",
+    "id": "525d2a4a-3d81-4d96-9581-3442feed3d2e",
+    "disambiguation": "R.E.M. bass player"
+   },
+   "type": "instrument"
+  },
+  {
+   "type": "instrument",
+   "artist": {
+    "type": "Person",
+    "id": "525d2a4a-3d81-4d96-9581-3442feed3d2e",
+    "disambiguation": "R.E.M. bass player",
+    "name": "Mike Mills"
+   },
+   "direction": "backward",
+   "target-type": "artist",
+   "attributes": []
+  },
+  {
+   "type": "mastering",
+   "artist": {
+    "name": "Stephen Marcussen",
+    "type": "Person",
+    "disambiguation": "mastering engineer",
+    "id": "f33f3ffc-02db-4fae-b283-f4c6c63bae23"
+   },
+   "direction": "backward",
+   "target-type": "artist",
+   "attributes": []
+  },
+  {
+   "attributes": [
+    "assistant"
+   ],
+   "type": "mix",
+   "artist": {
+    "name": "Victor Janacua",
+    "type": "Person",
+    "id": "35c11709-7f23-44f4-a782-abd8b7bfa1ff",
+    "disambiguation": ""
+   },
+   "target-type": "artist",
+   "direction": "backward"
+  },
+  {
+   "direction": "backward",
+   "target-type": "artist",
+   "artist": {
+    "disambiguation": "",
+    "id": "e52de46b-cf3f-4542-89ed-186397cff435",
+    "type": "Person",
+    "name": "Chris Bilheimer"
+   },
+   "type": "photography",
+   "attributes": []
+  },
+  {
+   "attributes": [],
+   "artist": {
+    "type": "Person",
+    "disambiguation": "photography",
+    "id": "01ca6367-21b9-45b9-9465-2d6a0f3a2aa4",
+    "name": "Keith Carter"
+   },
+   "type": "photography",
+   "target-type": "artist",
+   "direction": "backward"
+  },
+  {
+   "target-type": "artist",
+   "direction": "backward",
+   "artist": {
+    "type": "Person",
+    "disambiguation": "filmmaker/photographer",
+    "id": "3a689b61-87ab-4457-983b-ba0dcffe62af",
+    "name": "Jem Cohen"
+   },
+   "type": "photography",
+   "attributes": []
+  },
+  {
+   "attributes": [],
+   "type": "photography",
+   "artist": {
+    "disambiguation": "photographer",
+    "id": "ae7dd68c-2818-4b4d-aca1-9cbc92f373c3",
+    "type": "Person",
+    "name": "Brook Dillon"
+   },
+   "direction": "backward",
+   "target-type": "artist"
+  },
+  {
+   "type": "photography",
+   "artist": {
+    "id": "905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1",
+    "disambiguation": "",
+    "type": "Person",
+    "name": "Michael Stipe"
+   },
+   "target-type": "artist",
+   "direction": "backward",
+   "attributes": []
+  },
+  {
+   "attributes": [
+    "assistant"
+   ],
+   "artist": {
+    "name": "David Colvin",
+    "type": "Person",
+    "id": "4044e07c-a870-42dc-9366-7ffdca35e31e",
+    "disambiguation": ""
+   },
+   "type": "recording",
+   "direction": "backward",
+   "target-type": "artist"
+  },
+  {
+   "direction": "backward",
+   "target-type": "artist",
+   "artist": {
+    "disambiguation": "",
+    "id": "fd41bf20-78ca-49ce-b32c-d125892a1f19",
+    "type": "Person",
+    "name": "Jeff DeMorris"
+   },
+   "type": "recording",
+   "attributes": [
+    "assistant"
+   ]
+  },
+  {
+   "attributes": [
+    "assistant"
+   ],
+   "target-type": "artist",
+   "direction": "backward",
+   "type": "recording",
+   "artist": {
+    "type": "Person",
+    "id": "63514dc9-6e1d-4eb0-9306-66225d0757e9",
+    "disambiguation": "",
+    "name": "Mark Gruber"
+   }
+  },
+  {
+   "artist": {
+    "name": "Mark Howard",
+    "id": "0c96a051-38e5-498d-b39e-c5b7e97fe72a",
+    "disambiguation": "producer/recording engineer, New Orleans/Los Angeles based",
+    "type": "Person"
+   },
+   "type": "recording",
+   "target-type": "artist",
+   "direction": "backward",
+   "attributes": []
+  },
+  {
+   "attributes": [
+    "background vocals"
+   ],
+   "type": "vocal",
+   "artist": {
+    "name": "Bill Berry",
+    "type": "Person",
+    "id": "098ae3cc-2ca3-4fb2-a6d8-2a7c1a6b3565",
+    "disambiguation": "R.E.M. drummer"
+   },
+   "target-type": "artist",
+   "direction": "backward",
+   "attribute-credits": {}
+  }
+ ],
+ "genres": [
+  {
+   "count": 1,
+   "id": "ceeaa283-5d7b-4202-8d1d-e25d116b2a18",
+   "name": "alternative rock",
+   "disambiguation": ""
+  }
+ ],
+ "label-info": [
+  {
+   "catalog-number": "9 45740-2",
+   "label": {
+    "name": "Warner Bros. Records",
+    "genres": [
+     {
+      "count": 1,
+      "disambiguation": "",
+      "name": "classical",
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4"
+     },
+     {
+      "count": 1,
+      "id": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+      "name": "electronic",
+      "disambiguation": ""
+     },
+     {
+      "count": 1,
+      "id": "fe4ba6a1-9873-4fd0-a12b-a70c81818514",
+      "disambiguation": "",
+      "name": "funk"
+     },
+     {
+      "count": 2,
+      "id": "911c7bbb-172d-4df8-9478-dbff4296e791",
+      "disambiguation": "",
+      "name": "pop"
+     },
+     {
+      "count": 1,
+      "id": "ae9b8279-3959-48d8-8a88-741a7f6d4a48",
+      "disambiguation": "",
+      "name": "progressive rock"
+     },
+     {
+      "count": 2,
+      "name": "rock",
+      "disambiguation": "",
+      "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798"
+     }
+    ],
+    "label-code": 392,
+    "id": "c595c289-47ce-4fba-b999-b87503e8cb71",
+    "disambiguation": "1958–2019; “WB” logo, with or without “records” beneath or on banner across",
+    "type": "Imprint"
+   }
+  }
+ ],
+ "media": [
+  {
+   "title": "",
+   "tracks": [
+    {
+     "recording": {
+      "first-release-date": "1994-09-23",
+      "genres": [
+       {
+        "count": 7,
+        "disambiguation": "",
+        "name": "alternative rock",
+        "id": "ceeaa283-5d7b-4202-8d1d-e25d116b2a18"
+       },
+       {
+        "id": "cd99451c-f6d5-47c7-8d49-6c08b51e61aa",
+        "disambiguation": "",
+        "name": "neo-psychedelia",
+        "count": 1
+       },
+       {
+        "count": 1,
+        "disambiguation": "",
+        "name": "noise pop",
+        "id": "1208a8e7-e5bd-4891-9f81-9a9fdfceeb39"
+       },
+       {
+        "disambiguation": "",
+        "name": "post-grunge",
+        "id": "bbb1310c-24cb-4fc9-97c4-f93e4549f1e2",
+        "count": 1
+       },
+       {
+        "count": 1,
+        "name": "power pop",
+        "disambiguation": "",
+        "id": "618704fc-daac-44a2-92c9-89e3b1a2fc8c"
+       },
+       {
+        "count": 3,
+        "disambiguation": "",
+        "name": "rock",
+        "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798"
+       }
+      ],
+      "id": "0b7202b5-ae6b-4bae-ab89-4bc9cbf00660",
+      "length": 240333,
+      "disambiguation": "",
+      "artist-credit": [
+       {
+        "name": "R.E.M.",
+        "artist": {
+         "type": "Group",
+         "disambiguation": "American rock band",
+         "id": "ea4dfa26-f633-4da6-a52a-f49ea4897b58",
+         "name": "R.E.M."
+        },
+        "joinphrase": ""
+       }
+      ],
+      "relations": [
+       {
+        "artist": {
+         "name": "David Colvin",
+         "id": "4044e07c-a870-42dc-9366-7ffdca35e31e",
+         "disambiguation": "",
+         "type": "Person"
+        },
+        "type": "engineer",
+        "target-type": "artist",
+        "direction": "backward",
+        "attributes": [
+         "additional"
+        ]
+       },
+       {
+        "direction": "backward",
+        "target-type": "artist",
+        "artist": {
+         "name": "Jeff DeMorris",
+         "id": "fd41bf20-78ca-49ce-b32c-d125892a1f19",
+         "disambiguation": "",
+         "type": "Person"
+        },
+        "type": "engineer",
+        "attributes": [
+         "additional"
+        ]
+       },
+       {
+        "target-type": "artist",
+        "direction": "backward",
+        "type": "engineer",
+        "artist": {
+         "name": "Mark Gruber",
+         "type": "Person",
+         "disambiguation": "",
+         "id": "63514dc9-6e1d-4eb0-9306-66225d0757e9"
+        },
+        "attributes": [
+         "additional"
+        ]
+       },
+       {
+        "attributes": [
+         "additional"
+        ],
+        "artist": {
+         "disambiguation": "producer/recording engineer, New Orleans/Los Angeles based",
+         "id": "0c96a051-38e5-498d-b39e-c5b7e97fe72a",
+         "type": "Person",
+         "name": "Mark Howard"
+        },
+        "type": "engineer",
+        "direction": "backward",
+        "target-type": "artist"
+       },
+       {
+        "direction": "backward",
+        "target-type": "artist",
+        "type": "engineer",
+        "artist": {
+         "name": "Pat McCarthy",
+         "disambiguation": "",
+         "id": "9a3c96f8-4473-4c91-9f75-1046eed1107d",
+         "type": "Person"
+        },
+        "attributes": []
+       },
+       {
+        "attributes": [
+         "drums (drum set)"
+        ],
+        "type": "instrument",
+        "artist": {
+         "type": "Person",
+         "id": "098ae3cc-2ca3-4fb2-a6d8-2a7c1a6b3565",
+         "disambiguation": "R.E.M. drummer",
+         "name": "Bill Berry"
+        },
+        "target-type": "artist",
+        "direction": "backward",
+        "attribute-credits": {}
+       },
+       {
+        "target-type": "artist",
+        "direction": "backward",
+        "attribute-credits": {},
+        "type": "instrument",
+        "artist": {
+         "disambiguation": "R.E.M. guitarist",
+         "id": "2bab20bf-8dab-4af8-b7b0-ba8e30860261",
+         "type": "Person",
+         "name": "Peter Buck"
+        },
+        "attributes": [
+         "guitar"
+        ]
+       },
+       {
+        "target-type": "artist",
+        "direction": "backward",
+        "attribute-credits": {},
+        "type": "instrument",
+        "artist": {
+         "name": "Mike Mills",
+         "disambiguation": "R.E.M. bass player",
+         "id": "525d2a4a-3d81-4d96-9581-3442feed3d2e",
+         "type": "Person"
+        },
+        "attributes": [
+         "bass guitar"
+        ]
+       },
+       {
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "id": "35c11709-7f23-44f4-a782-abd8b7bfa1ff",
+         "disambiguation": "",
+         "type": "Person",
+         "name": "Victor Janacua"
+        },
+        "type": "mix",
+        "attributes": [
+         "additional"
+        ]
+       },
+       {
+        "target-type": "artist",
+        "direction": "backward",
+        "type": "producer",
+        "artist": {
+         "name": "Scott Litt",
+         "type": "Person",
+         "id": "a836308a-1832-4b69-9398-2d29edb55c98",
+         "disambiguation": "producer and engineer"
+        },
+        "attributes": []
+       },
+       {
+        "attributes": [],
+        "artist": {
+         "disambiguation": "American rock band",
+         "id": "ea4dfa26-f633-4da6-a52a-f49ea4897b58",
+         "type": "Group",
+         "name": "R.E.M."
+        },
+        "type": "producer",
+        "direction": "backward",
+        "target-type": "artist"
+       },
+       {
+        "type": "vocal",
+        "artist": {
+         "type": "Person",
+         "disambiguation": "",
+         "id": "905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1",
+         "name": "Michael Stipe"
+        },
+        "direction": "backward",
+        "target-type": "artist",
+        "attributes": []
+       },
+       {
+        "work": {
+         "disambiguation": "",
+         "relations": [
+          {
+           "attributes": [],
+           "target-type": "artist",
+           "direction": "backward",
+           "artist": {
+            "name": "Bill Berry",
+            "type": "Person",
+            "disambiguation": "R.E.M. drummer",
+            "id": "098ae3cc-2ca3-4fb2-a6d8-2a7c1a6b3565"
+           },
+           "type": "writer"
+          },
+          {
+           "target-type": "artist",
+           "direction": "backward",
+           "type": "writer",
+           "artist": {
+            "type": "Person",
+            "disambiguation": "R.E.M. guitarist",
+            "id": "2bab20bf-8dab-4af8-b7b0-ba8e30860261",
+            "name": "Peter Buck"
+           },
+           "attributes": []
+          },
+          {
+           "artist": {
+            "type": "Person",
+            "disambiguation": "R.E.M. bass player",
+            "id": "525d2a4a-3d81-4d96-9581-3442feed3d2e",
+            "name": "Mike Mills"
+           },
+           "type": "writer",
+           "direction": "backward",
+           "target-type": "artist",
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "artist": {
+            "name": "Michael Stipe",
+            "disambiguation": "",
+            "id": "905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1",
+            "type": "Person"
+           },
+           "type": "writer",
+           "target-type": "artist",
+           "direction": "backward"
+          }
+         ],
+         "id": "3aa3ad38-2dcd-3a74-87fa-dd632a545533",
+         "title": "What’s the Frequency, Kenneth?",
+         "type": "Song",
+         "attributes": []
+        },
+        "attributes": [],
+        "type": "performance",
+        "target-type": "work",
+        "direction": "forward"
+       }
+      ],
+      "title": "What’s the Frequency, Kenneth?"
+     },
+     "position": 1,
+     "id": "508b707e-3aeb-3dc6-aaa1-7893d7da438e",
+     "artist-credit": [
+      {
+       "joinphrase": "",
+       "name": "R.E.M.",
+       "artist": {
+        "name": "R.E.M.",
+        "type": "Group",
+        "disambiguation": "American rock band",
+        "id": "ea4dfa26-f633-4da6-a52a-f49ea4897b58"
+       }
+      }
+     ],
+     "length": 240400,
+     "title": "What’s the Frequency, Kenneth?"
+    },
+    {
+     "id": "e548bcfd-e099-3b18-9228-071ea2537279",
+     "length": 278706,
+     "artist-credit": [
+      {
+       "joinphrase": "",
+       "artist": {
+        "name": "R.E.M.",
+        "type": "Group",
+        "disambiguation": "American rock band",
+        "id": "ea4dfa26-f633-4da6-a52a-f49ea4897b58"
+       },
+       "name": "R.E.M."
+      }
+     ],
+     "title": "Crush With Eyeliner",
+     "recording": {
+      "title": "Crush With Eyeliner",
+      "length": 278733,
+      "disambiguation": "",
+      "artist-credit": [
+       {
+        "name": "R.E.M.",
+        "artist": {
+         "name": "R.E.M.",
+         "id": "ea4dfa26-f633-4da6-a52a-f49ea4897b58",
+         "disambiguation": "American rock band",
+         "type": "Group"
+        },
+        "joinphrase": ""
+       }
+      ],
+      "relations": [
+       {
+        "attributes": [
+         "additional"
+        ],
+        "artist": {
+         "name": "David Colvin",
+         "type": "Person",
+         "id": "4044e07c-a870-42dc-9366-7ffdca35e31e",
+         "disambiguation": ""
+        },
+        "type": "engineer",
+        "direction": "backward",
+        "target-type": "artist"
+       },
+       {
+        "attributes": [
+         "additional"
+        ],
+        "artist": {
+         "name": "Jeff DeMorris",
+         "disambiguation": "",
+         "id": "fd41bf20-78ca-49ce-b32c-d125892a1f19",
+         "type": "Person"
+        },
+        "type": "engineer",
+        "direction": "backward",
+        "target-type": "artist"
+       },
+       {
+        "attributes": [
+         "additional"
+        ],
+        "type": "engineer",
+        "artist": {
+         "type": "Person",
+         "disambiguation": "",
+         "id": "63514dc9-6e1d-4eb0-9306-66225d0757e9",
+         "name": "Mark Gruber"
+        },
+        "direction": "backward",
+        "target-type": "artist"
+       },
+       {
+        "artist": {
+         "id": "0c96a051-38e5-498d-b39e-c5b7e97fe72a",
+         "disambiguation": "producer/recording engineer, New Orleans/Los Angeles based",
+         "type": "Person",
+         "name": "Mark Howard"
+        },
+        "type": "engineer",
+        "target-type": "artist",
+        "direction": "backward",
+        "attributes": [
+         "additional"
+        ]
+       },
+       {
+        "attributes": [],
+        "type": "engineer",
+        "artist": {
+         "name": "Pat McCarthy",
+         "type": "Person",
+         "disambiguation": "",
+         "id": "9a3c96f8-4473-4c91-9f75-1046eed1107d"
+        },
+        "target-type": "artist",
+        "direction": "backward"
+       },
+       {
+        "attributes": [
+         "drums (drum set)"
+        ],
+        "attribute-credits": {},
+        "direction": "backward",
+        "target-type": "artist",
+        "artist": {
+         "name": "Bill Berry",
+         "disambiguation": "R.E.M. drummer",
+         "id": "098ae3cc-2ca3-4fb2-a6d8-2a7c1a6b3565",
+         "type": "Person"
+        },
+        "type": "instrument"
+       },
+       {
+        "attributes": [
+         "guitar"
+        ],
+        "artist": {
+         "type": "Person",
+         "id": "2bab20bf-8dab-4af8-b7b0-ba8e30860261",
+         "disambiguation": "R.E.M. guitarist",
+         "name": "Peter Buck"
+        },
+        "type": "instrument",
+        "attribute-credits": {},
+        "target-type": "artist",
+        "direction": "backward"
+       },
+       {
+        "type": "instrument",
+        "artist": {
+         "id": "525d2a4a-3d81-4d96-9581-3442feed3d2e",
+         "disambiguation": "R.E.M. bass player",
+         "type": "Person",
+         "name": "Mike Mills"
+        },
+        "target-type": "artist",
+        "direction": "backward",
+        "attribute-credits": {},
+        "attributes": [
+         "bass guitar"
+        ]
+       },
+       {
+        "artist": {
+         "type": "Person",
+         "disambiguation": "",
+         "id": "35c11709-7f23-44f4-a782-abd8b7bfa1ff",
+         "name": "Victor Janacua"
+        },
+        "type": "mix",
+        "direction": "backward",
+        "target-type": "artist",
+        "attributes": [
+         "additional"
+        ]
+       },
+       {
+        "attributes": [
+         "additional"
+        ],
+        "target-type": "artist",
+        "direction": "backward",
+        "type": "performer",
+        "artist": {
+         "type": "Person",
+         "id": "8ba48525-d922-42ee-9775-97b7b8f9712e",
+         "disambiguation": "US guitarist, singer and songwriter; Sonic Youth",
+         "name": "Thurston Moore"
+        }
+       },
+       {
+        "attributes": [],
+        "artist": {
+         "name": "Scott Litt",
+         "type": "Person",
+         "disambiguation": "producer and engineer",
+         "id": "a836308a-1832-4b69-9398-2d29edb55c98"
+        },
+        "type": "producer",
+        "target-type": "artist",
+        "direction": "backward"
+       },
+       {
+        "attributes": [],
+        "type": "producer",
+        "artist": {
+         "type": "Group",
+         "disambiguation": "American rock band",
+         "id": "ea4dfa26-f633-4da6-a52a-f49ea4897b58",
+         "name": "R.E.M."
+        },
+        "target-type": "artist",
+        "direction": "backward"
+       },
+       {
+        "artist": {
+         "name": "Michael Stipe",
+         "id": "905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1",
+         "disambiguation": "",
+         "type": "Person"
+        },
+        "type": "vocal",
+        "target-type": "artist",
+        "direction": "backward",
+        "attributes": []
+       },
+       {
+        "direction": "forward",
+        "target-type": "work",
+        "type": "performance",
+        "attributes": [],
+        "work": {
+         "title": "Crush With Eyeliner",
+         "type": "Song",
+         "disambiguation": "",
+         "relations": [
+          {
+           "target-type": "artist",
+           "direction": "backward",
+           "type": "writer",
+           "artist": {
+            "name": "Bill Berry",
+            "type": "Person",
+            "id": "098ae3cc-2ca3-4fb2-a6d8-2a7c1a6b3565",
+            "disambiguation": "R.E.M. drummer"
+           },
+           "attributes": []
+          },
+          {
+           "direction": "backward",
+           "target-type": "artist",
+           "type": "writer",
+           "artist": {
+            "name": "Peter Buck",
+            "disambiguation": "R.E.M. guitarist",
+            "id": "2bab20bf-8dab-4af8-b7b0-ba8e30860261",
+            "type": "Person"
+           },
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "type": "writer",
+           "artist": {
+            "type": "Person",
+            "disambiguation": "R.E.M. bass player",
+            "id": "525d2a4a-3d81-4d96-9581-3442feed3d2e",
+            "name": "Mike Mills"
+           },
+           "direction": "backward",
+           "target-type": "artist"
+          },
+          {
+           "attributes": [],
+           "artist": {
+            "type": "Person",
+            "disambiguation": "",
+            "id": "905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1",
+            "name": "Michael Stipe"
+           },
+           "type": "writer",
+           "direction": "backward",
+           "target-type": "artist"
+          }
+         ],
+         "id": "1368bbfa-68a4-3cd0-9c67-5dae68058f69",
+         "attributes": []
+        }
+       }
+      ],
+      "id": "f921cb11-aba2-4c42-bab1-df93acfa5d73",
+      "genres": [
+       {
+        "disambiguation": "",
+        "name": "alternative rock",
+        "id": "ceeaa283-5d7b-4202-8d1d-e25d116b2a18",
+        "count": 5
+       },
+       {
+        "id": "b7bb11c3-bb83-4047-af65-1e8aba89039f",
+        "name": "garage rock",
+        "disambiguation": "",
+        "count": 1
+       },
+       {
+        "id": "54d89e62-5bfb-42bc-a321-9230e6fdcd75",
+        "disambiguation": "",
+        "name": "glam rock",
+        "count": 1
+       },
+       {
+        "disambiguation": "",
+        "name": "indie rock",
+        "id": "ccd19ebf-052c-4afe-8ad9-fbb0a73f94a7",
+        "count": 1
+       },
+       {
+        "count": 1,
+        "name": "noise pop",
+        "disambiguation": "",
+        "id": "1208a8e7-e5bd-4891-9f81-9a9fdfceeb39"
+       },
+       {
+        "id": "8e5474b7-f445-49a7-866d-0f8e34b0a519",
+        "name": "noise rock",
+        "disambiguation": "",
+        "count": 1
+       },
+       {
+        "id": "618704fc-daac-44a2-92c9-89e3b1a2fc8c",
+        "name": "power pop",
+        "disambiguation": "",
+        "count": 1
+       },
+       {
+        "disambiguation": "",
+        "name": "psychedelic rock",
+        "id": "146ef761-5ad9-48b4-b0b3-483104f7da48",
+        "count": 1
+       },
+       {
+        "count": 3,
+        "disambiguation": "",
+        "name": "rock",
+        "id": "0e3fc579-2d24-4f20-9dae-736e1ec78798"
+       },
+       {
+        "count": 1,
+        "name": "shoegaze",
+        "disambiguation": "",
+        "id": "a4012b2e-5c27-4f81-8781-9ae5998d882c"
+       }
+      ],
+      "first-release-date": "1994-09-23"
+     },
+     "position": 2
+    }
+   ],
+   "id": "3a2d7880-a583-3c72-8cd6-db36907fd956",
+   "position": 1,
+   "format": "CD"
+  }
+ ],
+ "status": "Official",
+ "date": "1994-09-27",
+ "disambiguation": "pressed by Specialty Records Corporation"
+}

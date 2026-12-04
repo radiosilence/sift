@@ -370,6 +370,7 @@ fn map_release(id: u64, r: DRelease, index_tracks: bool) -> Release {
             first_release_date: date,
             primary_type,
             secondary_types,
+            genres: Vec::new(),
         }),
         label_info: r
             .labels
@@ -387,6 +388,7 @@ fn map_release(id: u64, r: DRelease, index_tracks: bool) -> Release {
             })
             .collect(),
         media: build_media(flatten_tracks(&r.tracklist, index_tracks)),
+        genres: Vec::new(),
         cover_url,
     }
 }
@@ -419,6 +421,7 @@ fn artist_credits(artists: &[DArtist]) -> Vec<ArtistCredit> {
                 artist: Artist {
                     id,
                     name: name.clone(),
+                    kind: None,
                 },
                 name,
             }
@@ -548,6 +551,7 @@ fn build_media(flat: Vec<FlatTrack>) -> Vec<Medium> {
             recording: Recording {
                 id: String::new(),
                 length: None,
+                relations: Vec::new(),
             },
         });
     }

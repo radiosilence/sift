@@ -1,0 +1,1197 @@
+{
+ "title": "Symphony no. 9 \"From the New World\"",
+ "release-group": {
+  "genres": [
+   {
+    "name": "classical",
+    "disambiguation": "",
+    "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+    "count": 2
+   }
+  ],
+  "first-release-date": "1967",
+  "primary-type": "Album",
+  "artist-credit": [
+   {
+    "artist": {
+     "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+     "disambiguation": "composer",
+     "type": "Person",
+     "name": "Antonín Dvořák"
+    },
+    "joinphrase": "; ",
+    "name": "Dvořák"
+   },
+   {
+    "name": "Antal Doráti",
+    "joinphrase": ", ",
+    "artist": {
+     "disambiguation": "conductor",
+     "name": "Antal Doráti",
+     "type": "Person",
+     "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+    }
+   },
+   {
+    "artist": {
+     "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976",
+     "name": "Philharmonia Orchestra",
+     "type": "Orchestra",
+     "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5"
+    },
+    "joinphrase": "",
+    "name": "Philharmonia Orchestra"
+   }
+  ],
+  "id": "5c6b4bde-e9fa-462d-a553-dc8d3ff21722",
+  "disambiguation": "",
+  "title": "Symphony no. 9 \"From the New World\"",
+  "secondary-types": []
+ },
+ "disambiguation": "",
+ "media": [
+  {
+   "title": "",
+   "format": "12\" Vinyl",
+   "position": 1,
+   "id": "48e60f8f-f7aa-3f74-bec5-3af8e8d7fc88",
+   "tracks": [
+    {
+     "length": 715000,
+     "artist-credit": [
+      {
+       "name": "Dvořák",
+       "joinphrase": "",
+       "artist": {
+        "disambiguation": "composer",
+        "name": "Antonín Dvořák",
+        "type": "Person",
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+       }
+      }
+     ],
+     "id": "a1e935ce-95fd-4fc0-8b8e-175043f16d22",
+     "recording": {
+      "genres": [
+       {
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "count": 1,
+        "name": "classical",
+        "disambiguation": ""
+       }
+      ],
+      "first-release-date": "1967",
+      "length": 715000,
+      "relations": [
+       {
+        "direction": "backward",
+        "artist": {
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Antal Doráti"
+        },
+        "target-type": "artist",
+        "type": "conductor",
+        "attributes": []
+       },
+       {
+        "target-type": "artist",
+        "type": "performing orchestra",
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976",
+         "name": "Philharmonia Orchestra",
+         "type": "Orchestra",
+         "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5"
+        },
+        "attributes": []
+       },
+       {
+        "direction": "forward",
+        "type": "performance",
+        "target-type": "work",
+        "attributes": [],
+        "work": {
+         "relations": [
+          {
+           "attributes": [],
+           "type": "composer",
+           "target-type": "artist",
+           "artist": {
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+            "disambiguation": "composer",
+            "name": "Antonín Dvořák",
+            "type": "Person"
+           },
+           "direction": "backward"
+          },
+          {
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward",
+           "work": {
+            "type": null,
+            "id": "b6ec5dcb-5b7a-4a0a-920d-8d34cf62123d",
+            "attributes": [],
+            "title": "New World Symphony, mvt. I",
+            "disambiguation": "arranged for piano by Nacar"
+           },
+           "attributes": []
+          },
+          {
+           "type": "arrangement",
+           "target-type": "work",
+           "direction": "forward",
+           "work": {
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: I. Adagio — Allegro molto",
+            "disambiguation": "catch-all for arrangements",
+            "attributes": [],
+            "id": "633fe13d-5a44-462b-b13a-2b60cecc060c",
+            "type": null
+           },
+           "attributes": []
+          },
+          {
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": [],
+           "work": {
+            "attributes": [],
+            "id": "d15e5922-189c-45bf-ac69-af8f746fc69e",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: I. Adagio — Allegro molto",
+            "disambiguation": "arr. Dvorak for piano 4 hands",
+            "type": null
+           }
+          },
+          {
+           "direction": "backward",
+           "type": "medley",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "title": "Hooked on America",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "eaca1114-c1c2-4e57-a6bf-8d29e719fe3e",
+            "type": null
+           }
+          },
+          {
+           "attributes": [
+            "movement"
+           ],
+           "work": {
+            "type": "Symphony",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "aacb1ab0-c740-436a-a782-ed60026cf82b"
+           },
+           "direction": "backward",
+           "target-type": "work",
+           "type": "parts"
+          }
+         ],
+         "type": null,
+         "id": "aec2489b-051c-4892-8df5-6c601877e5f6",
+         "attributes": [],
+         "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: I. Adagio — Allegro molto",
+         "disambiguation": ""
+        }
+       }
+      ],
+      "id": "91e22b06-13b1-486a-b7fc-3a295ae8c049",
+      "artist-credit": [
+       {
+        "name": "Philharmonia Orchestra",
+        "joinphrase": ", ",
+        "artist": {
+         "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5",
+         "name": "Philharmonia Orchestra",
+         "type": "Orchestra",
+         "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976"
+        }
+       },
+       {
+        "artist": {
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+         "disambiguation": "conductor",
+         "name": "Antal Doráti",
+         "type": "Person"
+        },
+        "name": "Antal Doráti",
+        "joinphrase": ""
+       }
+      ],
+      "disambiguation": "",
+      "title": "Symphony no. 9. in E minor, op. 95: 1st Movement. Adagio - Allegro molto"
+     },
+     "title": "Symphony no. 9. in E minor, op. 95: 1st Movement. Adagio - Allegro molto",
+     "position": 1
+    },
+    {
+     "recording": {
+      "relations": [
+       {
+        "target-type": "artist",
+        "type": "conductor",
+        "direction": "backward",
+        "artist": {
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+         "type": "Person",
+         "name": "Antal Doráti",
+         "disambiguation": "conductor"
+        },
+        "attributes": []
+       },
+       {
+        "artist": {
+         "name": "Philharmonia Orchestra",
+         "type": "Orchestra",
+         "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976",
+         "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5"
+        },
+        "direction": "backward",
+        "target-type": "artist",
+        "type": "performing orchestra",
+        "attributes": []
+       },
+       {
+        "work": {
+         "type": null,
+         "relations": [
+          {
+           "target-type": "artist",
+           "type": "composer",
+           "artist": {
+            "name": "Antonín Dvořák",
+            "type": "Person",
+            "disambiguation": "composer",
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+           },
+           "direction": "backward",
+           "attributes": []
+          },
+          {
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward",
+           "work": {
+            "type": null,
+            "attributes": [],
+            "id": "fa3ad242-020a-43e0-9c07-eed408bf6229",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: II. Largo",
+            "disambiguation": "catch‐all for arrangements"
+           },
+           "attributes": []
+          },
+          {
+           "work": {
+            "type": null,
+            "id": "24f0f522-b8aa-4ea7-a3d1-0b3c4f4b9112",
+            "attributes": [],
+            "title": "Largo (New World Symphony)",
+            "disambiguation": "arr. Ellerby"
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "direction": "forward",
+           "type": "arrangement",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "id": "34e6d4cd-3469-4f37-936f-c2560b2eac3f",
+            "attributes": [],
+            "disambiguation": "arranged for piano by Nacar",
+            "title": "New World Symphony, mvt. II",
+            "type": null
+           }
+          },
+          {
+           "work": {
+            "title": "New World Theme (Going Home)",
+            "disambiguation": "Brian Rogers arrangement",
+            "attributes": [],
+            "id": "f320d365-2929-4d0f-a7b7-fe6ed05448f0",
+            "type": null
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "id": "bbe14a22-397e-40df-8d8a-bb99c4a5ba91",
+            "attributes": [],
+            "title": "Wistful Haven",
+            "disambiguation": "",
+            "type": null
+           },
+           "direction": "forward",
+           "type": "arrangement",
+           "target-type": "work"
+          },
+          {
+           "direction": "forward",
+           "type": "arrangement",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "type": null,
+            "title": "New World Symphony",
+            "disambiguation": "arr. James Last",
+            "attributes": [],
+            "id": "33b4d70a-a457-4e9e-833e-d292a246382c"
+           }
+          },
+          {
+           "work": {
+            "type": null,
+            "title": "Goin’ Home",
+            "disambiguation": "Carla Bley arrangement, From the Largo of the New World Symphony",
+            "attributes": [],
+            "id": "90130a4d-7a8d-4b09-a10f-b44d94978c23"
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "work": {
+            "type": null,
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: II. Largo",
+            "disambiguation": "arr. Dvorak for piano 4 hands",
+            "id": "d99ac10f-eb4a-4050-8b4e-762c6a4fbde1",
+            "attributes": []
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": [],
+           "work": {
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: II. Largo",
+            "disambiguation": "arr. Frederick George Shinn for organ",
+            "id": "1ea3771e-723c-4b78-af66-3b454de038eb",
+            "attributes": [],
+            "type": null
+           }
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": "Song",
+            "title": "Goin’ Home",
+            "disambiguation": "",
+            "id": "a570874d-500c-36c3-b2f8-76e06e311aa5",
+            "attributes": []
+           },
+           "direction": "forward",
+           "type": "based on",
+           "target-type": "work"
+          },
+          {
+           "target-type": "work",
+           "type": "based on",
+           "direction": "forward",
+           "work": {
+            "disambiguation": "",
+            "title": "Más allá",
+            "attributes": [],
+            "id": "67ce755a-74c1-4092-99e7-c93f60de7e86",
+            "type": "Song"
+           },
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "id": "919df064-46dd-43b7-9bb9-173dc16a5d92",
+            "attributes": [],
+            "title": "A New World",
+            "disambiguation": ""
+           },
+           "direction": "forward",
+           "type": "based on",
+           "target-type": "work"
+          },
+          {
+           "direction": "forward",
+           "target-type": "work",
+           "type": "based on",
+           "attributes": [],
+           "work": {
+            "type": "Song",
+            "id": "075c083a-55f9-4642-b13b-8c4461b8f6da",
+            "attributes": [],
+            "disambiguation": "",
+            "title": "夕陽下"
+           }
+          },
+          {
+           "work": {
+            "id": "b7349544-8f91-4b3d-ad48-a13c62ce8505",
+            "attributes": [],
+            "disambiguation": "",
+            "title": "New World Symphony",
+            "type": "Song"
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "based on",
+           "direction": "forward"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": "Song",
+            "title": "Wie die Zeit vergeht",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "1fd5f051-3705-470d-8f68-052d06bbc256"
+           },
+           "direction": "forward",
+           "type": "based on",
+           "target-type": "work"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "disambiguation": "",
+            "title": "Hooked on Classics, Part 3",
+            "id": "1b24920c-043c-4f18-8526-8ab04a389049",
+            "attributes": []
+           },
+           "direction": "backward",
+           "type": "medley",
+           "target-type": "work"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": "Song",
+            "disambiguation": "",
+            "title": "The Nuclear Fusion",
+            "id": "cfec12be-bb64-4f12-a11d-2e056021247d",
+            "attributes": []
+           },
+           "direction": "backward",
+           "target-type": "work",
+           "type": "musical quotation"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "title": "Going Home (Largo “From the New World”)",
+            "disambiguation": "James Last pop arrangement",
+            "attributes": [],
+            "id": "e1257c85-c7d8-3b88-89c8-ebb6f23d9dcb",
+            "type": null
+           },
+           "direction": "forward",
+           "type": "other version",
+           "target-type": "work"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "title": "Negro Spiritual Melody",
+            "disambiguation": "for violin and piano, Kreisler",
+            "attributes": [],
+            "id": "d74a1329-1210-4a22-b151-50139b8d24c9"
+           },
+           "direction": "forward",
+           "type": "other version",
+           "target-type": "work"
+          },
+          {
+           "work": {
+            "type": null,
+            "id": "7913621e-9532-3188-bed1-a04eec3ff1fa",
+            "attributes": [],
+            "disambiguation": "",
+            "title": "Sinfonía N.° 9, op. 95 “Nuevo mundo”: IV. Allegro con fuoco / II. Largo"
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "other version",
+           "direction": "forward"
+          },
+          {
+           "target-type": "work",
+           "type": "parts",
+           "direction": "backward",
+           "work": {
+            "type": "Symphony",
+            "disambiguation": "",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“",
+            "attributes": [],
+            "id": "aacb1ab0-c740-436a-a782-ed60026cf82b"
+           },
+           "attributes": [
+            "movement"
+           ]
+          }
+         ],
+         "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: II. Largo",
+         "disambiguation": "",
+         "attributes": [],
+         "id": "8596e5aa-85e1-4f76-907f-ea02aee39ea3"
+        },
+        "attributes": [],
+        "type": "performance",
+        "target-type": "work",
+        "direction": "forward"
+       }
+      ],
+      "length": 721000,
+      "first-release-date": "1967",
+      "genres": [
+       {
+        "count": 1,
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "name": "classical",
+        "disambiguation": ""
+       }
+      ],
+      "title": "Symphony no. 9. in E minor, op. 95: 2nd Movement. Largo",
+      "disambiguation": "",
+      "artist-credit": [
+       {
+        "artist": {
+         "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5",
+         "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976",
+         "type": "Orchestra",
+         "name": "Philharmonia Orchestra"
+        },
+        "joinphrase": ", ",
+        "name": "Philharmonia Orchestra"
+       },
+       {
+        "name": "Antal Doráti",
+        "joinphrase": "",
+        "artist": {
+         "type": "Person",
+         "name": "Antal Doráti",
+         "disambiguation": "conductor",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        }
+       }
+      ],
+      "id": "b9df4559-606a-4a3b-9690-87a3e29019ed"
+     },
+     "id": "176ee1c8-57dd-43f6-9302-13d0d496f4de",
+     "artist-credit": [
+      {
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "disambiguation": "composer",
+        "type": "Person",
+        "name": "Antonín Dvořák"
+       },
+       "joinphrase": "",
+       "name": "Dvořák"
+      }
+     ],
+     "position": 2,
+     "title": "Symphony no. 9. in E minor, op. 95: 2nd Movement. Largo",
+     "length": 721000
+    },
+    {
+     "length": 450000,
+     "artist-credit": [
+      {
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "type": "Person",
+        "name": "Antonín Dvořák",
+        "disambiguation": "composer"
+       },
+       "name": "Dvořák",
+       "joinphrase": ""
+      }
+     ],
+     "id": "17da77ae-c510-407d-896e-621e73105777",
+     "recording": {
+      "first-release-date": "1967",
+      "genres": [
+       {
+        "count": 1,
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "name": "classical",
+        "disambiguation": ""
+       }
+      ],
+      "relations": [
+       {
+        "attributes": [],
+        "type": "conductor",
+        "target-type": "artist",
+        "artist": {
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Antal Doráti",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        },
+        "direction": "backward"
+       },
+       {
+        "attributes": [],
+        "direction": "backward",
+        "artist": {
+         "type": "Orchestra",
+         "name": "Philharmonia Orchestra",
+         "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976",
+         "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5"
+        },
+        "type": "performing orchestra",
+        "target-type": "artist"
+       },
+       {
+        "target-type": "work",
+        "type": "performance",
+        "direction": "forward",
+        "work": {
+         "relations": [
+          {
+           "attributes": [],
+           "type": "composer",
+           "target-type": "artist",
+           "artist": {
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+            "disambiguation": "composer",
+            "type": "Person",
+            "name": "Antonín Dvořák"
+           },
+           "direction": "backward"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "id": "d1fb5ec4-579a-4051-938f-008e43f39f79",
+            "attributes": [],
+            "disambiguation": "arranged for piano by Nacar",
+            "title": "New World Symphony, mvt. III"
+           },
+           "direction": "forward",
+           "type": "arrangement",
+           "target-type": "work"
+          },
+          {
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": [],
+           "work": {
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: III. Scherzo. Molto vivace — Poco sostenuto",
+            "disambiguation": "arr. Dvorak for piano 4 hands",
+            "id": "c0b8f1ef-3000-4c34-abe9-3afd97c3fa20",
+            "attributes": [],
+            "type": null
+           }
+          },
+          {
+           "direction": "backward",
+           "target-type": "work",
+           "type": "parts",
+           "attributes": [
+            "movement"
+           ],
+           "work": {
+            "type": "Symphony",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“",
+            "disambiguation": "",
+            "id": "aacb1ab0-c740-436a-a782-ed60026cf82b",
+            "attributes": []
+           }
+          }
+         ],
+         "type": null,
+         "id": "3acb9f1c-9a4a-4421-bcce-2ebdfbf23b00",
+         "attributes": [],
+         "disambiguation": "",
+         "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: III. Scherzo. Molto vivace — Poco sostenuto"
+        },
+        "attributes": []
+       }
+      ],
+      "length": 450000,
+      "artist-credit": [
+       {
+        "joinphrase": ", ",
+        "name": "Philharmonia Orchestra",
+        "artist": {
+         "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5",
+         "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976",
+         "type": "Orchestra",
+         "name": "Philharmonia Orchestra"
+        }
+       },
+       {
+        "name": "Antal Doráti",
+        "joinphrase": "",
+        "artist": {
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Antal Doráti",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        }
+       }
+      ],
+      "id": "72c4cdca-0fad-4612-a20a-976733d543fa",
+      "title": "Symphony no. 9. in E minor, op. 95: 3rd Movement. Scherzo molto vivace",
+      "disambiguation": ""
+     },
+     "title": "Symphony no. 9. in E minor, op. 95: 3rd Movement. Scherzo molto vivace",
+     "position": 3
+    },
+    {
+     "length": 656000,
+     "title": "Symphony no. 9. in E minor, op. 95: 4th Movement. Allegro con fuoco",
+     "position": 4,
+     "id": "6a967b3b-5acf-4903-9cb9-9e28a208a05d",
+     "artist-credit": [
+      {
+       "name": "Dvořák",
+       "joinphrase": "",
+       "artist": {
+        "type": "Person",
+        "name": "Antonín Dvořák",
+        "disambiguation": "composer",
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+       }
+      }
+     ],
+     "recording": {
+      "relations": [
+       {
+        "type": "conductor",
+        "target-type": "artist",
+        "artist": {
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Antal Doráti"
+        },
+        "direction": "backward",
+        "attributes": []
+       },
+       {
+        "type": "performing orchestra",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5",
+         "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976",
+         "type": "Orchestra",
+         "name": "Philharmonia Orchestra"
+        },
+        "attributes": []
+       },
+       {
+        "direction": "forward",
+        "type": "performance",
+        "target-type": "work",
+        "attributes": [],
+        "work": {
+         "id": "3ac97fc0-6b66-413f-8cba-7ea5803697b3",
+         "attributes": [],
+         "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: IV. Allegro con fuoco",
+         "disambiguation": "",
+         "type": null,
+         "relations": [
+          {
+           "artist": {
+            "name": "Antonín Dvořák",
+            "type": "Person",
+            "disambiguation": "composer",
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+           },
+           "direction": "backward",
+           "target-type": "artist",
+           "type": "composer",
+           "attributes": []
+          },
+          {
+           "type": "arrangement",
+           "target-type": "work",
+           "direction": "forward",
+           "work": {
+            "id": "eef1f6e5-3560-334c-82be-37a2ba6ae00d",
+            "attributes": [],
+            "disambiguation": "for band, Leidzén",
+            "title": "The New World Symphony: Finale",
+            "type": null
+           },
+           "attributes": []
+          },
+          {
+           "work": {
+            "type": null,
+            "disambiguation": "catch-all for arrangements",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: IV. Allegro con fuoco",
+            "id": "479e2ea5-c641-4ef3-8c72-383c51070fbf",
+            "attributes": []
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "work": {
+            "type": "Symphony",
+            "title": "New World Symphony, mvt. IV",
+            "disambiguation": "arranged for piano by Nacar",
+            "id": "d2082146-ae0a-437a-abd4-b209013d6345",
+            "attributes": []
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "attributes": [],
+            "id": "a3749ccb-1cf5-4615-9e9d-cc415e4d4f4d",
+            "disambiguation": "arr. Dvorak for piano 4 hands",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: IV. Allegro con fuoco",
+            "type": null
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement"
+          },
+          {
+           "type": "based on",
+           "target-type": "work",
+           "direction": "forward",
+           "work": {
+            "type": null,
+            "title": "第四惑星「迷菓星」のテーマ(お菓子な世界)",
+            "disambiguation": "Parodius",
+            "attributes": [],
+            "id": "8884791e-7230-40ec-9120-3e4eb2e1e95a"
+           },
+           "attributes": []
+          },
+          {
+           "work": {
+            "type": "Soundtrack",
+            "id": "f2d14585-e954-4f50-8411-2771c2b0128a",
+            "attributes": [],
+            "title": "BR-003",
+            "disambiguation": ""
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "based on",
+           "direction": "forward"
+          },
+          {
+           "target-type": "work",
+           "type": "based on",
+           "direction": "forward",
+           "work": {
+            "type": "Soundtrack",
+            "attributes": [],
+            "id": "90262e0f-ea4b-43c1-a6c6-dd7c5364aa70",
+            "title": "The Paradeisos",
+            "disambiguation": ""
+           },
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "work": {
+            "title": "The Wizard's Last Rhymes",
+            "disambiguation": "",
+            "id": "9a244de7-b533-456d-b35f-1985e0a43f0d",
+            "attributes": [],
+            "type": "Song"
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "type": "based on"
+          },
+          {
+           "target-type": "work",
+           "type": "medley",
+           "direction": "backward",
+           "work": {
+            "title": "“Unbegun” Symphony: Andante—Allegro",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "39e72365-7df9-3bf2-8a7a-de2470b28c3c",
+            "type": null
+           },
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "work": {
+            "title": "Hooked on America",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "eaca1114-c1c2-4e57-a6bf-8d29e719fe3e",
+            "type": null
+           },
+           "direction": "backward",
+           "target-type": "work",
+           "type": "medley"
+          },
+          {
+           "work": {
+            "title": "Quodlibet for Small Orchestra: Allegro",
+            "disambiguation": "3rd movement",
+            "id": "5634ae05-3044-41cd-9fc1-42b5d4c66c7b",
+            "attributes": [],
+            "type": null
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "medley",
+           "direction": "backward"
+          },
+          {
+           "direction": "backward",
+           "target-type": "work",
+           "type": "musical quotation",
+           "attributes": [],
+           "work": {
+            "title": "In eternum",
+            "disambiguation": "",
+            "id": "f9682c24-f2af-4a24-b1b5-3af447435896",
+            "attributes": [],
+            "type": "Song"
+           }
+          },
+          {
+           "direction": "backward",
+           "type": "musical quotation",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "type": "Song",
+            "attributes": [],
+            "id": "9a244de7-b533-456d-b35f-1985e0a43f0d",
+            "title": "The Wizard's Last Rhymes",
+            "disambiguation": ""
+           }
+          },
+          {
+           "attributes": [],
+           "work": {
+            "title": "Sinfonía N.° 9, op. 95 “Nuevo mundo”: IV. Allegro con fuoco / II. Largo",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "7913621e-9532-3188-bed1-a04eec3ff1fa",
+            "type": null
+           },
+           "direction": "forward",
+           "type": "other version",
+           "target-type": "work"
+          },
+          {
+           "attributes": [
+            "movement"
+           ],
+           "work": {
+            "type": "Symphony",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "aacb1ab0-c740-436a-a782-ed60026cf82b"
+           },
+           "direction": "backward",
+           "type": "parts",
+           "target-type": "work"
+          }
+         ]
+        }
+       }
+      ],
+      "length": 656000,
+      "first-release-date": "1967",
+      "genres": [
+       {
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "count": 1,
+        "disambiguation": "",
+        "name": "classical"
+       }
+      ],
+      "title": "Symphony no. 9. in E minor, op. 95: 4th Movement. Allegro con fuoco",
+      "disambiguation": "",
+      "artist-credit": [
+       {
+        "name": "Philharmonia Orchestra",
+        "joinphrase": ", ",
+        "artist": {
+         "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5",
+         "type": "Orchestra",
+         "name": "Philharmonia Orchestra",
+         "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976"
+        }
+       },
+       {
+        "artist": {
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+         "name": "Antal Doráti",
+         "type": "Person",
+         "disambiguation": "conductor"
+        },
+        "name": "Antal Doráti",
+        "joinphrase": ""
+       }
+      ],
+      "id": "0a1a2709-0c27-4d0a-957a-e857e4fb4925"
+     }
+    }
+   ]
+  }
+ ],
+ "artist-credit": [
+  {
+   "name": "Dvořák",
+   "joinphrase": "; ",
+   "artist": {
+    "type": "Person",
+    "name": "Antonín Dvořák",
+    "disambiguation": "composer",
+    "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+    "genres": [
+     {
+      "count": 7,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "name": "classical",
+      "disambiguation": ""
+     },
+     {
+      "count": 1,
+      "id": "7969288f-182d-4cef-b68d-870cc4c753da",
+      "disambiguation": "",
+      "name": "concerto"
+     },
+     {
+      "count": 1,
+      "id": "4ae63770-68af-4fae-b0f1-5e53f372c743",
+      "name": "instrumental",
+      "disambiguation": ""
+     },
+     {
+      "id": "56e0b906-1018-4a55-8ec7-86746272116e",
+      "count": 1,
+      "disambiguation": "",
+      "name": "opera"
+     },
+     {
+      "disambiguation": "",
+      "name": "orchestral",
+      "count": 1,
+      "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871"
+     },
+     {
+      "disambiguation": "",
+      "name": "romantic classical",
+      "count": 1,
+      "id": "bdebe8fd-c5b6-4b89-bb2a-ece612f1caa7"
+     },
+     {
+      "disambiguation": "",
+      "name": "symphony",
+      "id": "50294a4d-61f0-4dc8-a20f-4708d52fe78a",
+      "count": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "Antal Doráti",
+   "joinphrase": ", ",
+   "artist": {
+    "name": "Antal Doráti",
+    "type": "Person",
+    "disambiguation": "conductor",
+    "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+    "genres": [
+     {
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "count": 2,
+      "disambiguation": "",
+      "name": "classical"
+     }
+    ]
+   }
+  },
+  {
+   "artist": {
+    "disambiguation": "London orchestra, known as New Philharmonia Orchestra from 1964–1976",
+    "type": "Orchestra",
+    "name": "Philharmonia Orchestra",
+    "genres": [
+     {
+      "disambiguation": "",
+      "name": "classical",
+      "count": 3,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4"
+     }
+    ],
+    "id": "5610302e-bfd9-421c-80e2-03d790a0f5e5"
+   },
+   "joinphrase": "",
+   "name": "Philharmonia Orchestra"
+  }
+ ],
+ "relations": [],
+ "date": "1967",
+ "label-info": [
+  {
+   "catalog-number": "PFS 4128",
+   "label": {
+    "genres": [
+     {
+      "count": 3,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "name": "classical",
+      "disambiguation": ""
+     },
+     {
+      "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+      "count": 1,
+      "name": "jazz",
+      "disambiguation": ""
+     }
+    ],
+    "id": "f18f3b31-8263-4de3-966a-fda317492d3d",
+    "label-code": 171,
+    "disambiguation": "",
+    "type": "Imprint",
+    "name": "Decca Records"
+   }
+  }
+ ],
+ "genres": [],
+ "id": "55e7207f-c81b-46cf-80d4-55df6e1928d8",
+ "status": "Official"
+}

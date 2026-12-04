@@ -346,12 +346,18 @@ impl MusicBrainz {
         Ok((genres, types))
     }
 
+    /// A release with its tracks, and what [`crate::classical`] needs to
+    /// credit it: its genres, each recording's performers and works, and
+    /// each work's composers. All of it comes in this one request, so a
+    /// release costs one request against the rate limit however it is
+    /// credited.
     pub async fn release(&self, id: &str) -> Result<Release, MbError> {
         self.get(
             &format!("release/{id}"),
             &[(
                 "inc",
-                "recordings+artist-credits+release-groups+media+labels",
+                "recordings+artist-credits+release-groups+media+labels+genres\
+                 +recording-level-rels+work-rels+work-level-rels+artist-rels",
             )],
         )
         .await
@@ -644,10 +650,13 @@ pub struct ArtistCredit {
     pub artist: Artist,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Artist {
     pub id: String,
     pub name: String,
+    /// "Person", "Orchestra", "Choir"…, given on a relationship's artist.
+    #[serde(rename = "type", default)]
+    pub kind: Option<String>,
 }
 
 /// "Artist A feat. Artist B", as the credit reads.
@@ -684,6 +693,8 @@ pub struct Release {
     pub label_info: Vec<LabelInfo>,
     #[serde(default)]
     pub media: Vec<Medium>,
+    #[serde(default)]
+    pub genres: Vec<Genre>,
     /// Discogs' own cover image, for a `discogs:`-sourced release; a
     /// MusicBrainz release has none, and its art comes from the Cover Art
     /// Archive instead.
@@ -763,6 +774,13 @@ pub struct ReleaseGroup {
     pub primary_type: Option<String>,
     #[serde(rename = "secondary-types", default)]
     pub secondary_types: Vec<String>,
+    #[serde(default)]
+    pub genres: Vec<Genre>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct Genre {
+    pub name: String,
 }
 
 impl ReleaseGroup {
@@ -839,6 +857,30 @@ pub struct ReleaseTrack {
 pub struct Recording {
     pub id: String,
     pub length: Option<u64>,
+    /// Its performers and the works it performs, when looked up with them.
+    #[serde(default)]
+    pub relations: Vec<Relation>,
+}
+
+/// A relationship to an artist or a work. Only the parts
+/// [`crate::classical`] reads are kept.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Relation {
+    /// "performer", "instrument", "conductor", "performance", "composer"…
+    #[serde(rename = "type")]
+    pub kind: String,
+    #[serde(default)]
+    pub attributes: Vec<String>,
+    pub artist: Option<Artist>,
+    pub work: Option<Work>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct Work {
+    pub id: String,
+    /// The work's own relationships: its composers among them.
+    #[serde(default)]
+    pub relations: Vec<Relation>,
 }
 
 #[cfg(test)]

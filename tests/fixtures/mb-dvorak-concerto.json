@@ -1,0 +1,1762 @@
+{
+ "artist-credit": [
+  {
+   "artist": {
+    "name": "Antonín Dvořák",
+    "type": "Person",
+    "disambiguation": "composer",
+    "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+    "genres": [
+     {
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "count": 7,
+      "disambiguation": "",
+      "name": "classical"
+     },
+     {
+      "disambiguation": "",
+      "name": "concerto",
+      "count": 1,
+      "id": "7969288f-182d-4cef-b68d-870cc4c753da"
+     },
+     {
+      "name": "instrumental",
+      "disambiguation": "",
+      "id": "4ae63770-68af-4fae-b0f1-5e53f372c743",
+      "count": 1
+     },
+     {
+      "disambiguation": "",
+      "name": "opera",
+      "count": 1,
+      "id": "56e0b906-1018-4a55-8ec7-86746272116e"
+     },
+     {
+      "disambiguation": "",
+      "name": "orchestral",
+      "count": 1,
+      "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871"
+     },
+     {
+      "disambiguation": "",
+      "name": "romantic classical",
+      "id": "bdebe8fd-c5b6-4b89-bb2a-ece612f1caa7",
+      "count": 1
+     },
+     {
+      "count": 2,
+      "id": "50294a4d-61f0-4dc8-a20f-4708d52fe78a",
+      "disambiguation": "",
+      "name": "symphony"
+     }
+    ]
+   },
+   "joinphrase": "; ",
+   "name": "Dvořák"
+  },
+  {
+   "artist": {
+    "genres": [
+     {
+      "count": 1,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "name": "classical",
+      "disambiguation": ""
+     }
+    ],
+    "id": "e6dfd29a-5c7d-4708-9ff5-25cd5f5de5b5",
+    "disambiguation": "cellist and conductor",
+    "name": "Heinrich Schiff",
+    "type": "Person"
+   },
+   "name": "Heinrich Schiff",
+   "joinphrase": ", "
+  },
+  {
+   "artist": {
+    "genres": [
+     {
+      "name": "classical",
+      "disambiguation": "",
+      "count": 2,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4"
+     }
+    ],
+    "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+    "disambiguation": "",
+    "type": "Orchestra",
+    "name": "Koninklijk Concertgebouworkest"
+   },
+   "name": "Royal Concertgebouw Orchestra",
+   "joinphrase": ", "
+  },
+  {
+   "name": "Sir Colin Davis",
+   "joinphrase": ", ",
+   "artist": {
+    "genres": [
+     {
+      "name": "classical",
+      "disambiguation": "",
+      "count": 3,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4"
+     },
+     {
+      "count": 1,
+      "id": "bf9955d6-c3eb-466d-95ca-30f3848fc9ea",
+      "name": "western classical",
+      "disambiguation": ""
+     }
+    ],
+    "id": "68ee0381-c3a6-4b41-ad68-9de513e8e97f",
+    "disambiguation": "English conductor",
+    "name": "Sir Colin Davis",
+    "type": "Person"
+   }
+  },
+  {
+   "artist": {
+    "name": "Antal Doráti",
+    "type": "Person",
+    "disambiguation": "conductor",
+    "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+    "genres": [
+     {
+      "disambiguation": "",
+      "name": "classical",
+      "count": 2,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4"
+     }
+    ]
+   },
+   "name": "Antal Doráti",
+   "joinphrase": ""
+  }
+ ],
+ "media": [
+  {
+   "tracks": [
+    {
+     "length": 884000,
+     "recording": {
+      "id": "3dbf3dca-12c8-4c54-b86c-ae4267ed3927",
+      "artist-credit": [
+       {
+        "name": "Heinrich Schiff",
+        "joinphrase": ", ",
+        "artist": {
+         "disambiguation": "cellist and conductor",
+         "type": "Person",
+         "name": "Heinrich Schiff",
+         "id": "e6dfd29a-5c7d-4708-9ff5-25cd5f5de5b5"
+        }
+       },
+       {
+        "artist": {
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+         "disambiguation": "",
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra"
+        },
+        "name": "Royal Concertgebouw Orchestra",
+        "joinphrase": ", "
+       },
+       {
+        "artist": {
+         "name": "Sir Colin Davis",
+         "type": "Person",
+         "disambiguation": "English conductor",
+         "id": "68ee0381-c3a6-4b41-ad68-9de513e8e97f"
+        },
+        "name": "Sir Colin Davis",
+        "joinphrase": ""
+       }
+      ],
+      "disambiguation": "",
+      "title": "Cellokonzert h-Moll, Op. 104: Allegro",
+      "genres": [
+       {
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "count": 1,
+        "disambiguation": "",
+        "name": "classical"
+       },
+       {
+        "name": "concerto",
+        "disambiguation": "",
+        "count": 1,
+        "id": "7969288f-182d-4cef-b68d-870cc4c753da"
+       }
+      ],
+      "first-release-date": "1981",
+      "length": 884120,
+      "relations": [
+       {
+        "attributes": [],
+        "type": "conductor",
+        "target-type": "artist",
+        "artist": {
+         "type": "Person",
+         "name": "Sir Colin Davis",
+         "disambiguation": "English conductor",
+         "id": "68ee0381-c3a6-4b41-ad68-9de513e8e97f"
+        },
+        "direction": "backward"
+       },
+       {
+        "artist": {
+         "id": "e6dfd29a-5c7d-4708-9ff5-25cd5f5de5b5",
+         "type": "Person",
+         "name": "Heinrich Schiff",
+         "disambiguation": "cellist and conductor"
+        },
+        "attributes": [
+         "cello"
+        ],
+        "attribute-credits": {},
+        "direction": "backward",
+        "target-type": "artist",
+        "type": "instrument"
+       },
+       {
+        "target-type": "artist",
+        "type": "performing orchestra",
+        "artist": {
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra",
+         "disambiguation": "",
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf"
+        },
+        "direction": "backward",
+        "attributes": []
+       },
+       {
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Vittorio Negri",
+         "id": "ebb51351-76d3-4fa7-8b9f-6bbce6f0fa7d"
+        },
+        "type": "producer",
+        "target-type": "artist",
+        "attributes": []
+       },
+       {
+        "target-type": "work",
+        "type": "performance",
+        "direction": "forward",
+        "work": {
+         "title": "Cello Concerto in B minor, op. 104: I. Allegro",
+         "disambiguation": "",
+         "attributes": [],
+         "id": "710830c6-79d6-30ee-956d-f7079681ddf5",
+         "type": null,
+         "relations": [
+          {
+           "attributes": [],
+           "artist": {
+            "name": "Antonín Dvořák",
+            "type": "Person",
+            "disambiguation": "composer",
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+           },
+           "direction": "backward",
+           "target-type": "artist",
+           "type": "composer"
+          },
+          {
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": [],
+           "work": {
+            "title": "Cello Concerto in B minor, op. 104: I. Allegro",
+            "disambiguation": "catch-all for arrangements",
+            "id": "d564f78b-28f1-4623-973f-8a7f4ebf02bc",
+            "attributes": [],
+            "type": null
+           }
+          },
+          {
+           "target-type": "work",
+           "type": "parts",
+           "direction": "backward",
+           "work": {
+            "type": "Concerto",
+            "disambiguation": "",
+            "title": "Cello Concerto in B minor, op. 104",
+            "id": "7c7657b6-86af-3a86-9c20-21e88c92544c",
+            "attributes": []
+           },
+           "attributes": [
+            "movement"
+           ]
+          }
+         ]
+        },
+        "attributes": []
+       }
+      ]
+     },
+     "id": "ba16752e-2eb6-459f-9727-29fe9acaf71c",
+     "artist-credit": [
+      {
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "disambiguation": "composer",
+        "name": "Antonín Dvořák",
+        "type": "Person"
+       },
+       "name": "Antonín Dvořák",
+       "joinphrase": ""
+      }
+     ],
+     "position": 1,
+     "title": "Cello Concerto in B minor, op. 104: I. Allegro"
+    },
+    {
+     "length": 699000,
+     "id": "b3c4c22e-a0c5-4847-86a9-1357b872f480",
+     "artist-credit": [
+      {
+       "joinphrase": "",
+       "name": "Antonín Dvořák",
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "type": "Person",
+        "name": "Antonín Dvořák",
+        "disambiguation": "composer"
+       }
+      }
+     ],
+     "recording": {
+      "title": "Cellokonzert h-Moll, Op. 104: Adagio ma non troppo",
+      "disambiguation": "",
+      "artist-credit": [
+       {
+        "joinphrase": ", ",
+        "name": "Heinrich Schiff",
+        "artist": {
+         "id": "e6dfd29a-5c7d-4708-9ff5-25cd5f5de5b5",
+         "disambiguation": "cellist and conductor",
+         "name": "Heinrich Schiff",
+         "type": "Person"
+        }
+       },
+       {
+        "name": "Royal Concertgebouw Orchestra",
+        "joinphrase": ", ",
+        "artist": {
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+         "disambiguation": "",
+         "type": "Orchestra",
+         "name": "Koninklijk Concertgebouworkest"
+        }
+       },
+       {
+        "artist": {
+         "id": "68ee0381-c3a6-4b41-ad68-9de513e8e97f",
+         "name": "Sir Colin Davis",
+         "type": "Person",
+         "disambiguation": "English conductor"
+        },
+        "joinphrase": "",
+        "name": "Sir Colin Davis"
+       }
+      ],
+      "id": "9bac1404-bfcc-44c5-833d-a9a55899cae3",
+      "relations": [
+       {
+        "attributes": [],
+        "direction": "backward",
+        "artist": {
+         "id": "68ee0381-c3a6-4b41-ad68-9de513e8e97f",
+         "name": "Sir Colin Davis",
+         "type": "Person",
+         "disambiguation": "English conductor"
+        },
+        "target-type": "artist",
+        "type": "conductor"
+       },
+       {
+        "attribute-credits": {},
+        "direction": "backward",
+        "target-type": "artist",
+        "type": "instrument",
+        "artist": {
+         "disambiguation": "cellist and conductor",
+         "name": "Heinrich Schiff",
+         "type": "Person",
+         "id": "e6dfd29a-5c7d-4708-9ff5-25cd5f5de5b5"
+        },
+        "attributes": [
+         "cello"
+        ]
+       },
+       {
+        "attributes": [],
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "",
+         "type": "Orchestra",
+         "name": "Koninklijk Concertgebouworkest",
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf"
+        },
+        "type": "performing orchestra",
+        "target-type": "artist"
+       },
+       {
+        "type": "producer",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Vittorio Negri",
+         "id": "ebb51351-76d3-4fa7-8b9f-6bbce6f0fa7d"
+        },
+        "attributes": []
+       },
+       {
+        "attributes": [],
+        "work": {
+         "disambiguation": "",
+         "title": "Cello Concerto in B minor, op. 104: II. Adagio ma non troppo",
+         "id": "7ac7bb10-188c-3a75-af56-629263fda0c1",
+         "attributes": [],
+         "relations": [
+          {
+           "attributes": [],
+           "direction": "backward",
+           "artist": {
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+            "disambiguation": "composer",
+            "name": "Antonín Dvořák",
+            "type": "Person"
+           },
+           "type": "composer",
+           "target-type": "artist"
+          },
+          {
+           "type": "parts",
+           "target-type": "work",
+           "direction": "backward",
+           "work": {
+            "title": "Cello Concerto in B minor, op. 104",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "7c7657b6-86af-3a86-9c20-21e88c92544c",
+            "type": "Concerto"
+           },
+           "attributes": [
+            "movement"
+           ]
+          }
+         ],
+         "type": null
+        },
+        "direction": "forward",
+        "target-type": "work",
+        "type": "performance"
+       }
+      ],
+      "length": 699000,
+      "first-release-date": "1981",
+      "genres": [
+       {
+        "disambiguation": "",
+        "name": "classical",
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "count": 1
+       },
+       {
+        "count": 1,
+        "id": "7969288f-182d-4cef-b68d-870cc4c753da",
+        "name": "concerto",
+        "disambiguation": ""
+       }
+      ]
+     },
+     "title": "Cello Concerto in B minor, op. 104: II. Adagio ma non troppo",
+     "position": 2
+    },
+    {
+     "title": "Cello Concerto in B minor, op. 104: III. Finale. Allegro moderato",
+     "position": 3,
+     "artist-credit": [
+      {
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "disambiguation": "composer",
+        "type": "Person",
+        "name": "Antonín Dvořák"
+       },
+       "joinphrase": "",
+       "name": "Antonín Dvořák"
+      }
+     ],
+     "id": "1f25d2fe-c715-4dd9-ab56-47d0b6f0d681",
+     "recording": {
+      "title": "Cellokonzert h-Moll, Op. 104: Finale: Allegro moderato",
+      "disambiguation": "",
+      "id": "0ee7a438-1028-4308-8a0d-803d3766cc16",
+      "artist-credit": [
+       {
+        "name": "Heinrich Schiff",
+        "joinphrase": ", ",
+        "artist": {
+         "id": "e6dfd29a-5c7d-4708-9ff5-25cd5f5de5b5",
+         "disambiguation": "cellist and conductor",
+         "type": "Person",
+         "name": "Heinrich Schiff"
+        }
+       },
+       {
+        "name": "Royal Concertgebouw Orchestra",
+        "joinphrase": ", ",
+        "artist": {
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra",
+         "disambiguation": ""
+        }
+       },
+       {
+        "artist": {
+         "type": "Person",
+         "name": "Sir Colin Davis",
+         "disambiguation": "English conductor",
+         "id": "68ee0381-c3a6-4b41-ad68-9de513e8e97f"
+        },
+        "joinphrase": "",
+        "name": "Sir Colin Davis"
+       }
+      ],
+      "length": 733000,
+      "relations": [
+       {
+        "type": "conductor",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "id": "68ee0381-c3a6-4b41-ad68-9de513e8e97f",
+         "disambiguation": "English conductor",
+         "name": "Sir Colin Davis",
+         "type": "Person"
+        },
+        "attributes": []
+       },
+       {
+        "target-type": "artist",
+        "type": "instrument",
+        "attribute-credits": {},
+        "direction": "backward",
+        "attributes": [
+         "cello"
+        ],
+        "artist": {
+         "type": "Person",
+         "name": "Heinrich Schiff",
+         "disambiguation": "cellist and conductor",
+         "id": "e6dfd29a-5c7d-4708-9ff5-25cd5f5de5b5"
+        }
+       },
+       {
+        "attributes": [],
+        "target-type": "artist",
+        "type": "performing orchestra",
+        "direction": "backward",
+        "artist": {
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra",
+         "disambiguation": ""
+        }
+       },
+       {
+        "artist": {
+         "name": "Vittorio Negri",
+         "type": "Person",
+         "disambiguation": "conductor",
+         "id": "ebb51351-76d3-4fa7-8b9f-6bbce6f0fa7d"
+        },
+        "direction": "backward",
+        "type": "producer",
+        "target-type": "artist",
+        "attributes": []
+       },
+       {
+        "direction": "forward",
+        "target-type": "work",
+        "type": "performance",
+        "attributes": [],
+        "work": {
+         "disambiguation": "",
+         "title": "Cello Concerto in B minor, op. 104: III. Finale. Allegro moderato – Andante – Allegro vivo",
+         "attributes": [],
+         "id": "1a49f8cc-1b48-3b84-b2a8-f8a8fec80b06",
+         "type": null,
+         "relations": [
+          {
+           "attributes": [],
+           "type": "composer",
+           "target-type": "artist",
+           "direction": "backward",
+           "artist": {
+            "name": "Antonín Dvořák",
+            "type": "Person",
+            "disambiguation": "composer",
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+           }
+          },
+          {
+           "target-type": "work",
+           "type": "parts",
+           "direction": "backward",
+           "work": {
+            "title": "Cello Concerto in B minor, op. 104",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "7c7657b6-86af-3a86-9c20-21e88c92544c",
+            "type": "Concerto"
+           },
+           "attributes": [
+            "movement"
+           ]
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "id": "e106bd03-8a60-49bf-8b48-93ebed9cfb36",
+            "attributes": [],
+            "disambiguation": "original finale (not the one usually played)",
+            "title": "Cello Concerto in B minor, op. 104: III. Finale"
+           },
+           "direction": "backward",
+           "type": "revision of",
+           "target-type": "work"
+          }
+         ]
+        }
+       }
+      ],
+      "first-release-date": "1981",
+      "genres": [
+       {
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "count": 1,
+        "disambiguation": "",
+        "name": "classical"
+       },
+       {
+        "count": 1,
+        "id": "7969288f-182d-4cef-b68d-870cc4c753da",
+        "name": "concerto",
+        "disambiguation": ""
+       }
+      ]
+     },
+     "length": 733000
+    },
+    {
+     "position": 4,
+     "title": "Symphony no. 9 in E minor, op. 95 “From the New World”: I. Adagio - Allegro molto",
+     "recording": {
+      "artist-credit": [
+       {
+        "artist": {
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra",
+         "disambiguation": "",
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf"
+        },
+        "name": "Koninklijk Concertgebouworkest",
+        "joinphrase": ", "
+       },
+       {
+        "artist": {
+         "disambiguation": "conductor",
+         "name": "Antal Doráti",
+         "type": "Person",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        },
+        "joinphrase": "",
+        "name": "Antal Doráti"
+       }
+      ],
+      "id": "94e4b2ea-666e-4eec-9ce2-e2250336157e",
+      "disambiguation": "",
+      "title": "Symphony No.9 in E minor \"From the New World\", Op. 95: I. Adagio - Allegro molto",
+      "genres": [],
+      "first-release-date": "1994",
+      "relations": [
+       {
+        "target-type": "artist",
+        "type": "conductor",
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Antal Doráti",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        },
+        "attributes": []
+       },
+       {
+        "attributes": [],
+        "type": "performing orchestra",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "type": "Orchestra",
+         "name": "Koninklijk Concertgebouworkest",
+         "disambiguation": "",
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf"
+        }
+       },
+       {
+        "attributes": [],
+        "work": {
+         "id": "aec2489b-051c-4892-8df5-6c601877e5f6",
+         "attributes": [],
+         "disambiguation": "",
+         "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: I. Adagio — Allegro molto",
+         "type": null,
+         "relations": [
+          {
+           "direction": "backward",
+           "artist": {
+            "disambiguation": "composer",
+            "type": "Person",
+            "name": "Antonín Dvořák",
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+           },
+           "target-type": "artist",
+           "type": "composer",
+           "attributes": []
+          },
+          {
+           "work": {
+            "type": null,
+            "id": "b6ec5dcb-5b7a-4a0a-920d-8d34cf62123d",
+            "attributes": [],
+            "disambiguation": "arranged for piano by Nacar",
+            "title": "New World Symphony, mvt. I"
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "attributes": [],
+            "id": "633fe13d-5a44-462b-b13a-2b60cecc060c",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: I. Adagio — Allegro molto",
+            "disambiguation": "catch-all for arrangements"
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement"
+          },
+          {
+           "type": "arrangement",
+           "target-type": "work",
+           "direction": "forward",
+           "work": {
+            "disambiguation": "arr. Dvorak for piano 4 hands",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: I. Adagio — Allegro molto",
+            "attributes": [],
+            "id": "d15e5922-189c-45bf-ac69-af8f746fc69e",
+            "type": null
+           },
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "title": "Hooked on America",
+            "disambiguation": "",
+            "id": "eaca1114-c1c2-4e57-a6bf-8d29e719fe3e",
+            "attributes": []
+           },
+           "direction": "backward",
+           "type": "medley",
+           "target-type": "work"
+          },
+          {
+           "attributes": [
+            "movement"
+           ],
+           "work": {
+            "type": "Symphony",
+            "id": "aacb1ab0-c740-436a-a782-ed60026cf82b",
+            "attributes": [],
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“",
+            "disambiguation": ""
+           },
+           "direction": "backward",
+           "type": "parts",
+           "target-type": "work"
+          }
+         ]
+        },
+        "direction": "forward",
+        "target-type": "work",
+        "type": "performance"
+       }
+      ],
+      "length": 534493
+     },
+     "artist-credit": [
+      {
+       "name": "Antonín Dvořák",
+       "joinphrase": "",
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "disambiguation": "composer",
+        "type": "Person",
+        "name": "Antonín Dvořák"
+       }
+      }
+     ],
+     "id": "3499d4a1-420c-4e6e-9cc1-fe328ee1a539",
+     "length": 534493
+    },
+    {
+     "length": 741173,
+     "title": "Symphony no. 9 in E minor, op. 95 “From the New World”: II. Largo",
+     "position": 5,
+     "id": "05b6b075-29a7-4e2b-9d56-91b6ddc95d2c",
+     "artist-credit": [
+      {
+       "name": "Antonín Dvořák",
+       "joinphrase": "",
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "type": "Person",
+        "name": "Antonín Dvořák",
+        "disambiguation": "composer"
+       }
+      }
+     ],
+     "recording": {
+      "first-release-date": "1994",
+      "genres": [],
+      "relations": [
+       {
+        "attributes": [],
+        "type": "conductor",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "conductor",
+         "name": "Antal Doráti",
+         "type": "Person",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        }
+       },
+       {
+        "type": "performing orchestra",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "",
+         "type": "Orchestra",
+         "name": "Koninklijk Concertgebouworkest",
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf"
+        },
+        "attributes": []
+       },
+       {
+        "attributes": [],
+        "work": {
+         "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: II. Largo",
+         "disambiguation": "",
+         "id": "8596e5aa-85e1-4f76-907f-ea02aee39ea3",
+         "attributes": [],
+         "relations": [
+          {
+           "direction": "backward",
+           "artist": {
+            "name": "Antonín Dvořák",
+            "type": "Person",
+            "disambiguation": "composer",
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+           },
+           "type": "composer",
+           "target-type": "artist",
+           "attributes": []
+          },
+          {
+           "work": {
+            "type": null,
+            "attributes": [],
+            "id": "fa3ad242-020a-43e0-9c07-eed408bf6229",
+            "disambiguation": "catch‐all for arrangements",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: II. Largo"
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": [],
+           "work": {
+            "type": null,
+            "disambiguation": "arr. Ellerby",
+            "title": "Largo (New World Symphony)",
+            "attributes": [],
+            "id": "24f0f522-b8aa-4ea7-a3d1-0b3c4f4b9112"
+           }
+          },
+          {
+           "direction": "forward",
+           "type": "arrangement",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "title": "New World Symphony, mvt. II",
+            "disambiguation": "arranged for piano by Nacar",
+            "attributes": [],
+            "id": "34e6d4cd-3469-4f37-936f-c2560b2eac3f",
+            "type": null
+           }
+          },
+          {
+           "attributes": [],
+           "work": {
+            "disambiguation": "Brian Rogers arrangement",
+            "title": "New World Theme (Going Home)",
+            "attributes": [],
+            "id": "f320d365-2929-4d0f-a7b7-fe6ed05448f0",
+            "type": null
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "id": "bbe14a22-397e-40df-8d8a-bb99c4a5ba91",
+            "attributes": [],
+            "disambiguation": "",
+            "title": "Wistful Haven"
+           },
+           "direction": "forward",
+           "type": "arrangement",
+           "target-type": "work"
+          },
+          {
+           "work": {
+            "id": "33b4d70a-a457-4e9e-833e-d292a246382c",
+            "attributes": [],
+            "disambiguation": "arr. James Last",
+            "title": "New World Symphony",
+            "type": null
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward"
+          },
+          {
+           "direction": "forward",
+           "type": "arrangement",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "type": null,
+            "attributes": [],
+            "id": "90130a4d-7a8d-4b09-a10f-b44d94978c23",
+            "title": "Goin’ Home",
+            "disambiguation": "Carla Bley arrangement, From the Largo of the New World Symphony"
+           }
+          },
+          {
+           "work": {
+            "attributes": [],
+            "id": "d99ac10f-eb4a-4050-8b4e-762c6a4fbde1",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: II. Largo",
+            "disambiguation": "arr. Dvorak for piano 4 hands",
+            "type": null
+           },
+           "attributes": [],
+           "type": "arrangement",
+           "target-type": "work",
+           "direction": "forward"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "disambiguation": "arr. Frederick George Shinn for organ",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: II. Largo",
+            "id": "1ea3771e-723c-4b78-af66-3b454de038eb",
+            "attributes": [],
+            "type": null
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement"
+          },
+          {
+           "work": {
+            "type": "Song",
+            "attributes": [],
+            "id": "a570874d-500c-36c3-b2f8-76e06e311aa5",
+            "title": "Goin’ Home",
+            "disambiguation": ""
+           },
+           "attributes": [],
+           "type": "based on",
+           "target-type": "work",
+           "direction": "forward"
+          },
+          {
+           "direction": "forward",
+           "target-type": "work",
+           "type": "based on",
+           "attributes": [],
+           "work": {
+            "type": "Song",
+            "attributes": [],
+            "id": "67ce755a-74c1-4092-99e7-c93f60de7e86",
+            "disambiguation": "",
+            "title": "Más allá"
+           }
+          },
+          {
+           "work": {
+            "title": "A New World",
+            "disambiguation": "",
+            "id": "919df064-46dd-43b7-9bb9-173dc16a5d92",
+            "attributes": [],
+            "type": null
+           },
+           "attributes": [],
+           "type": "based on",
+           "target-type": "work",
+           "direction": "forward"
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": "Song",
+            "id": "075c083a-55f9-4642-b13b-8c4461b8f6da",
+            "attributes": [],
+            "title": "夕陽下",
+            "disambiguation": ""
+           },
+           "direction": "forward",
+           "type": "based on",
+           "target-type": "work"
+          },
+          {
+           "target-type": "work",
+           "type": "based on",
+           "direction": "forward",
+           "work": {
+            "type": "Song",
+            "title": "New World Symphony",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "b7349544-8f91-4b3d-ad48-a13c62ce8505"
+           },
+           "attributes": []
+          },
+          {
+           "direction": "forward",
+           "type": "based on",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "type": "Song",
+            "id": "1fd5f051-3705-470d-8f68-052d06bbc256",
+            "attributes": [],
+            "disambiguation": "",
+            "title": "Wie die Zeit vergeht"
+           }
+          },
+          {
+           "work": {
+            "disambiguation": "",
+            "title": "Hooked on Classics, Part 3",
+            "attributes": [],
+            "id": "1b24920c-043c-4f18-8526-8ab04a389049",
+            "type": null
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "medley",
+           "direction": "backward"
+          },
+          {
+           "direction": "backward",
+           "type": "musical quotation",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "title": "The Nuclear Fusion",
+            "disambiguation": "",
+            "id": "cfec12be-bb64-4f12-a11d-2e056021247d",
+            "attributes": [],
+            "type": "Song"
+           }
+          },
+          {
+           "type": "other version",
+           "target-type": "work",
+           "direction": "forward",
+           "work": {
+            "attributes": [],
+            "id": "e1257c85-c7d8-3b88-89c8-ebb6f23d9dcb",
+            "title": "Going Home (Largo “From the New World”)",
+            "disambiguation": "James Last pop arrangement",
+            "type": null
+           },
+           "attributes": []
+          },
+          {
+           "direction": "forward",
+           "target-type": "work",
+           "type": "other version",
+           "attributes": [],
+           "work": {
+            "type": null,
+            "id": "d74a1329-1210-4a22-b151-50139b8d24c9",
+            "attributes": [],
+            "disambiguation": "for violin and piano, Kreisler",
+            "title": "Negro Spiritual Melody"
+           }
+          },
+          {
+           "target-type": "work",
+           "type": "other version",
+           "direction": "forward",
+           "work": {
+            "title": "Sinfonía N.° 9, op. 95 “Nuevo mundo”: IV. Allegro con fuoco / II. Largo",
+            "disambiguation": "",
+            "attributes": [],
+            "id": "7913621e-9532-3188-bed1-a04eec3ff1fa",
+            "type": null
+           },
+           "attributes": []
+          },
+          {
+           "work": {
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“",
+            "disambiguation": "",
+            "id": "aacb1ab0-c740-436a-a782-ed60026cf82b",
+            "attributes": [],
+            "type": "Symphony"
+           },
+           "attributes": [
+            "movement"
+           ],
+           "target-type": "work",
+           "type": "parts",
+           "direction": "backward"
+          }
+         ],
+         "type": null
+        },
+        "direction": "forward",
+        "type": "performance",
+        "target-type": "work"
+       }
+      ],
+      "length": 741173,
+      "artist-credit": [
+       {
+        "joinphrase": ", ",
+        "name": "Koninklijk Concertgebouworkest",
+        "artist": {
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra",
+         "disambiguation": "",
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf"
+        }
+       },
+       {
+        "joinphrase": "",
+        "name": "Antal Doráti",
+        "artist": {
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Antal Doráti"
+        }
+       }
+      ],
+      "id": "e26ef33d-1dd0-460b-9430-e2af00542fc7",
+      "title": "Symphony No.9 in E minor \"From the New World\", Op. 95: II. Largo",
+      "disambiguation": ""
+     }
+    },
+    {
+     "recording": {
+      "title": "Symphony No.9 in E minor \"From the New World\", Op. 95: III. Scherzo (Molto vivace)",
+      "disambiguation": "",
+      "id": "f67f1e97-fe2e-475b-ac5b-0fbcac28c445",
+      "artist-credit": [
+       {
+        "artist": {
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+         "disambiguation": "",
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra"
+        },
+        "name": "Koninklijk Concertgebouworkest",
+        "joinphrase": ", "
+       },
+       {
+        "joinphrase": "",
+        "name": "Antal Doráti",
+        "artist": {
+         "name": "Antal Doráti",
+         "type": "Person",
+         "disambiguation": "conductor",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        }
+       }
+      ],
+      "length": 416826,
+      "relations": [
+       {
+        "attributes": [],
+        "direction": "backward",
+        "artist": {
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+         "name": "Antal Doráti",
+         "type": "Person",
+         "disambiguation": "conductor"
+        },
+        "target-type": "artist",
+        "type": "conductor"
+       },
+       {
+        "attributes": [],
+        "direction": "backward",
+        "artist": {
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+         "disambiguation": "",
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra"
+        },
+        "type": "performing orchestra",
+        "target-type": "artist"
+       },
+       {
+        "target-type": "work",
+        "type": "performance",
+        "direction": "forward",
+        "work": {
+         "type": null,
+         "relations": [
+          {
+           "attributes": [],
+           "target-type": "artist",
+           "type": "composer",
+           "direction": "backward",
+           "artist": {
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+            "type": "Person",
+            "name": "Antonín Dvořák",
+            "disambiguation": "composer"
+           }
+          },
+          {
+           "attributes": [],
+           "work": {
+            "id": "d1fb5ec4-579a-4051-938f-008e43f39f79",
+            "attributes": [],
+            "disambiguation": "arranged for piano by Nacar",
+            "title": "New World Symphony, mvt. III",
+            "type": null
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement"
+          },
+          {
+           "work": {
+            "disambiguation": "arr. Dvorak for piano 4 hands",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: III. Scherzo. Molto vivace — Poco sostenuto",
+            "attributes": [],
+            "id": "c0b8f1ef-3000-4c34-abe9-3afd97c3fa20",
+            "type": null
+           },
+           "attributes": [],
+           "type": "arrangement",
+           "target-type": "work",
+           "direction": "forward"
+          },
+          {
+           "direction": "backward",
+           "type": "parts",
+           "target-type": "work",
+           "attributes": [
+            "movement"
+           ],
+           "work": {
+            "type": "Symphony",
+            "attributes": [],
+            "id": "aacb1ab0-c740-436a-a782-ed60026cf82b",
+            "disambiguation": "",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“"
+           }
+          }
+         ],
+         "attributes": [],
+         "id": "3acb9f1c-9a4a-4421-bcce-2ebdfbf23b00",
+         "disambiguation": "",
+         "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: III. Scherzo. Molto vivace — Poco sostenuto"
+        },
+        "attributes": []
+       }
+      ],
+      "first-release-date": "1994",
+      "genres": []
+     },
+     "id": "1f932026-d618-46e0-96c9-23761458a9a4",
+     "artist-credit": [
+      {
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "type": "Person",
+        "name": "Antonín Dvořák",
+        "disambiguation": "composer"
+       },
+       "name": "Antonín Dvořák",
+       "joinphrase": ""
+      }
+     ],
+     "position": 6,
+     "title": "Symphony no. 9 in E minor, op. 95 “From the New World”: III. Scherzo. Molto vivace",
+     "length": 416826
+    },
+    {
+     "length": 657506,
+     "recording": {
+      "length": 657506,
+      "relations": [
+       {
+        "type": "conductor",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "name": "Antal Doráti",
+         "type": "Person",
+         "disambiguation": "conductor",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        },
+        "attributes": []
+       },
+       {
+        "attributes": [],
+        "artist": {
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+         "disambiguation": "",
+         "name": "Koninklijk Concertgebouworkest",
+         "type": "Orchestra"
+        },
+        "direction": "backward",
+        "type": "performing orchestra",
+        "target-type": "artist"
+       },
+       {
+        "attributes": [],
+        "work": {
+         "attributes": [],
+         "id": "3ac97fc0-6b66-413f-8cba-7ea5803697b3",
+         "disambiguation": "",
+         "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: IV. Allegro con fuoco",
+         "relations": [
+          {
+           "attributes": [],
+           "type": "composer",
+           "target-type": "artist",
+           "direction": "backward",
+           "artist": {
+            "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+            "name": "Antonín Dvořák",
+            "type": "Person",
+            "disambiguation": "composer"
+           }
+          },
+          {
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward",
+           "work": {
+            "type": null,
+            "title": "The New World Symphony: Finale",
+            "disambiguation": "for band, Leidzén",
+            "attributes": [],
+            "id": "eef1f6e5-3560-334c-82be-37a2ba6ae00d"
+           },
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": null,
+            "id": "479e2ea5-c641-4ef3-8c72-383c51070fbf",
+            "attributes": [],
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: IV. Allegro con fuoco",
+            "disambiguation": "catch-all for arrangements"
+           },
+           "direction": "forward",
+           "type": "arrangement",
+           "target-type": "work"
+          },
+          {
+           "target-type": "work",
+           "type": "arrangement",
+           "direction": "forward",
+           "work": {
+            "type": "Symphony",
+            "id": "d2082146-ae0a-437a-abd4-b209013d6345",
+            "attributes": [],
+            "disambiguation": "arranged for piano by Nacar",
+            "title": "New World Symphony, mvt. IV"
+           },
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "work": {
+            "id": "a3749ccb-1cf5-4615-9e9d-cc415e4d4f4d",
+            "attributes": [],
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“: IV. Allegro con fuoco",
+            "disambiguation": "arr. Dvorak for piano 4 hands",
+            "type": null
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "type": "arrangement"
+          },
+          {
+           "type": "based on",
+           "target-type": "work",
+           "direction": "forward",
+           "work": {
+            "id": "8884791e-7230-40ec-9120-3e4eb2e1e95a",
+            "attributes": [],
+            "disambiguation": "Parodius",
+            "title": "第四惑星「迷菓星」のテーマ(お菓子な世界)",
+            "type": null
+           },
+           "attributes": []
+          },
+          {
+           "direction": "forward",
+           "type": "based on",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "type": "Soundtrack",
+            "disambiguation": "",
+            "title": "BR-003",
+            "attributes": [],
+            "id": "f2d14585-e954-4f50-8411-2771c2b0128a"
+           }
+          },
+          {
+           "attributes": [],
+           "work": {
+            "type": "Soundtrack",
+            "id": "90262e0f-ea4b-43c1-a6c6-dd7c5364aa70",
+            "attributes": [],
+            "disambiguation": "",
+            "title": "The Paradeisos"
+           },
+           "direction": "forward",
+           "type": "based on",
+           "target-type": "work"
+          },
+          {
+           "type": "based on",
+           "target-type": "work",
+           "direction": "forward",
+           "work": {
+            "type": "Song",
+            "attributes": [],
+            "id": "9a244de7-b533-456d-b35f-1985e0a43f0d",
+            "title": "The Wizard's Last Rhymes",
+            "disambiguation": ""
+           },
+           "attributes": []
+          },
+          {
+           "target-type": "work",
+           "type": "medley",
+           "direction": "backward",
+           "work": {
+            "type": null,
+            "id": "39e72365-7df9-3bf2-8a7a-de2470b28c3c",
+            "attributes": [],
+            "disambiguation": "",
+            "title": "“Unbegun” Symphony: Andante—Allegro"
+           },
+           "attributes": []
+          },
+          {
+           "work": {
+            "type": null,
+            "disambiguation": "",
+            "title": "Hooked on America",
+            "id": "eaca1114-c1c2-4e57-a6bf-8d29e719fe3e",
+            "attributes": []
+           },
+           "attributes": [],
+           "target-type": "work",
+           "type": "medley",
+           "direction": "backward"
+          },
+          {
+           "direction": "backward",
+           "type": "medley",
+           "target-type": "work",
+           "attributes": [],
+           "work": {
+            "attributes": [],
+            "id": "5634ae05-3044-41cd-9fc1-42b5d4c66c7b",
+            "disambiguation": "3rd movement",
+            "title": "Quodlibet for Small Orchestra: Allegro",
+            "type": null
+           }
+          },
+          {
+           "work": {
+            "disambiguation": "",
+            "title": "In eternum",
+            "id": "f9682c24-f2af-4a24-b1b5-3af447435896",
+            "attributes": [],
+            "type": "Song"
+           },
+           "attributes": [],
+           "type": "musical quotation",
+           "target-type": "work",
+           "direction": "backward"
+          },
+          {
+           "direction": "backward",
+           "target-type": "work",
+           "type": "musical quotation",
+           "attributes": [],
+           "work": {
+            "attributes": [],
+            "id": "9a244de7-b533-456d-b35f-1985e0a43f0d",
+            "title": "The Wizard's Last Rhymes",
+            "disambiguation": "",
+            "type": "Song"
+           }
+          },
+          {
+           "target-type": "work",
+           "type": "other version",
+           "direction": "forward",
+           "work": {
+            "type": null,
+            "attributes": [],
+            "id": "7913621e-9532-3188-bed1-a04eec3ff1fa",
+            "disambiguation": "",
+            "title": "Sinfonía N.° 9, op. 95 “Nuevo mundo”: IV. Allegro con fuoco / II. Largo"
+           },
+           "attributes": []
+          },
+          {
+           "direction": "backward",
+           "type": "parts",
+           "target-type": "work",
+           "attributes": [
+            "movement"
+           ],
+           "work": {
+            "type": "Symphony",
+            "id": "aacb1ab0-c740-436a-a782-ed60026cf82b",
+            "attributes": [],
+            "disambiguation": "",
+            "title": "Symfonie č. 9 e moll, op. 95 „Z Nového světa“"
+           }
+          }
+         ],
+         "type": null
+        },
+        "direction": "forward",
+        "type": "performance",
+        "target-type": "work"
+       }
+      ],
+      "first-release-date": "1994",
+      "genres": [],
+      "title": "Symphony No.9 in E minor \"From the New World\", Op. 95: IV. Allegro con fuoco",
+      "disambiguation": "",
+      "id": "93d25f6c-8664-4150-becf-362d0868a212",
+      "artist-credit": [
+       {
+        "artist": {
+         "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf",
+         "disambiguation": "",
+         "type": "Orchestra",
+         "name": "Koninklijk Concertgebouworkest"
+        },
+        "joinphrase": ", ",
+        "name": "Koninklijk Concertgebouworkest"
+       },
+       {
+        "joinphrase": "",
+        "name": "Antal Doráti",
+        "artist": {
+         "disambiguation": "conductor",
+         "type": "Person",
+         "name": "Antal Doráti",
+         "id": "aba54319-1b8e-44b1-837a-5f415a3ea129"
+        }
+       }
+      ]
+     },
+     "artist-credit": [
+      {
+       "name": "Antonín Dvořák",
+       "joinphrase": "",
+       "artist": {
+        "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+        "disambiguation": "composer",
+        "name": "Antonín Dvořák",
+        "type": "Person"
+       }
+      }
+     ],
+     "id": "990f978d-f3f3-4965-bba8-fc785aaad40d",
+     "position": 7,
+     "title": "Symphony no. 9 in E minor, op. 95 “From the New World”: IV. Allegro con fuoco"
+    }
+   ],
+   "id": "ba600eb6-b059-432b-92f0-502894e639da",
+   "title": "",
+   "position": 1,
+   "format": "CD"
+  }
+ ],
+ "disambiguation": "",
+ "release-group": {
+  "primary-type": "Album",
+  "first-release-date": "1994",
+  "genres": [
+   {
+    "count": 1,
+    "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+    "name": "classical",
+    "disambiguation": ""
+   }
+  ],
+  "artist-credit": [
+   {
+    "joinphrase": "; ",
+    "name": "Dvořák",
+    "artist": {
+     "id": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+     "disambiguation": "composer",
+     "type": "Person",
+     "name": "Antonín Dvořák"
+    }
+   },
+   {
+    "artist": {
+     "id": "e6dfd29a-5c7d-4708-9ff5-25cd5f5de5b5",
+     "disambiguation": "cellist and conductor",
+     "name": "Heinrich Schiff",
+     "type": "Person"
+    },
+    "joinphrase": ", ",
+    "name": "Heinrich Schiff"
+   },
+   {
+    "artist": {
+     "disambiguation": "",
+     "type": "Orchestra",
+     "name": "Koninklijk Concertgebouworkest",
+     "id": "ad8260b2-2767-4e9b-9ece-7977fbcedadf"
+    },
+    "name": "Royal Concertgebouw Orchestra",
+    "joinphrase": ", "
+   },
+   {
+    "joinphrase": ", ",
+    "name": "Sir Colin Davis",
+    "artist": {
+     "id": "68ee0381-c3a6-4b41-ad68-9de513e8e97f",
+     "disambiguation": "English conductor",
+     "type": "Person",
+     "name": "Sir Colin Davis"
+    }
+   },
+   {
+    "name": "Antal Doráti",
+    "joinphrase": "",
+    "artist": {
+     "id": "aba54319-1b8e-44b1-837a-5f415a3ea129",
+     "disambiguation": "conductor",
+     "type": "Person",
+     "name": "Antal Doráti"
+    }
+   }
+  ],
+  "id": "f11d6348-ec2e-4931-b85a-1dd60fe1c6e4",
+  "title": "Cello Concerto / “New World” Symphony",
+  "secondary-types": [
+   "Compilation"
+  ],
+  "disambiguation": ""
+ },
+ "title": "Cello Concerto / “New World” Symphony",
+ "genres": [],
+ "label-info": [
+  {
+   "catalog-number": "442 401-2",
+   "label": {
+    "name": "Philips",
+    "type": "Original Production",
+    "disambiguation": "",
+    "id": "6d38d6d2-bea8-46cf-b48e-a6195fd85f12",
+    "label-code": 305,
+    "genres": []
+   }
+  },
+  {
+   "catalog-number": "442 401-2",
+   "label": {
+    "label-code": 305,
+    "id": "21636b95-8e0e-4b80-9a46-e9987281b995",
+    "genres": [
+     {
+      "disambiguation": "",
+      "name": "classical",
+      "count": 1,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4"
+     }
+    ],
+    "name": "Philips Classics",
+    "type": "Original Production",
+    "disambiguation": "See annotation to check it's really this label."
+   }
+  }
+ ],
+ "date": "1994",
+ "relations": [],
+ "status": "Official",
+ "id": "eeada1f4-b8f3-45ad-8c8f-b7fb536eeac2"
+}

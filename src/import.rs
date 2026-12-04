@@ -6,6 +6,7 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use crate::art::{self, ArtRules};
+use crate::classical;
 use crate::config::Config;
 use crate::credits::{self, Known};
 use crate::discogs::{Discogs, DiscogsError};
@@ -1087,12 +1088,16 @@ impl Importer {
         let release = self.release(release_id).await?;
         let m = matching::score(&tracks, &release);
         let remote: Vec<_> = release.tracks().collect();
+        let classical = classical::credits(&release);
         let entries: Vec<(usize, Tags)> = m
             .pairs
             .iter()
             .map(|&(l, r)| {
                 let (medium, rt) = remote[r];
-                (l, self.tags(&release, r, medium.position, rt))
+                (
+                    l,
+                    self.tags(&release, r, medium.position, rt, classical.as_ref()),
+                )
             })
             .collect();
         let planned = self.destinations(&tracks, &entries, Some(&release), true);
@@ -1454,12 +1459,16 @@ impl Importer {
     ) -> Result<PathBuf, ImportError> {
         let release = &m.release;
         let remote: Vec<_> = release.tracks().collect();
+        let classical = classical::credits(release);
         let entries: Vec<(usize, Tags)> = m
             .pairs
             .iter()
             .map(|&(l, r)| {
                 let (medium, rt) = remote[r];
-                (l, self.tags(release, r, medium.position, rt))
+                (
+                    l,
+                    self.tags(release, r, medium.position, rt, classical.as_ref()),
+                )
             })
             .collect();
         self.file(tracks, &entries, Some(release), source_dir, filing, log)
@@ -1746,6 +1755,7 @@ impl Importer {
         index: usize,
         disc: u32,
         rt: &crate::musicbrainz::ReleaseTrack,
+        classical: Option<&classical::Credits>,
     ) -> Tags {
         let medium = release.media.iter().find(|m| m.position == disc);
         // A release with no date of its own (or MusicBrainz's placeholder
@@ -1773,26 +1783,58 @@ impl Importer {
                 release.media.iter().map(|m| m.tracks.len()).sum::<usize>() as u32,
             )
         };
-        let album_artist = release.artist();
-        let (artist, title) = self.fold_featuring(
-            matching::track_artist(release, index),
-            &album_artist,
-            rt.title.clone(),
-        );
         // A Discogs release carries none of MusicBrainz's own identifiers.
         let mb_ids = source_of(&release.id) == Source::MusicBrainz;
-        let track_credit = if rt.artist_credit.is_empty() {
-            &release.artist_credit
-        } else {
-            &rt.artist_credit
-        };
-        let ids = |credit: &[crate::musicbrainz::ArtistCredit]| -> Vec<String> {
+        let ids = |artists: &[(String, String)]| -> Vec<String> {
             if mb_ids {
-                credited(credit).map(|(_, id)| id).collect()
+                artists.iter().map(|(_, id)| id.clone()).collect()
             } else {
                 Vec::new()
             }
         };
+        let names = |artists: &[(String, String)]| -> Vec<String> {
+            artists.iter().map(|(name, _)| name.clone()).collect()
+        };
+        let pairs = |artists: &[crate::musicbrainz::Artist]| -> Vec<(String, String)> {
+            artists
+                .iter()
+                .map(|a| (a.name.clone(), a.id.clone()))
+                .collect()
+        };
+        let (album_artist, artist, title, track_artists, album_artists, composers, conductors) =
+            match classical.and_then(|c| Some((c, c.tracks.get(index)?))) {
+                Some((c, t)) => (
+                    c.album_artist.clone(),
+                    t.artist.clone(),
+                    rt.title.clone(),
+                    pairs(&t.artists),
+                    pairs(&c.album_artists),
+                    t.composers.clone(),
+                    t.conductors.clone(),
+                ),
+                None => {
+                    let album_artist = release.artist();
+                    let (artist, title) = self.fold_featuring(
+                        matching::track_artist(release, index),
+                        &album_artist,
+                        rt.title.clone(),
+                    );
+                    let track_credit = if rt.artist_credit.is_empty() {
+                        &release.artist_credit
+                    } else {
+                        &rt.artist_credit
+                    };
+                    (
+                        album_artist,
+                        artist,
+                        title,
+                        credited(track_credit).collect(),
+                        credited(&release.artist_credit).collect(),
+                        Vec::new(),
+                        Vec::new(),
+                    )
+                }
+            };
         Tags {
             title,
             artist,
@@ -1812,17 +1854,17 @@ impl Importer {
             mb_recording_id: mb_ids.then(|| rt.recording.id.clone()),
             mb_track_id: mb_ids.then(|| rt.id.clone()),
             mb_album_id: mb_ids.then(|| release.id.clone()),
-            artists: credited(track_credit).map(|(name, _)| name).collect(),
-            album_artists: credited(&release.artist_credit)
-                .map(|(name, _)| name)
-                .collect(),
-            mb_artist_ids: ids(track_credit),
-            mb_album_artist_ids: ids(&release.artist_credit),
+            artists: names(&track_artists),
+            album_artists: names(&album_artists),
+            mb_artist_ids: ids(&track_artists),
+            mb_album_artist_ids: ids(&album_artists),
             mb_release_group_id: mb_ids
                 .then(|| release.release_group.as_ref().map(|g| g.id.clone()))
                 .flatten(),
             release_types: release.types(),
             discogs_album_id: release.id.strip_prefix("discogs:").map(str::to_string),
+            composers,
+            conductors,
         }
     }
 
@@ -2551,6 +2593,8 @@ fn as_is_tags(
                 artists,
                 album_artists,
                 release_types: release_types.clone(),
+                composers: Vec::new(),
+                conductors: Vec::new(),
             },
         ));
     }
@@ -3325,7 +3369,7 @@ mod tests {
         .unwrap();
         let importer = Importer::with_musicbrainz(Config::default(), MusicBrainz::new("test"));
         let rt = &release.media[0].tracks[0];
-        let tags = importer.tags(&release, 0, 1, rt);
+        let tags = importer.tags(&release, 0, 1, rt, None);
         assert_eq!(tags.date.as_deref(), Some("2002-02-18"));
         assert_eq!(tags.original_date.as_deref(), Some("2002-02-18"));
     }
