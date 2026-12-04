@@ -519,7 +519,8 @@ impl Importer {
 
     /// Credit each artist on the album's files that name only one credit
     /// (`ARTISTS`, `ALBUMARTISTS` and their MusicBrainz ids), leaving files
-    /// that already carry them alone. A release on MusicBrainz names its
+    /// that already carry them alone. A list holding the whole credit as its
+    /// one name counts as uncredited when that name splits. A release on MusicBrainz names its
     /// artists itself; otherwise a credit is split only where
     /// [`credits::split`] finds every part among the `known` artists.
     /// `artist` and `albumartist` are never changed. Writes what
@@ -580,7 +581,14 @@ impl Importer {
         known: &Known,
     ) -> Result<CreditPlan, ImportError> {
         let mut out = CreditPlan::default();
-        let pending = |t: &Track| t.artists.is_empty() || t.album_artists.is_empty();
+        // A list holding the whole credit as one name, as some taggers write
+        // it, has yet to be credited when that name splits.
+        let uncredited = |had: &[String]| match had {
+            [] => true,
+            [one] => credits::split(one, known, dir).is_some(),
+            _ => false,
+        };
+        let pending = |t: &Track| uncredited(&t.artists) || uncredited(&t.album_artists);
         if !tracks.iter().any(pending) {
             return Ok(out);
         }
@@ -658,8 +666,13 @@ impl Importer {
                     )
                 }
             };
-            let keep =
-                |had: &Vec<String>, new: Vec<String>| if had.is_empty() { new } else { empty() };
+            let keep = |had: &Vec<String>, new: Vec<String>| {
+                if uncredited(had) && new != *had {
+                    new
+                } else {
+                    empty()
+                }
+            };
             let artists = keep(&t.artists, artists);
             let album_artists = keep(&t.album_artists, album_artists);
             if artists.is_empty() && album_artists.is_empty() {

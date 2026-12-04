@@ -1,0 +1,1 @@
+- **A credit tagged as one name is split.** `credit_plan` and `credit` treated an `ARTISTS` or `ALBUMARTISTS` list holding the whole joined credit ("A & B") as already credited and left it; such a list now counts as uncredited when its one name splits, and its MusicBrainz ids are removed with it.
