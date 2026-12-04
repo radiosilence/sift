@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.2
+
+### Fixed
+
+- **macOS binary on every release.** The notarised macOS tarball is attached to the GitHub release once its build finishes, rather than missed when the release is created first; the Homebrew formula waits for it.
+
 ## 0.16.1
 
 ### Fixed
