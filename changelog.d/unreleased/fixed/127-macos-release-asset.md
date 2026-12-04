@@ -1,0 +1,1 @@
+- **macOS binary on every release.** The notarised macOS tarball is attached to the GitHub release once its build finishes, rather than missed when the release is created first; the Homebrew formula waits for it.

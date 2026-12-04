@@ -471,9 +471,10 @@ jobs:
   # The macOS binary in release, Developer ID signed and notarised, so the
   # tarball runs from a browser download without clearing quarantine. Started
   # by `changes` rather than after `Checks`: it publishes nothing, so it builds
-  # while the checks run, and the publishing waits for both. The notarise
-  # action fails when a signing secret is missing, so a release never ships an
-  # unsigned binary.
+  # while the checks run. crates.io and the GitHub release do not wait for it;
+  # `macos-asset` attaches its tarball to the release once both are done. The
+  # notarise action fails when a signing secret is missing, so a release never
+  # ships an unsigned binary.
   macos-release:
     name: Release (macOS)
     runs-on: macos-latest
@@ -515,9 +516,9 @@ jobs:
           path: sift-macos-arm64.tar.gz
           retention-days: 90
 
-  # Before the GitHub release, and once every binary it ships has built: a
-  # version on crates.io cannot be taken back, so it goes out only once the rest
-  # of the release can follow it, and a failure here leaves nothing released
+  # Before the GitHub release, and once the Linux binaries it ships have built:
+  # a version on crates.io cannot be taken back, so it goes out only once the
+  # rest of the release can follow it, and a failure here leaves nothing released
   # for a manual run to trip over. Publishing errors on a version already out,
   # so a re-run checks the index first. `package` has already built this
   # commit's crate as crates.io will see it, so the upload skips that build
@@ -584,15 +585,34 @@ jobs:
           body_path: notes.md
           files: artifacts/**/*.tar.gz
 
-  # After the release, so the formula never names a tarball that does not
-  # exist. Skips without RELEASE_TOKEN: a token that can push to the tap is
-  # the repository owner's to mint.
+  # The macOS tarball, added to the release `release` created once its build
+  # has finished. `--clobber` lets a retried run replace it.
+  macos-asset:
+    name: Attach macOS binary
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [changes, release, macos-release]
+    if: ${{ !cancelled() && needs.release.result == 'success' && needs.macos-release.result == 'success' }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sift-macos-arm64
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.changes.outputs.version }}
+        run: gh release upload "v$VERSION" sift-macos-arm64.tar.gz --clobber -R "$GITHUB_REPOSITORY"
+
+  # After every tarball is on the release, so the formula never names one that
+  # does not exist. Skips without RELEASE_TOKEN: a token that can push to the
+  # tap is the repository owner's to mint.
   homebrew:
     name: Update Homebrew tap
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [changes, release, macos-release]
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    needs: [changes, release, macos-asset]
+    if: ${{ !cancelled() && needs.release.result == 'success' && needs.macos-asset.result == 'success' }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
