@@ -320,4 +320,6 @@ from GitHub. Merging it publishes `sift-music` to crates.io, then the GitHub
 release with the Linux binaries, then the notarised macOS binary once its
 slower build finishes, then the Homebrew formula. CI creates the tag;
 tags are never pushed by hand. If a publish fails, running CI on main by hand
-retries whatever is not yet released.
+retries whatever is not yet released. A macOS build that fails after the
+release is out is retried by re-running the release run's failed jobs
+(`gh run rerun <id> --failed`).

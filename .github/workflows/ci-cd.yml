@@ -586,7 +586,10 @@ jobs:
           files: artifacts/**/*.tar.gz
 
   # The macOS tarball, added to the release `release` created once its build
-  # has finished. `--clobber` lets a retried run replace it.
+  # has finished. A manual run on main skips a version already released, so a
+  # failed macOS build is retried by re-running the release run's failed jobs
+  # (`gh run rerun <id> --failed`), which runs this job and `homebrew` again;
+  # `--clobber` lets it replace a tarball already attached.
   macos-asset:
     name: Attach macOS binary
     runs-on: ubuntu-latest
