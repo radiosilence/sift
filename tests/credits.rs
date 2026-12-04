@@ -284,3 +284,40 @@ async fn a_release_that_cannot_be_fetched_leaves_the_credit_to_be_split() {
     assert_eq!(plan.files[0].artists, both());
     assert!(plan.files[0].artist_ids.is_empty());
 }
+
+#[tokio::test]
+async fn a_list_holding_the_whole_credit_as_one_name_is_split() {
+    let root = tempfile::tempdir().unwrap();
+    let lib = root.path().join("lib");
+    let dir = lib.join("album");
+    album(&dir, false);
+    for n in [1, 2] {
+        let f = dir.join(format!("{n}.wav"));
+        meta::write_credits(
+            &f,
+            &meta::Credits {
+                artists: &["Orchestre Tout Puissant Marcel Duchamp".into()],
+                album_artists: &[CREDIT.into()],
+                artist_ids: &["otpmd".into()],
+                album_artist_ids: &["joined".into()],
+            },
+        )
+        .unwrap();
+    }
+    let importer = importer(&lib).await;
+
+    let nothing = importer.credit_plan(&dir, &Known::default()).await.unwrap();
+    assert!(nothing.files.is_empty(), "a name that does not split stays");
+
+    let known = Known::default().splitting_on("×");
+    let credited = importer.credit(&dir, &known).await.unwrap();
+    assert_eq!(credited.files, 2, "{:?}", credited.problems);
+    let t = meta::read(&dir.join("1.wav")).unwrap();
+    assert_eq!(t.album_artists, both());
+    assert!(
+        t.mb_album_artist_ids.is_empty(),
+        "the joined credit's id goes with it"
+    );
+    assert_eq!(t.artists, ["Orchestre Tout Puissant Marcel Duchamp"]);
+    assert_eq!(t.mb_artist_ids, ["otpmd"], "a credit already split stays");
+}

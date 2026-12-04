@@ -709,19 +709,30 @@ pub struct Credits<'a> {
     pub album_artist_ids: &'a [String],
 }
 
-/// With `keep_unset`, a field given no values is left as it is rather than
-/// removed.
+/// With `keep_unset`, a list of names given no values is left as it is
+/// rather than removed, and so are its ids. Ids are rewritten whenever their
+/// names are, so names written without ids leave none behind that named the
+/// old credit.
 fn set_credits(tag: &mut Tag, credits: &Credits, keep_unset: bool) {
-    for (key, values) in [
-        (ItemKey::TrackArtists, credits.artists),
-        (ItemKey::AlbumArtists, credits.album_artists),
-        (ItemKey::MusicBrainzArtistId, credits.artist_ids),
+    for (key, values, names) in [
+        (ItemKey::TrackArtists, credits.artists, credits.artists),
+        (
+            ItemKey::AlbumArtists,
+            credits.album_artists,
+            credits.album_artists,
+        ),
+        (
+            ItemKey::MusicBrainzArtistId,
+            credits.artist_ids,
+            credits.artists,
+        ),
         (
             ItemKey::MusicBrainzReleaseArtistId,
             credits.album_artist_ids,
+            credits.album_artists,
         ),
     ] {
-        if keep_unset && values.is_empty() {
+        if keep_unset && names.is_empty() {
             continue;
         }
         tag.remove_key(key);
