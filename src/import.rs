@@ -6,6 +6,7 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use crate::art::{self, ArtRules};
+use crate::classical;
 use crate::config::Config;
 use crate::credits::{self, Known};
 use crate::discogs::{Discogs, DiscogsError};
@@ -837,13 +838,17 @@ impl Importer {
             && let Some(id) = &release
         {
             crate::progress::report(crate::progress::Stage::Genres);
-            match self.mb.genres_and_types(id).await {
-                Ok((genres, types)) => {
+            match self.mb.release(id).await {
+                Ok(release) => {
                     if untagged {
-                        out.genres = genres;
+                        out.genres = release.genres();
                     }
                     if untyped {
-                        out.release_types = types;
+                        out.release_types = release
+                            .release_group
+                            .as_ref()
+                            .map(crate::musicbrainz::ReleaseGroup::types)
+                            .unwrap_or_default();
                     }
                 }
                 Err(e) => {
@@ -1087,15 +1092,19 @@ impl Importer {
         let release = self.release(release_id).await?;
         let m = matching::score(&tracks, &release);
         let remote: Vec<_> = release.tracks().collect();
+        let classical = classical::credits(&release);
         let entries: Vec<(usize, Tags)> = m
             .pairs
             .iter()
             .map(|&(l, r)| {
                 let (medium, rt) = remote[r];
-                (l, self.tags(&release, r, medium.position, rt))
+                (
+                    l,
+                    self.tags(&release, r, medium.position, rt, classical.as_ref()),
+                )
             })
             .collect();
-        let planned = self.destinations(&tracks, &entries, Some(&release), true);
+        let planned = self.destinations(&tracks, &entries, Some(&release), true, false);
         // A refused plan still shows each file's changes, and the path each
         // would take where one could be made, so the clash can be fixed.
         let mut listings = paths::Listings::default();
@@ -1454,12 +1463,16 @@ impl Importer {
     ) -> Result<PathBuf, ImportError> {
         let release = &m.release;
         let remote: Vec<_> = release.tracks().collect();
+        let classical = classical::credits(release);
         let entries: Vec<(usize, Tags)> = m
             .pairs
             .iter()
             .map(|&(l, r)| {
                 let (medium, rt) = remote[r];
-                (l, self.tags(release, r, medium.position, rt))
+                (
+                    l,
+                    self.tags(release, r, medium.position, rt, classical.as_ref()),
+                )
             })
             .collect();
         self.file(tracks, &entries, Some(release), source_dir, filing, log)
@@ -1491,19 +1504,56 @@ impl Importer {
     /// Where each `(file, tags)` would be filed, refused if two would land
     /// on one path. In place, a file whose destination is itself is not
     /// occupying it: it is the file being retagged.
+    ///
+    /// Where the album's folder already holds another release (a second
+    /// recording of a work, filed under its composer by a template with no
+    /// year), the album goes beside it as "Album (1959)", else "Album (2)",
+    /// "Album (3)"… unless `replacing`, which sets that folder aside instead.
     fn destinations(
         &self,
         tracks: &[Track],
         entries: &[(usize, Tags)],
         release: Option<&Release>,
         in_place: bool,
+        replacing: bool,
     ) -> Result<Vec<Destination>, ImportError> {
+        let mut listings = paths::Listings::default();
+        let mut tos = entries
+            .iter()
+            .map(|(l, tags)| self.destination(&tracks[*l], tags, release, &mut listings))
+            .collect::<Result<Vec<PathBuf>, _>>()?;
+        if !replacing
+            && let Some(release) = release
+            && let Some(dir) = album_dir(&tos)
+        {
+            let sources: Vec<&Path> = tracks.iter().map(|t| t.path.as_path()).collect();
+            let other = |d: &Path| holds_other_release(d, &release.id, &sources);
+            if dir != self.cfg.directory && other(&dir) {
+                let tags = &entries[0].1;
+                let date = if self.cfg.original_date {
+                    tags.original_date.as_deref().or(tags.date.as_deref())
+                } else {
+                    tags.date.as_deref()
+                };
+                let year = paths::year(date).map(|y| format!(" ({y})"));
+                let name = dir.file_name().unwrap_or_default().to_string_lossy();
+                let free = year
+                    .into_iter()
+                    .chain((2..).map(|n| format!(" ({n})")))
+                    .map(|suffix| dir.with_file_name(format!("{name}{suffix}")))
+                    .find(|d| !d.exists() || !other(d))
+                    .expect("an unbounded run of names");
+                for to in &mut tos {
+                    if let Ok(rest) = to.strip_prefix(&dir) {
+                        *to = free.join(rest);
+                    }
+                }
+            }
+        }
         let mut plan = Vec::with_capacity(entries.len());
         let mut claimed = std::collections::HashMap::new();
-        let mut listings = paths::Listings::default();
-        for (l, tags) in entries {
+        for ((l, tags), to) in entries.iter().zip(tos) {
             let local = &tracks[*l];
-            let to = self.destination(local, tags, release, &mut listings)?;
             if let Some(other) = claimed.insert(paths::collision_key(&to), *l) {
                 return Err(ImportError::Conflict(format!(
                     "{} and {} would both be filed as {}",
@@ -1536,7 +1586,8 @@ impl Importer {
         log: &mut String,
     ) -> Result<PathBuf, ImportError> {
         let in_place = matches!(filing, Filing::InPlace);
-        let plan = self.destinations(tracks, entries, release, in_place)?;
+        let replacing = matches!(filing, Filing::Replacing(_));
+        let plan = self.destinations(tracks, entries, release, in_place, replacing)?;
         // Every destination already there, each the same recording as its
         // source, is this album filed once before: a repeated import (a
         // retry, a second request queued behind the first) succeeds and
@@ -1746,6 +1797,7 @@ impl Importer {
         index: usize,
         disc: u32,
         rt: &crate::musicbrainz::ReleaseTrack,
+        classical: Option<&classical::Credits>,
     ) -> Tags {
         let medium = release.media.iter().find(|m| m.position == disc);
         // A release with no date of its own (or MusicBrainz's placeholder
@@ -1773,26 +1825,58 @@ impl Importer {
                 release.media.iter().map(|m| m.tracks.len()).sum::<usize>() as u32,
             )
         };
-        let album_artist = release.artist();
-        let (artist, title) = self.fold_featuring(
-            matching::track_artist(release, index),
-            &album_artist,
-            rt.title.clone(),
-        );
         // A Discogs release carries none of MusicBrainz's own identifiers.
         let mb_ids = source_of(&release.id) == Source::MusicBrainz;
-        let track_credit = if rt.artist_credit.is_empty() {
-            &release.artist_credit
-        } else {
-            &rt.artist_credit
-        };
-        let ids = |credit: &[crate::musicbrainz::ArtistCredit]| -> Vec<String> {
+        let ids = |artists: &[(String, String)]| -> Vec<String> {
             if mb_ids {
-                credited(credit).map(|(_, id)| id).collect()
+                artists.iter().map(|(_, id)| id.clone()).collect()
             } else {
                 Vec::new()
             }
         };
+        let names = |artists: &[(String, String)]| -> Vec<String> {
+            artists.iter().map(|(name, _)| name.clone()).collect()
+        };
+        let pairs = |artists: &[crate::musicbrainz::Artist]| -> Vec<(String, String)> {
+            artists
+                .iter()
+                .map(|a| (a.name.clone(), a.id.clone()))
+                .collect()
+        };
+        let (album_artist, artist, title, track_artists, album_artists, composers, conductors) =
+            match classical.and_then(|c| Some((c, c.tracks.get(index)?))) {
+                Some((c, t)) => (
+                    c.album_artist.clone(),
+                    t.artist.clone(),
+                    rt.title.clone(),
+                    pairs(&t.artists),
+                    pairs(&c.album_artists),
+                    t.composers.clone(),
+                    t.conductors.clone(),
+                ),
+                None => {
+                    let album_artist = release.artist();
+                    let (artist, title) = self.fold_featuring(
+                        matching::track_artist(release, index),
+                        &album_artist,
+                        rt.title.clone(),
+                    );
+                    let track_credit = if rt.artist_credit.is_empty() {
+                        &release.artist_credit
+                    } else {
+                        &rt.artist_credit
+                    };
+                    (
+                        album_artist,
+                        artist,
+                        title,
+                        credited(track_credit).collect(),
+                        credited(&release.artist_credit).collect(),
+                        Vec::new(),
+                        Vec::new(),
+                    )
+                }
+            };
         Tags {
             title,
             artist,
@@ -1812,17 +1896,17 @@ impl Importer {
             mb_recording_id: mb_ids.then(|| rt.recording.id.clone()),
             mb_track_id: mb_ids.then(|| rt.id.clone()),
             mb_album_id: mb_ids.then(|| release.id.clone()),
-            artists: credited(track_credit).map(|(name, _)| name).collect(),
-            album_artists: credited(&release.artist_credit)
-                .map(|(name, _)| name)
-                .collect(),
-            mb_artist_ids: ids(track_credit),
-            mb_album_artist_ids: ids(&release.artist_credit),
+            artists: names(&track_artists),
+            album_artists: names(&album_artists),
+            mb_artist_ids: ids(&track_artists),
+            mb_album_artist_ids: ids(&album_artists),
             mb_release_group_id: mb_ids
                 .then(|| release.release_group.as_ref().map(|g| g.id.clone()))
                 .flatten(),
             release_types: release.types(),
             discogs_album_id: release.id.strip_prefix("discogs:").map(str::to_string),
+            composers,
+            conductors,
         }
     }
 
@@ -2551,6 +2635,8 @@ fn as_is_tags(
                 artists,
                 album_artists,
                 release_types: release_types.clone(),
+                composers: Vec::new(),
+                conductors: Vec::new(),
             },
         ));
     }
@@ -2668,6 +2754,33 @@ async fn read_dir(dir: &Path) -> Result<Vec<Track>, ImportError> {
     })
     .await
     .expect("reader panicked")
+}
+
+/// The folder every destination shares: the album's own, under a template
+/// that gives each album one.
+fn album_dir(tos: &[PathBuf]) -> Option<PathBuf> {
+    let mut dir = tos.first()?.parent()?.to_path_buf();
+    while !tos.iter().all(|t| t.starts_with(&dir)) {
+        dir = dir.parent()?.to_path_buf();
+    }
+    Some(dir)
+}
+
+/// Whether `dir` holds a release other than `release_id`, as the first of
+/// its files (other than `sources`, the album being filed) to name one says.
+/// Files naming no release prove nothing.
+fn holds_other_release(dir: &Path, release_id: &str, sources: &[&Path]) -> bool {
+    let mut files = walk(dir);
+    files.sort();
+    files
+        .iter()
+        .filter(|f| !sources.iter().any(|s| same_file(s, f)))
+        .filter_map(|f| meta::read(f).ok())
+        .find_map(|t| {
+            t.mb_album_id
+                .or_else(|| t.discogs_album_id.map(|d| format!("discogs:{d}")))
+        })
+        .is_some_and(|id| id != release_id)
 }
 
 fn walk(dir: &Path) -> Vec<PathBuf> {
@@ -3325,7 +3438,7 @@ mod tests {
         .unwrap();
         let importer = Importer::with_musicbrainz(Config::default(), MusicBrainz::new("test"));
         let rt = &release.media[0].tracks[0];
-        let tags = importer.tags(&release, 0, 1, rt);
+        let tags = importer.tags(&release, 0, 1, rt, None);
         assert_eq!(tags.date.as_deref(), Some("2002-02-18"));
         assert_eq!(tags.original_date.as_deref(), Some("2002-02-18"));
     }

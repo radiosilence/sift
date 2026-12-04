@@ -17,7 +17,7 @@ const COMPONENT_BYTES: usize = 240;
 
 /// The year of a date, if it has one. Beets writes `0000` for an unknown
 /// original date, and means nothing by it.
-fn year(date: Option<&str>) -> Option<String> {
+pub(crate) fn year(date: Option<&str>) -> Option<String> {
     date.and_then(|d| d.get(..4))
         .filter(|y| y.chars().all(|c| c.is_ascii_digit()) && *y != "0000")
         .map(str::to_string)

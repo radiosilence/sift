@@ -186,9 +186,9 @@ async fn release_group_year_is_none_without_a_title_match() {
 
 #[tokio::test]
 async fn genres_come_from_the_release_group_when_the_release_has_none() {
-    let body = r#"{"genres":[],
-        "release-group":{"genres":[{"name":"dubstep","count":5},{"name":"future garage","count":4},{"name":"electronic","count":2},{"name":"hauntology","count":1}]},
-        "artist-credit":[{"artist":{"genres":[{"name":"ambient","count":9}]}}]}"#;
+    let body = r#"{"id":"rel","title":"Untrue","genres":[],
+        "release-group":{"id":"rg","title":"Untrue","genres":[{"name":"dubstep","count":5},{"name":"future garage","count":4},{"name":"electronic","count":2},{"name":"hauntology","count":1}]},
+        "artist-credit":[{"name":"Burial","joinphrase":"","artist":{"id":"a","name":"Burial","genres":[{"name":"ambient","count":9}]}}]}"#;
     let (base, _) = serve(vec![(200, "", body)]).await;
     let mb = MusicBrainz::with_base(&base, "test");
     assert_eq!(

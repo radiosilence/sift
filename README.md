@@ -181,6 +181,41 @@ instead of disambiguated.
   of `enrich`): from the release when MusicBrainz has it, otherwise by
   splitting the credit only where every part is an artist the library
   already holds, since "&", "," and " x " also occur inside band names.
+- **Classical releases are credited by their relationships.** MusicBrainz
+  credits a classical release as its sleeve does ("Dvořák; Royal
+  Philharmonic Orchestra, Antal Doráti") and each track to the composer, so
+  taken as they stand every recording of a work files under a different
+  album artist and no track names who plays it. For a classical release,
+  `albumartist` is the composer the release's credit names first, by the
+  composer's own MusicBrainz name rather than as credited, so every Dvořák
+  album files under "Antonín Dvořák"; `ALBUMARTISTS` lists every composer on
+  it. Where the credit names no composer, the album is filed under the
+  composer only when every track is theirs; a recital of Chopin, Liszt and
+  Ravel keeps the release's own credit. `artist` is the recording's
+  performers, soloists first, then orchestras, ensembles and choirs, then
+  the conductor; with no performer relationships, the release's credit
+  without its composers. `COMPOSER` and `CONDUCTOR` are written per track.
+  A release counts as classical when its recordings perform works with
+  composers and either its credit names a composer who performs on none of
+  them beside an artist who is not a composer, or MusicBrainz's genres for
+  it include a classical one with at least a third of the top genre's
+  votes, so one stray "classical" tag on a rock album does not count. Songs
+  have works too, but their writers perform them, are credited alone (a
+  songwriter's session band counts only when the release credits it), or
+  are not credited on the release, so popular music is credited as before,
+  and its `COMPOSER` is left as the file has it. A composer performing
+  their own work (Bernstein conducting Bernstein) is recognised only
+  through the genres. Everything comes from the one release lookup, so it
+  costs no extra request; re-importing an album applies it. MusicBrainz
+  leaves the recordings' relationships out of a release of more than about
+  500 tracks, so such a box set is credited as any other release.
+- **Another release of an album goes beside it.** When the folder an album
+  would be filed in already holds a different release, as a second
+  recording of a work does under a classical composer with the default
+  path, which has no year, the album is filed as "Album (1959)" by its
+  year, or "Album (2)", "Album (3)" where that is taken too. A re-import of
+  the release already there still files into its own folder, and a
+  replacing import still sets the old copy aside.
 - **Every album is typed.** `RELEASETYPE` (`MusicBrainz Album Type` in ID3
   and MP4) holds the release group's types as Picard writes them, lower case
   and primary first, since players sort an artist's singles and EPs apart

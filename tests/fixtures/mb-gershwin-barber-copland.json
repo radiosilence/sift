@@ -1,0 +1,1157 @@
+{
+ "relations": [],
+ "artist-credit": [
+  {
+   "artist": {
+    "id": "65744963-191a-44ef-a3c7-b693a808a158",
+    "type": "Person",
+    "name": "George Gershwin",
+    "disambiguation": "composer",
+    "genres": [
+     {
+      "name": "classical",
+      "disambiguation": "",
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "count": 3
+     },
+     {
+      "disambiguation": "",
+      "id": "a715278f-1580-409f-8078-4ffbc800e08b",
+      "count": 4,
+      "name": "jazz"
+     },
+     {
+      "id": "56e0b906-1018-4a55-8ec7-86746272116e",
+      "count": 1,
+      "disambiguation": "",
+      "name": "opera"
+     },
+     {
+      "name": "western classical",
+      "count": 1,
+      "id": "bf9955d6-c3eb-466d-95ca-30f3848fc9ea",
+      "disambiguation": ""
+     }
+    ]
+   },
+   "joinphrase": ", ",
+   "name": "George Gershwin"
+  },
+  {
+   "joinphrase": ", ",
+   "name": "Samuel Barber",
+   "artist": {
+    "id": "74ed34ce-ee95-44e9-a87d-4d2d5056c24a",
+    "type": "Person",
+    "name": "Samuel Barber",
+    "disambiguation": "American composer",
+    "genres": [
+     {
+      "disambiguation": "",
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "count": 4,
+      "name": "classical"
+     },
+     {
+      "name": "modern classical",
+      "id": "e328c306-8e35-46d2-93c3-623412ec7c13",
+      "count": 1,
+      "disambiguation": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "Aaron Copland",
+   "joinphrase": "; ",
+   "artist": {
+    "disambiguation": "composer",
+    "genres": [
+     {
+      "disambiguation": "",
+      "count": 5,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "name": "classical"
+     },
+     {
+      "name": "contemporary classical",
+      "id": "a190bb32-e0a7-4c56-b142-5cf9cfcfa713",
+      "count": 1,
+      "disambiguation": ""
+     },
+     {
+      "name": "modern classical",
+      "disambiguation": "",
+      "id": "e328c306-8e35-46d2-93c3-623412ec7c13",
+      "count": 1
+     }
+    ],
+    "id": "aad3af83-5b59-4b86-a569-1a8409149b09",
+    "type": "Person",
+    "name": "Aaron Copland"
+   }
+  },
+  {
+   "artist": {
+    "disambiguation": "",
+    "genres": [
+     {
+      "disambiguation": "",
+      "count": 1,
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "name": "classical"
+     }
+    ],
+    "type": "Orchestra",
+    "id": "98e4313e-dfb0-4084-805c-3e42ef9301d0",
+    "name": "Los Angeles Philharmonic"
+   },
+   "name": "Los Angeles Philharmonic",
+   "joinphrase": ", "
+  },
+  {
+   "name": "Leonard Bernstein",
+   "joinphrase": "",
+   "artist": {
+    "name": "Leonard Bernstein",
+    "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+    "type": "Person",
+    "genres": [
+     {
+      "disambiguation": "",
+      "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+      "count": 4,
+      "name": "classical"
+     }
+    ],
+    "disambiguation": "American conductor, composer, pianist"
+   }
+  }
+ ],
+ "release-group": {
+  "disambiguation": "",
+  "secondary-types": [],
+  "genres": [
+   {
+    "disambiguation": "",
+    "count": 2,
+    "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+    "name": "classical"
+   }
+  ],
+  "title": "Gershwin: Rhapsody in Blue / Barber: Adagio for Strings / Copland: Appalachian Spring",
+  "primary-type": "Album",
+  "first-release-date": "1983-10-09",
+  "id": "61d95895-b529-3b3c-bebf-741854c086e8",
+  "artist-credit": [
+   {
+    "artist": {
+     "disambiguation": "composer",
+     "id": "65744963-191a-44ef-a3c7-b693a808a158",
+     "type": "Person",
+     "name": "George Gershwin"
+    },
+    "joinphrase": ", ",
+    "name": "George Gershwin"
+   },
+   {
+    "name": "Samuel Barber",
+    "joinphrase": ", ",
+    "artist": {
+     "name": "Samuel Barber",
+     "type": "Person",
+     "id": "74ed34ce-ee95-44e9-a87d-4d2d5056c24a",
+     "disambiguation": "American composer"
+    }
+   },
+   {
+    "artist": {
+     "type": "Person",
+     "id": "aad3af83-5b59-4b86-a569-1a8409149b09",
+     "name": "Aaron Copland",
+     "disambiguation": "composer"
+    },
+    "name": "Aaron Copland",
+    "joinphrase": "; "
+   },
+   {
+    "artist": {
+     "disambiguation": "",
+     "name": "Los Angeles Philharmonic",
+     "id": "98e4313e-dfb0-4084-805c-3e42ef9301d0",
+     "type": "Orchestra"
+    },
+    "joinphrase": ", ",
+    "name": "Los Angeles Philharmonic"
+   },
+   {
+    "artist": {
+     "disambiguation": "American conductor, composer, pianist",
+     "type": "Person",
+     "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+     "name": "Leonard Bernstein"
+    },
+    "joinphrase": "",
+    "name": "Leonard Bernstein"
+   }
+  ]
+ },
+ "status": "Official",
+ "date": "1983-10-09",
+ "id": "29b47689-fe18-3a0e-8efd-a9f644952d5b",
+ "media": [
+  {
+   "format": "CD",
+   "title": "",
+   "id": "267170aa-92a0-3d03-ada0-7826c8824a32",
+   "tracks": [
+    {
+     "artist-credit": [
+      {
+       "artist": {
+        "type": "Person",
+        "id": "65744963-191a-44ef-a3c7-b693a808a158",
+        "name": "George Gershwin",
+        "disambiguation": "composer"
+       },
+       "name": "George Gershwin",
+       "joinphrase": ""
+      }
+     ],
+     "id": "fd4ab60d-9118-3c47-99f3-edd13a3c4866",
+     "position": 1,
+     "recording": {
+      "length": 1035066,
+      "relations": [
+       {
+        "target-type": "artist",
+        "type": "conductor",
+        "attributes": [],
+        "artist": {
+         "disambiguation": "American conductor, composer, pianist",
+         "name": "Leonard Bernstein",
+         "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+         "type": "Person"
+        },
+        "direction": "backward"
+       },
+       {
+        "attributes": [
+         "piano"
+        ],
+        "type": "instrument",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "American conductor, composer, pianist",
+         "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+         "type": "Person",
+         "name": "Leonard Bernstein"
+        },
+        "attribute-credits": {}
+       },
+       {
+        "attributes": [],
+        "type": "performing orchestra",
+        "target-type": "artist",
+        "artist": {
+         "disambiguation": "",
+         "type": "Orchestra",
+         "id": "98e4313e-dfb0-4084-805c-3e42ef9301d0",
+         "name": "Los Angeles Philharmonic"
+        },
+        "direction": "backward"
+       },
+       {
+        "target-type": "work",
+        "attributes": [
+         "live"
+        ],
+        "type": "performance",
+        "direction": "forward",
+        "work": {
+         "title": "Rhapsody in Blue",
+         "disambiguation": "standard 1942 orchestration",
+         "relations": [
+          {
+           "direction": "backward",
+           "artist": {
+            "id": "65744963-191a-44ef-a3c7-b693a808a158",
+            "type": "Person",
+            "name": "George Gershwin",
+            "disambiguation": "composer"
+           },
+           "type": "composer",
+           "attributes": [],
+           "target-type": "artist"
+          },
+          {
+           "artist": {
+            "type": "Person",
+            "id": "524d91c8-2162-4a41-a88e-600fa87d8b32",
+            "name": "Ferde Grofé",
+            "disambiguation": "pianist, arranger, conductor and composer"
+           },
+           "direction": "backward",
+           "attributes": [],
+           "type": "orchestrator",
+           "target-type": "artist"
+          },
+          {
+           "direction": "forward",
+           "work": {
+            "title": "Rhapsody in Blue",
+            "disambiguation": "arr. Dokshitser for trumpet and orchestra",
+            "id": "ef1d4222-d811-4807-b81c-8aa920d2e723",
+            "type": null,
+            "attributes": []
+           },
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": []
+          },
+          {
+           "target-type": "work",
+           "attributes": [],
+           "type": "arrangement",
+           "direction": "forward",
+           "work": {
+            "id": "af2a9ee6-3dc7-4f83-bb9f-21c467605ab4",
+            "attributes": [],
+            "type": null,
+            "disambiguation": "arr. Carlos Barbosa-Lima",
+            "title": "Rhapsody in Blue"
+           }
+          },
+          {
+           "type": "arrangement",
+           "attributes": [],
+           "target-type": "work",
+           "work": {
+            "disambiguation": "catch-all for unknown versions and arrangements",
+            "title": "Rhapsody in Blue",
+            "id": "e8ede5f8-2fc4-4e2f-9d50-931bb632a905",
+            "type": null,
+            "attributes": []
+           },
+           "direction": "forward"
+          },
+          {
+           "target-type": "work",
+           "attributes": [],
+           "type": "arrangement",
+           "direction": "forward",
+           "work": {
+            "title": "Rhapsody in Blue",
+            "disambiguation": "progressive metal arrangement by Liquid Tension Experiment",
+            "id": "cda46800-d727-4287-9235-6aa50f19257f",
+            "type": null,
+            "attributes": []
+           }
+          },
+          {
+           "attributes": [],
+           "type": "arrangement",
+           "target-type": "work",
+           "work": {
+            "type": null,
+            "attributes": [],
+            "id": "686923be-ab1e-4432-b399-3f5909ff0b92",
+            "title": "Phantasy in Blue",
+            "disambiguation": ""
+           },
+           "direction": "forward"
+          },
+          {
+           "attributes": [],
+           "type": "arrangement",
+           "target-type": "work",
+           "direction": "forward",
+           "work": {
+            "id": "b880f974-8cd9-4bc3-bf9d-9976e8493db7",
+            "attributes": [],
+            "type": "Song",
+            "title": "Rhapsody in Blue",
+            "disambiguation": "with choir"
+           }
+          },
+          {
+           "work": {
+            "title": "Rhapsody in Blue",
+            "disambiguation": "for saxophone and piano, Nagao",
+            "type": null,
+            "attributes": [],
+            "id": "e1ba8973-f565-46a3-a771-51d7c51c3a42"
+           },
+           "direction": "forward",
+           "type": "arrangement",
+           "attributes": [],
+           "target-type": "work"
+          },
+          {
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": [],
+           "direction": "forward",
+           "work": {
+            "title": "Rhapsody in Blue(grass)",
+            "disambiguation": "",
+            "id": "73c748b2-29fb-453a-9bd0-139f4d80487e",
+            "type": "Song",
+            "attributes": []
+           }
+          },
+          {
+           "target-type": "work",
+           "attributes": [],
+           "type": "arrangement",
+           "work": {
+            "disambiguation": "for banjo and orchestra",
+            "title": "Rhapsody in Blue",
+            "attributes": [],
+            "type": "Song",
+            "id": "98a3611d-9c83-4c9e-a7c7-f26698ab8f70"
+           },
+           "direction": "forward"
+          },
+          {
+           "target-type": "work",
+           "attributes": [],
+           "type": "arrangement",
+           "work": {
+            "title": "Rhapsody in Blue(s)",
+            "disambiguation": "",
+            "attributes": [],
+            "type": "Song",
+            "id": "e1ed03f9-53b2-4ce6-8e21-dc9dd0600e17"
+           },
+           "direction": "forward"
+          },
+          {
+           "type": "arrangement",
+           "attributes": [],
+           "target-type": "work",
+           "work": {
+            "attributes": [],
+            "type": null,
+            "id": "e6d9e216-cb83-4e2a-b825-2a00f4f9050b",
+            "disambiguation": "for piano and winds, Hunsberger",
+            "title": "Rhapsody in Blue"
+           },
+           "direction": "forward"
+          },
+          {
+           "direction": "forward",
+           "work": {
+            "disambiguation": "arr. Goodwin",
+            "title": "Rhapsody in Blue",
+            "type": null,
+            "attributes": [],
+            "id": "3857bc67-2525-48c4-a6eb-09b32a8a56a8"
+           },
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": []
+          },
+          {
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": [],
+           "direction": "forward",
+           "work": {
+            "title": "Rhapsody by United",
+            "disambiguation": "",
+            "id": "a40e8c93-c346-4c68-9c2e-3a0e6db0dfd5",
+            "type": null,
+            "attributes": []
+           }
+          },
+          {
+           "target-type": "work",
+           "attributes": [],
+           "type": "arrangement",
+           "direction": "forward",
+           "work": {
+            "title": "Rhapsody in Blue (Not Use)",
+            "disambiguation": "GP Rider, Game Gear",
+            "id": "b1db9408-3624-46ac-9cca-58f34efd6b37",
+            "attributes": [],
+            "type": null
+           }
+          },
+          {
+           "work": {
+            "attributes": [],
+            "type": "Song",
+            "id": "577c096f-97de-48d6-a673-d51df1773ec5",
+            "disambiguation": "Sublime",
+            "title": "What Happened"
+           },
+           "direction": "forward",
+           "type": "based on",
+           "attributes": [],
+           "target-type": "work"
+          },
+          {
+           "work": {
+            "id": "4dc8250d-0caa-4404-be9e-47cab3e25a4f",
+            "attributes": [],
+            "type": "Song",
+            "disambiguation": "",
+            "title": "Blue"
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "attributes": [],
+           "type": "based on"
+          },
+          {
+           "target-type": "work",
+           "type": "medley",
+           "attributes": [],
+           "direction": "backward",
+           "work": {
+            "id": "9d69b2f4-706a-4521-98bb-6e2476fbc66b",
+            "type": null,
+            "attributes": [],
+            "title": "Chaconne à son Goût",
+            "disambiguation": ""
+           }
+          },
+          {
+           "work": {
+            "title": "Gershwin!",
+            "disambiguation": "for handbells, Wagner",
+            "type": null,
+            "attributes": [],
+            "id": "97bb0a56-2e1d-4414-9683-49acd0bb0360"
+           },
+           "direction": "backward",
+           "target-type": "work",
+           "attributes": [],
+           "type": "medley"
+          },
+          {
+           "type": "medley",
+           "attributes": [],
+           "target-type": "work",
+           "direction": "backward",
+           "work": {
+            "title": "Hooked on America",
+            "disambiguation": "",
+            "attributes": [],
+            "type": null,
+            "id": "eaca1114-c1c2-4e57-a6bf-8d29e719fe3e"
+           }
+          },
+          {
+           "target-type": "work",
+           "type": "medley",
+           "attributes": [],
+           "work": {
+            "disambiguation": "",
+            "title": "Hooked on Classics, Parts 1 & 2",
+            "attributes": [],
+            "type": null,
+            "id": "742892a7-16ac-4851-98ed-cbce13ba774a"
+           },
+           "direction": "backward"
+          },
+          {
+           "attributes": [],
+           "type": "musical quotation",
+           "target-type": "work",
+           "direction": "backward",
+           "work": {
+            "disambiguation": "",
+            "title": "Tip",
+            "id": "5b75bf0f-2b90-4f36-99dc-f9330ec089be",
+            "attributes": [],
+            "type": null
+           }
+          },
+          {
+           "work": {
+            "title": "Rhapsody in Blue",
+            "disambiguation": "original 1924 jazz band version, less often performed",
+            "id": "60b22df4-c354-4045-82dd-596e36cc7d10",
+            "type": null,
+            "attributes": []
+           },
+           "direction": "backward",
+           "target-type": "work",
+           "attributes": [],
+           "type": "revision of"
+          }
+         ],
+         "id": "bf7e3ad3-4d47-3425-aa5f-8cc8c91d53ed",
+         "type": null,
+         "attributes": []
+        }
+       }
+      ],
+      "id": "64efe36b-00bd-47be-bf0e-2ecc2cc2a8b5",
+      "artist-credit": [
+       {
+        "name": "Los Angeles Philharmonic",
+        "joinphrase": ", ",
+        "artist": {
+         "type": "Orchestra",
+         "id": "98e4313e-dfb0-4084-805c-3e42ef9301d0",
+         "name": "Los Angeles Philharmonic",
+         "disambiguation": ""
+        }
+       },
+       {
+        "name": "Leonard Bernstein",
+        "joinphrase": "",
+        "artist": {
+         "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+         "type": "Person",
+         "name": "Leonard Bernstein",
+         "disambiguation": "American conductor, composer, pianist"
+        }
+       }
+      ],
+      "genres": [
+       {
+        "count": 1,
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "disambiguation": "",
+        "name": "classical"
+       },
+       {
+        "disambiguation": "",
+        "id": "e328c306-8e35-46d2-93c3-623412ec7c13",
+        "count": 1,
+        "name": "modern classical"
+       }
+      ],
+      "title": "Rhapsody in Blue",
+      "first-release-date": "1983-09-06",
+      "disambiguation": ""
+     },
+     "length": 1040400,
+     "title": "Rhapsody in Blue"
+    },
+    {
+     "position": 2,
+     "id": "48c983bf-cf51-37c0-a588-18b974013f29",
+     "artist-credit": [
+      {
+       "joinphrase": "",
+       "name": "Samuel Barber",
+       "artist": {
+        "name": "Samuel Barber",
+        "id": "74ed34ce-ee95-44e9-a87d-4d2d5056c24a",
+        "type": "Person",
+        "disambiguation": "American composer"
+       }
+      }
+     ],
+     "length": 614600,
+     "title": "Adagio for Strings",
+     "recording": {
+      "relations": [
+       {
+        "artist": {
+         "disambiguation": "American conductor, composer, pianist",
+         "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+         "type": "Person",
+         "name": "Leonard Bernstein"
+        },
+        "direction": "backward",
+        "attributes": [],
+        "type": "conductor",
+        "target-type": "artist"
+       },
+       {
+        "attributes": [],
+        "type": "performing orchestra",
+        "target-type": "artist",
+        "direction": "backward",
+        "artist": {
+         "disambiguation": "",
+         "id": "98e4313e-dfb0-4084-805c-3e42ef9301d0",
+         "type": "Orchestra",
+         "name": "Los Angeles Philharmonic"
+        }
+       },
+       {
+        "direction": "forward",
+        "work": {
+         "disambiguation": "",
+         "title": "Adagio for Strings",
+         "attributes": [],
+         "type": null,
+         "id": "1ebe1abf-daf2-3e5e-b3ad-b6c5a4ec5727",
+         "relations": [
+          {
+           "target-type": "artist",
+           "attributes": [],
+           "type": "composer",
+           "direction": "backward",
+           "artist": {
+            "name": "Samuel Barber",
+            "type": "Person",
+            "id": "74ed34ce-ee95-44e9-a87d-4d2d5056c24a",
+            "disambiguation": "American composer"
+           }
+          },
+          {
+           "direction": "backward",
+           "artist": {
+            "name": "Samuel Barber",
+            "id": "74ed34ce-ee95-44e9-a87d-4d2d5056c24a",
+            "type": "Person",
+            "disambiguation": "American composer"
+           },
+           "target-type": "artist",
+           "type": "orchestrator",
+           "attributes": []
+          },
+          {
+           "type": "premiere",
+           "attributes": [],
+           "target-type": "artist",
+           "artist": {
+            "disambiguation": "",
+            "name": "NBC Symphony Orchestra",
+            "id": "229d5a97-b8e1-4195-a696-d74bc8db90ed",
+            "type": "Orchestra"
+           },
+           "direction": "backward"
+          },
+          {
+           "target-type": "artist",
+           "attributes": [],
+           "type": "premiere",
+           "direction": "backward",
+           "artist": {
+            "name": "Arturo Toscanini",
+            "type": "Person",
+            "id": "da96be23-ef88-420e-8173-3efb7fd995cc",
+            "disambiguation": "conductor"
+           }
+          },
+          {
+           "target-type": "work",
+           "type": "arrangement",
+           "attributes": [],
+           "work": {
+            "title": "Adagio for Strings",
+            "disambiguation": "for organ, Strickland",
+            "id": "5b4a02b6-848f-4596-ac78-8ee5970bfcea",
+            "attributes": [],
+            "type": null
+           },
+           "direction": "forward"
+          },
+          {
+           "direction": "forward",
+           "work": {
+            "id": "63c674fe-0204-4f3f-b197-a949ffc60190",
+            "type": null,
+            "attributes": [],
+            "title": "Agnus Dei",
+            "disambiguation": "arr. Samuel Barber for chorus"
+           },
+           "target-type": "work",
+           "attributes": [],
+           "type": "arrangement"
+          },
+          {
+           "direction": "forward",
+           "work": {
+            "title": "Adagio for Strings",
+            "disambiguation": "arr. Lucien Cailliet for clarinet choir",
+            "id": "f2eeeeee-85a7-4b35-bb60-4f2673bad8e0",
+            "type": null,
+            "attributes": []
+           },
+           "attributes": [],
+           "type": "arrangement",
+           "target-type": "work"
+          },
+          {
+           "work": {
+            "id": "5bebbf3e-3e1c-4e20-a2d4-5ba225056039",
+            "type": null,
+            "attributes": [],
+            "disambiguation": "arr. John O'Reilly for woodwind band",
+            "title": "Adagio for Strings"
+           },
+           "direction": "forward",
+           "type": "arrangement",
+           "attributes": [],
+           "target-type": "work"
+          },
+          {
+           "target-type": "work",
+           "attributes": [],
+           "type": "arrangement",
+           "direction": "forward",
+           "work": {
+            "title": "Adagio for Strings",
+            "disambiguation": "catch‐all for arrangements",
+            "id": "78823d85-3148-409e-b903-af9f0cfaf02d",
+            "attributes": [],
+            "type": null
+           }
+          },
+          {
+           "attributes": [],
+           "type": "arrangement",
+           "target-type": "work",
+           "work": {
+            "id": "976f478f-9ef0-3ea6-adb3-b0414e8c5580",
+            "type": null,
+            "attributes": [],
+            "disambiguation": "",
+            "title": "String Quartet, op. 11: II. Molto adagio"
+           },
+           "direction": "backward"
+          },
+          {
+           "target-type": "work",
+           "attributes": [],
+           "type": "based on",
+           "direction": "forward",
+           "work": {
+            "attributes": [],
+            "type": "Song",
+            "id": "f5e1192d-f32e-481a-b113-a82120b58be7",
+            "title": "Dov’è l’amore",
+            "disambiguation": ""
+           }
+          }
+         ]
+        },
+        "type": "performance",
+        "attributes": [
+         "live"
+        ],
+        "target-type": "work"
+       }
+      ],
+      "length": 609000,
+      "artist-credit": [
+       {
+        "artist": {
+         "disambiguation": "",
+         "type": "Orchestra",
+         "id": "98e4313e-dfb0-4084-805c-3e42ef9301d0",
+         "name": "Los Angeles Philharmonic"
+        },
+        "joinphrase": ", ",
+        "name": "Los Angeles Philharmonic Orchestra"
+       },
+       {
+        "artist": {
+         "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+         "type": "Person",
+         "name": "Leonard Bernstein",
+         "disambiguation": "American conductor, composer, pianist"
+        },
+        "joinphrase": "",
+        "name": "Leonard Bernstein"
+       }
+      ],
+      "id": "ad8653b9-ee41-491e-ba58-68faaf9114a9",
+      "first-release-date": "1983-10-09",
+      "genres": [
+       {
+        "name": "classical",
+        "disambiguation": "",
+        "id": "6ed4e4d1-9a97-4e2c-b8df-083754f154f4",
+        "count": 2
+       },
+       {
+        "name": "orchestral",
+        "disambiguation": "",
+        "count": 1,
+        "id": "f3fe6570-1e79-4ed5-8eb9-9ed64d631871"
+       }
+      ],
+      "title": "Adagio for Strings, op. 11/2",
+      "disambiguation": ""
+     }
+    },
+    {
+     "position": 3,
+     "id": "9177c6a4-76b5-3f19-a844-f135c05a26d8",
+     "artist-credit": [
+      {
+       "joinphrase": "",
+       "name": "Aaron Copland",
+       "artist": {
+        "disambiguation": "composer",
+        "name": "Aaron Copland",
+        "type": "Person",
+        "id": "aad3af83-5b59-4b86-a569-1a8409149b09"
+       }
+      }
+     ],
+     "length": 1594666,
+     "title": "Appalachian Spring",
+     "recording": {
+      "id": "ff0f356c-8b2a-484e-b08e-8fa9f17bfb49",
+      "artist-credit": [
+       {
+        "joinphrase": ", ",
+        "name": "Los Angeles Philharmonic",
+        "artist": {
+         "disambiguation": "",
+         "type": "Orchestra",
+         "id": "98e4313e-dfb0-4084-805c-3e42ef9301d0",
+         "name": "Los Angeles Philharmonic"
+        }
+       },
+       {
+        "artist": {
+         "disambiguation": "American conductor, composer, pianist",
+         "type": "Person",
+         "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+         "name": "Leonard Bernstein"
+        },
+        "name": "Leonard Bernstein",
+        "joinphrase": ""
+       }
+      ],
+      "length": 1594666,
+      "relations": [
+       {
+        "target-type": "artist",
+        "type": "conductor",
+        "attributes": [],
+        "artist": {
+         "disambiguation": "American conductor, composer, pianist",
+         "id": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+         "type": "Person",
+         "name": "Leonard Bernstein"
+        },
+        "direction": "backward"
+       },
+       {
+        "artist": {
+         "disambiguation": "",
+         "name": "Los Angeles Philharmonic",
+         "id": "98e4313e-dfb0-4084-805c-3e42ef9301d0",
+         "type": "Orchestra"
+        },
+        "direction": "backward",
+        "target-type": "artist",
+        "attributes": [],
+        "type": "performing orchestra"
+       },
+       {
+        "target-type": "work",
+        "type": "performance",
+        "attributes": [
+         "live"
+        ],
+        "work": {
+         "disambiguation": "for full orchestra, 1945",
+         "title": "Appalachian Spring Suite",
+         "id": "a46f3c70-d373-3e1a-91c6-b112041f7850",
+         "attributes": [],
+         "type": "Suite",
+         "relations": [
+          {
+           "attributes": [],
+           "type": "composer",
+           "target-type": "artist",
+           "direction": "backward",
+           "artist": {
+            "disambiguation": "composer",
+            "id": "aad3af83-5b59-4b86-a569-1a8409149b09",
+            "type": "Person",
+            "name": "Aaron Copland"
+           }
+          },
+          {
+           "artist": {
+            "name": "New York Philharmonic",
+            "id": "7cdb68bc-c4f1-4a92-9bd2-739641c5eff0",
+            "type": "Orchestra",
+            "disambiguation": ""
+           },
+           "direction": "backward",
+           "target-type": "artist",
+           "type": "premiere",
+           "attributes": []
+          },
+          {
+           "artist": {
+            "name": "Artur Rodziński",
+            "id": "58162ec6-f69b-43ec-9ccf-ac69b2fc6c15",
+            "type": "Person",
+            "disambiguation": "conductor"
+           },
+           "direction": "backward",
+           "target-type": "artist",
+           "attributes": [],
+           "type": "premiere"
+          },
+          {
+           "attributes": [],
+           "type": "arrangement",
+           "target-type": "work",
+           "work": {
+            "disambiguation": "orchestral suite arranged for the 13 instruments of the ballet",
+            "title": "Appalachian Spring Suite",
+            "type": "Suite",
+            "attributes": [],
+            "id": "8eabfd7b-7490-43b2-bd32-08cff7b131f4"
+           },
+           "direction": "forward"
+          },
+          {
+           "attributes": [],
+           "type": "based on",
+           "target-type": "work",
+           "work": {
+            "type": "Ballet",
+            "attributes": [],
+            "id": "5c4dd92e-9eee-41b0-bc5b-48d58bd81551",
+            "title": "Appalachian Spring",
+            "disambiguation": "original ballet for 13 instruments, 1944"
+           },
+           "direction": "backward"
+          },
+          {
+           "type": "parts",
+           "attributes": [],
+           "target-type": "work",
+           "work": {
+            "id": "ee3fc24a-905a-4bc7-96dc-6f531ff13bad",
+            "type": null,
+            "attributes": [],
+            "title": "Appalachian Spring Suite: I. Very Slowly",
+            "disambiguation": ""
+           },
+           "direction": "forward"
+          },
+          {
+           "work": {
+            "attributes": [],
+            "type": null,
+            "id": "9b859762-7a4e-438d-a2a3-f2677bb0b4d9",
+            "title": "Appalachian Spring Suite: II. Allegro",
+            "disambiguation": ""
+           },
+           "direction": "forward",
+           "attributes": [],
+           "type": "parts",
+           "target-type": "work"
+          },
+          {
+           "attributes": [],
+           "type": "parts",
+           "target-type": "work",
+           "work": {
+            "disambiguation": "",
+            "title": "Appalachian Spring Suite: III. Moderato: The Bride and Her Intended",
+            "id": "ce3e9611-ffe9-4f43-8bec-2f6c671096bc",
+            "type": null,
+            "attributes": []
+           },
+           "direction": "forward"
+          },
+          {
+           "target-type": "work",
+           "attributes": [],
+           "type": "parts",
+           "work": {
+            "title": "Appalachian Spring Suite: IV. Fast: The Revivalist and His Flock",
+            "disambiguation": "",
+            "attributes": [],
+            "type": null,
+            "id": "6316a40e-595f-40ee-961a-15ad4a2e7724"
+           },
+           "direction": "forward"
+          },
+          {
+           "target-type": "work",
+           "type": "parts",
+           "attributes": [],
+           "direction": "forward",
+           "work": {
+            "attributes": [],
+            "type": null,
+            "id": "2ec3a4f8-bd9a-448f-9144-13450cfcaa8f",
+            "disambiguation": "",
+            "title": "Appalachian Spring Suite: V. Subito allegro: Solo Dance of the Bride"
+           }
+          },
+          {
+           "work": {
+            "disambiguation": "",
+            "title": "Appalachian Spring Suite: VI. As at First (Slowly)",
+            "type": null,
+            "attributes": [],
+            "id": "31292055-623c-4509-8d54-a7fae8db567c"
+           },
+           "direction": "forward",
+           "target-type": "work",
+           "attributes": [],
+           "type": "parts"
+          },
+          {
+           "direction": "forward",
+           "work": {
+            "id": "a0953e92-93c2-443f-b4fb-0ab2122ac1c7",
+            "type": null,
+            "attributes": [],
+            "title": "Appalachian Spring Suite: VII. Doppio movimento: Variations on a Shaker Hymn",
+            "disambiguation": "Simple Gifts"
+           },
+           "target-type": "work",
+           "type": "parts",
+           "attributes": []
+          },
+          {
+           "attributes": [],
+           "type": "parts",
+           "target-type": "work",
+           "work": {
+            "type": null,
+            "attributes": [],
+            "id": "79bbd308-3304-4c9c-b3ad-558eaeb697f5",
+            "disambiguation": "",
+            "title": "Appalachian Spring Suite: VIII. Moderato: Coda"
+           },
+           "direction": "forward"
+          }
+         ]
+        },
+        "direction": "forward"
+       }
+      ],
+      "disambiguation": "",
+      "genres": [],
+      "title": "Appalachian Spring",
+      "first-release-date": "1983-10-09"
+     }
+    }
+   ],
+   "position": 1
+  }
+ ],
+ "title": "Gershwin: Rhapsody in Blue / Barber: Adagio for Strings / Copland: Appalachian Spring",
+ "genres": [],
+ "disambiguation": "",
+ "label-info": [
+  {
+   "label": {
+    "name": "PolyGram",
+    "type": "Distributor",
+    "id": "1fc9f71a-8d08-4c02-ab13-fa752750ae44",
+    "genres": [],
+    "label-code": 5337,
+    "disambiguation": ""
+   },
+   "catalog-number": "G2-31048"
+  }
+ ]
+}

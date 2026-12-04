@@ -273,7 +273,10 @@ pub fn score_with(
     {
         0.0
     } else {
-        string_distance(&artist, &release.artist())
+        // Files sift tagged as classical name the composer alone.
+        let classical = crate::classical::credits(release)
+            .map_or(1.0, |c| string_distance(&artist, &c.album_artist));
+        string_distance(&artist, &release.artist()).min(classical)
     };
 
     // Whether file `l` was heard as track `r`'s recording; `None` when

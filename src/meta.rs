@@ -70,6 +70,8 @@ pub struct Track {
     pub release_types: Vec<String>,
     /// The Discogs release the album was matched to, as a number.
     pub discogs_album_id: Option<String>,
+    pub composers: Vec<String>,
+    pub conductors: Vec<String>,
     pub duration: Duration,
     /// `FLAC`, `MP3`, `AAC`… as beets' `$format` spells it.
     pub format: String,
@@ -180,6 +182,8 @@ fn read_tag(t: &mut Track, tag: &Tag) {
         }
     }
     t.album_artists = all(ItemKey::AlbumArtists);
+    t.composers = all(ItemKey::Composer);
+    t.conductors = all(ItemKey::Conductor);
     t.mb_recording_id = s(ItemKey::MusicBrainzRecordingId);
     t.mb_track_id = s(ItemKey::MusicBrainzTrackId);
     t.mb_album_id = s(ItemKey::MusicBrainzReleaseId);
@@ -300,6 +304,12 @@ pub struct Tags {
     /// The release group's types, one value each. Empty removes the field.
     pub release_types: Vec<String>,
     pub discogs_album_id: Option<String>,
+    /// Each composer of the track's work, and its conductors, one value
+    /// each: written for classical releases ([`crate::classical`]). Empty
+    /// leaves the field as the file has it, so a release sift does not
+    /// credit this way keeps what another tagger wrote.
+    pub composers: Vec<String>,
+    pub conductors: Vec<String>,
 }
 
 /// Which tags an [`edit`] saves.
@@ -682,6 +692,17 @@ fn write_tags(tag: &mut Tag, tags: &Tags, cover: Option<&[u8]>) {
         false,
     );
     set_release_types(tag, &tags.release_types);
+    for (key, values) in [
+        (ItemKey::Composer, &tags.composers),
+        (ItemKey::Conductor, &tags.conductors),
+    ] {
+        if !values.is_empty() {
+            tag.remove_key(key);
+            for v in values {
+                tag.push(TagItem::new(key, ItemValue::Text(v.clone())));
+            }
+        }
+    }
     tag.remove_key(ItemKey::FlagCompilation);
     if tags.compilation {
         tag.insert_text(ItemKey::FlagCompilation, "1".into());
@@ -904,6 +925,16 @@ impl Track {
             mb_release_group_id: opt(&tags.mb_release_group_id),
             release_types: tags.release_types.clone(),
             discogs_album_id: opt(&tags.discogs_album_id),
+            composers: if tags.composers.is_empty() {
+                self.composers.clone()
+            } else {
+                tags.composers.clone()
+            },
+            conductors: if tags.conductors.is_empty() {
+                self.conductors.clone()
+            } else {
+                tags.conductors.clone()
+            },
             ..self.clone()
         }
     }
@@ -1086,6 +1117,8 @@ pub fn diff(old: &Track, new: &Track) -> Vec<TagChange> {
             old.discogs_album_id.clone(),
             new.discogs_album_id.clone(),
         ),
+        ("composer", list(&old.composers), list(&new.composers)),
+        ("conductor", list(&old.conductors), list(&new.conductors)),
     ];
     pairs
         .into_iter()

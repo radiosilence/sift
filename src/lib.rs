@@ -7,6 +7,8 @@ mod cache;
 #[cfg(feature = "tagger")]
 pub mod check;
 #[cfg(feature = "tagger")]
+pub mod classical;
+#[cfg(feature = "tagger")]
 pub mod config;
 #[cfg(feature = "tagger")]
 pub mod credits;
