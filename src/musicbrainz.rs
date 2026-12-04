@@ -271,79 +271,9 @@ impl MusicBrainz {
         Ok(found.releases)
     }
 
-    /// Genres for a release, most voted first: the release's own, else its
-    /// release group's (where MusicBrainz users mostly tag albums), else
-    /// the credited artist's. At most three, and none with under a third of
-    /// the top genre's votes, so one stray tag does not make the list.
+    /// [`Release::genres`] for a release looked up by id.
     pub async fn genres(&self, release_id: &str) -> Result<Vec<String>, MbError> {
-        Ok(self.genres_and_types(release_id).await?.0)
-    }
-
-    /// [`MusicBrainz::genres`], and the release group's types as
-    /// [`ReleaseGroup::types`] gives them, from one request.
-    pub async fn genres_and_types(
-        &self,
-        release_id: &str,
-    ) -> Result<(Vec<String>, Vec<String>), MbError> {
-        #[derive(serde::Deserialize, Default)]
-        struct Genre {
-            name: String,
-            #[serde(default)]
-            count: u32,
-        }
-        #[derive(serde::Deserialize, Default)]
-        struct Tagged {
-            #[serde(default)]
-            genres: Vec<Genre>,
-            #[serde(rename = "primary-type")]
-            primary_type: Option<String>,
-            #[serde(rename = "secondary-types", default)]
-            secondary_types: Vec<String>,
-        }
-        #[derive(serde::Deserialize)]
-        struct Credit {
-            artist: Tagged,
-        }
-        #[derive(serde::Deserialize)]
-        struct R {
-            #[serde(default)]
-            genres: Vec<Genre>,
-            #[serde(rename = "release-group", default)]
-            release_group: Tagged,
-            #[serde(rename = "artist-credit", default)]
-            artist_credit: Vec<Credit>,
-        }
-        let r: R = self
-            .get(
-                &format!("release/{release_id}"),
-                &[("inc", "genres+release-groups+artist-credits")],
-            )
-            .await?;
-        let types = release_types(
-            r.release_group.primary_type.as_deref(),
-            &r.release_group.secondary_types,
-        );
-        let mut genres = [
-            r.genres,
-            r.release_group.genres,
-            r.artist_credit
-                .into_iter()
-                .next()
-                .map(|c| c.artist.genres)
-                .unwrap_or_default(),
-        ]
-        .into_iter()
-        .find(|g| !g.is_empty())
-        .unwrap_or_default();
-        genres.sort_by(|a, b| b.count.cmp(&a.count).then(a.name.cmp(&b.name)));
-        let top = genres.first().map_or(0, |g| g.count);
-        let genres = genres
-            .into_iter()
-            .filter(|g| g.count * 3 >= top)
-            .take(3)
-            .map(|g| title_case(&g.name))
-            .collect();
-        Ok((genres, types))
+        Ok(self.release(release_id).await?.genres())
     }
 
     /// A release with its tracks, and what [`crate::classical`] needs to
@@ -351,16 +281,21 @@ impl MusicBrainz {
     /// each work's composers. All of it comes in this one request, so a
     /// release costs one request against the rate limit however it is
     /// credited.
+    ///
+    /// On a release of more than about 500 tracks MusicBrainz answers
+    /// without the recordings' relationships, every track still present, so
+    /// such a box set is tagged as any other release. Should the full lookup
+    /// time out or come back unreadable, the release is asked for again
+    /// without the relationships, so the import goes ahead uncredited.
     pub async fn release(&self, id: &str) -> Result<Release, MbError> {
-        self.get(
-            &format!("release/{id}"),
-            &[(
-                "inc",
-                "recordings+artist-credits+release-groups+media+labels+genres\
-                 +recording-level-rels+work-rels+work-level-rels+artist-rels",
-            )],
-        )
-        .await
+        const LEAN: &str = "recordings+artist-credits+release-groups+media+labels+genres";
+        let path = format!("release/{id}");
+        let full = format!("{LEAN}+recording-level-rels+work-rels+work-level-rels+artist-rels");
+        match self.get(&path, &[("inc", &full)]).await {
+            Err(MbError::Decode(_)) => self.get(&path, &[("inc", LEAN)]).await,
+            Err(MbError::Http(e)) if e.is_timeout() => self.get(&path, &[("inc", LEAN)]).await,
+            found => found,
+        }
     }
 
     /// The year of the release group MusicBrainz has for an artist and
@@ -657,6 +592,9 @@ pub struct Artist {
     /// "Person", "Orchestra", "Choir"…, given on a relationship's artist.
     #[serde(rename = "type", default)]
     pub kind: Option<String>,
+    /// Given on a release's credited artists.
+    #[serde(default)]
+    pub genres: Vec<Genre>,
 }
 
 /// "Artist A feat. Artist B", as the credit reads.
@@ -703,6 +641,30 @@ pub struct Release {
 }
 
 impl Release {
+    /// Genres for the release, most voted first: its own, else its release
+    /// group's (where MusicBrainz users mostly tag albums), else the
+    /// credited artist's. At most three, and none with under a third of the
+    /// top genre's votes ([`voted`]).
+    pub fn genres(&self) -> Vec<String> {
+        let group = self.release_group.as_ref().map(|g| g.genres.as_slice());
+        let artist = self
+            .artist_credit
+            .first()
+            .map(|c| c.artist.genres.as_slice());
+        [Some(self.genres.as_slice()), group, artist]
+            .into_iter()
+            .flatten()
+            .find(|g| !g.is_empty())
+            .map(|g| {
+                voted(g)
+                    .into_iter()
+                    .take(3)
+                    .map(|g| title_case(&g.name))
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
     /// The release group's types ([`ReleaseGroup::types`]), or, where it
     /// names none, the one its track lengths suggest ([`type_by_length`]).
     pub fn types(&self) -> Vec<String> {
@@ -778,9 +740,22 @@ pub struct ReleaseGroup {
     pub genres: Vec<Genre>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Genre {
     pub name: String,
+    /// How many MusicBrainz users tagged it.
+    #[serde(default)]
+    pub count: u32,
+}
+
+/// `genres` most voted first, without any that has under a third of the top
+/// genre's votes, so one stray tag does not count.
+pub fn voted(genres: &[Genre]) -> Vec<&Genre> {
+    let mut sorted: Vec<&Genre> = genres.iter().collect();
+    sorted.sort_by(|a, b| b.count.cmp(&a.count).then(a.name.cmp(&b.name)));
+    let top = sorted.first().map_or(0, |g| g.count);
+    sorted.retain(|g| g.count * 3 >= top);
+    sorted
 }
 
 impl ReleaseGroup {

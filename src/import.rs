@@ -838,13 +838,17 @@ impl Importer {
             && let Some(id) = &release
         {
             crate::progress::report(crate::progress::Stage::Genres);
-            match self.mb.genres_and_types(id).await {
-                Ok((genres, types)) => {
+            match self.mb.release(id).await {
+                Ok(release) => {
                     if untagged {
-                        out.genres = genres;
+                        out.genres = release.genres();
                     }
                     if untyped {
-                        out.release_types = types;
+                        out.release_types = release
+                            .release_group
+                            .as_ref()
+                            .map(crate::musicbrainz::ReleaseGroup::types)
+                            .unwrap_or_default();
                     }
                 }
                 Err(e) => {

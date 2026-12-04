@@ -331,3 +331,96 @@ async fn two_recordings_of_one_work_in_different_years_file_apart() {
         ]
     );
 }
+
+#[tokio::test]
+async fn a_songwriter_credited_alone_beside_session_players_is_credited_as_before() {
+    // Goodbye Yellow Brick Road with Elton John's own vocal and instrument
+    // relationships taken out, as many of his releases have them: the
+    // composer credited alone, performing on nothing, his band related.
+    let gybr = fixture("mb-elton-gybr.json");
+    let (now, then) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+    let (dir, tracks) = reimport(now.path(), &gybr, None).await;
+    let (before_dir, before) = reimport(then.path(), &without_relationships(gybr), None).await;
+    assert_eq!(dir, before_dir);
+    assert_eq!(
+        dir,
+        Path::new("Elton John").join("(1973) Goodbye Yellow Brick Road [FLAC]")
+    );
+    for (t, b) in tracks.iter().zip(&before) {
+        assert_eq!(t.artist.as_deref(), Some("Elton John"));
+        assert_eq!(t.album_artist, b.album_artist);
+        assert_eq!(t.artists, b.artists);
+        assert!(t.composers.is_empty());
+    }
+}
+
+/// An importer filing by sift's own default path, which has no year.
+async fn default_importer(lib: &Path, release: &Value) -> Importer {
+    let cfg = Config {
+        directory: lib.to_path_buf(),
+        fetch_art: false,
+        cache_dir: None,
+        ..Config::default()
+    };
+    let base = serve(release.to_string()).await;
+    Importer::with_musicbrainz(cfg, MusicBrainz::with_base(&base, "test"))
+}
+
+#[tokio::test]
+async fn under_the_default_path_another_recording_of_a_work_files_beside_the_first() {
+    let root = tempfile::tempdir().unwrap();
+    let lib = root.path().join("lib");
+    let doráti = fixture("mb-dvorak-symphony.json");
+    let another = |id: &str, year: &str| {
+        let mut r = doráti.clone();
+        r["id"] = id.into();
+        r["date"] = year.into();
+        r["release-group"]["id"] = format!("{id}-group").into();
+        r["release-group"]["first-release-date"] = year.into();
+        r
+    };
+    let releases = [
+        doráti.clone(),
+        another("second", "1959"),
+        another("third", "1959"),
+        // The first again, from another copy: already in the library.
+        doráti.clone(),
+    ];
+    let mut filed = Vec::new();
+    for (i, release) in releases.iter().enumerate() {
+        let src = root.path().join(format!("src{i}"));
+        album(&src, release, None);
+        let outcome = default_importer(&lib, release)
+            .await
+            .import(&src, Some(release["id"].as_str().unwrap()))
+            .await
+            .unwrap();
+        let Outcome::Imported { dir, .. } = outcome else {
+            panic!("expected an import, got {outcome:?}");
+        };
+        filed.push(dir.strip_prefix(&lib).unwrap().to_path_buf());
+    }
+    let work = Path::new("Antonín Dvořák");
+    let title = "Symphony no. 9 _From the New World_";
+    assert_eq!(
+        filed,
+        [
+            work.join(title),
+            work.join(format!("{title} (1959)")),
+            work.join(format!("{title} (2)")),
+            work.join(title),
+        ]
+    );
+
+    // Re-importing the second in place keeps it where it is.
+    let second = lib.join(&filed[1]);
+    let outcome = default_importer(&lib, &releases[1])
+        .await
+        .reimport(&second, Some("second"))
+        .await
+        .unwrap();
+    let Outcome::Imported { dir, .. } = outcome else {
+        panic!("expected an import, got {outcome:?}");
+    };
+    assert_eq!(dir, second);
+}

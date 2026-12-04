@@ -1,0 +1,2929 @@
+{
+  "id": "9e543be3-e77c-40ca-beed-24e474145f28",
+  "title": "Goodbye Yellow Brick Road",
+  "status": "Official",
+  "date": "1973",
+  "disambiguation": "",
+  "genres": [],
+  "artist-credit": [
+    {
+      "name": "Elton John",
+      "joinphrase": "",
+      "artist": {
+        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+        "name": "Elton John",
+        "type": "Person",
+        "disambiguation": "English singer, songwriter, pianist, and composer",
+        "genres": [
+          {
+            "name": "classic rock",
+            "count": 3
+          },
+          {
+            "name": "country",
+            "count": 1
+          },
+          {
+            "name": "dance",
+            "count": 1
+          },
+          {
+            "name": "disco",
+            "count": 1
+          },
+          {
+            "name": "electronica",
+            "count": 1
+          },
+          {
+            "name": "folk rock",
+            "count": 1
+          },
+          {
+            "name": "glam rock",
+            "count": 1
+          },
+          {
+            "name": "hip hop",
+            "count": 1
+          },
+          {
+            "name": "house",
+            "count": 1
+          },
+          {
+            "name": "piano rock",
+            "count": 10
+          },
+          {
+            "name": "pop",
+            "count": 18
+          },
+          {
+            "name": "pop rock",
+            "count": 11
+          },
+          {
+            "name": "progressive rock",
+            "count": 1
+          },
+          {
+            "name": "psychedelic rock",
+            "count": 1
+          },
+          {
+            "name": "r&b",
+            "count": 1
+          },
+          {
+            "name": "rock",
+            "count": 10
+          },
+          {
+            "name": "rock and roll",
+            "count": 5
+          },
+          {
+            "name": "singer-songwriter",
+            "count": 6
+          },
+          {
+            "name": "soft rock",
+            "count": 7
+          }
+        ]
+      }
+    }
+  ],
+  "release-group": {
+    "id": "80df0f1b-4ce7-348a-aa1b-0d31ebff111a",
+    "title": "Goodbye Yellow Brick Road",
+    "primary-type": "Album",
+    "secondary-types": [],
+    "first-release-date": "1973-10-05",
+    "disambiguation": "",
+    "genres": [
+      {
+        "name": "classic rock",
+        "count": 1
+      },
+      {
+        "name": "glam rock",
+        "count": 5
+      },
+      {
+        "name": "piano rock",
+        "count": 2
+      },
+      {
+        "name": "pop",
+        "count": 3
+      },
+      {
+        "name": "pop rock",
+        "count": 5
+      },
+      {
+        "name": "progressive pop",
+        "count": 1
+      },
+      {
+        "name": "progressive rock",
+        "count": 1
+      },
+      {
+        "name": "rock",
+        "count": 7
+      },
+      {
+        "name": "soft rock",
+        "count": 4
+      }
+    ],
+    "artist-credit": [
+      {
+        "joinphrase": "",
+        "artist": {
+          "country": "GB",
+          "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+          "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+          "name": "Elton John",
+          "sort-name": "John, Elton",
+          "type": "Person",
+          "disambiguation": "English singer, songwriter, pianist, and composer"
+        },
+        "name": "Elton John"
+      }
+    ]
+  },
+  "label-info": [
+    {
+      "catalog-number": "DJLPD 1001",
+      "label": {
+        "disambiguation": "",
+        "type": "Original Production",
+        "sort-name": "DJM Records",
+        "id": "5cfce150-69fb-457a-a597-b83047c94eb7",
+        "type-id": "7aaa37fe-2def-3476-b359-80245850062d",
+        "name": "DJM Records",
+        "genres": [],
+        "label-code": 1278
+      }
+    }
+  ],
+  "relations": [],
+  "media": [
+    {
+      "position": 1,
+      "format": "12\" Vinyl",
+      "title": "",
+      "id": "0baef08f-ddf5-3497-82cd-47b5310a2a95",
+      "tracks": [
+        {
+          "id": "318df309-501f-4d38-bdb9-665787aca3d5",
+          "position": 1,
+          "title": "Funeral for a Friend / Love Lies Bleeding",
+          "length": 667000,
+          "artist-credit": [
+            {
+              "joinphrase": "",
+              "name": "Elton John",
+              "artist": {
+                "sort-name": "John, Elton",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "type": "Person",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "name": "Elton John"
+              }
+            }
+          ],
+          "recording": {
+            "id": "db96638f-c1b3-414a-b1df-bd25fec812c0",
+            "title": "Funeral for a Friend / Love Lies Bleeding",
+            "length": 667400,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "artist": {
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "sort-name": "John, Elton",
+                  "type": "Person",
+                  "name": "Elton John",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+                },
+                "name": "Elton John"
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "synthesizer"
+                ],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "membranophone"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "ed2f3608-dfc6-3065-9878-97331267459f",
+                  "title": "Funeral for a Friend / Love Lies Bleeding",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "b14398f1-bf4a-40f4-9b1c-19745a2844f0",
+          "position": 2,
+          "title": "Candle in the Wind",
+          "length": 227000,
+          "artist-credit": [
+            {
+              "name": "Elton John",
+              "artist": {
+                "sort-name": "John, Elton",
+                "type": "Person",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "name": "Elton John",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB"
+              },
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "a57af2bd-9226-468e-8d86-1b2265fc4ef1",
+            "title": "Candle in the Wind",
+            "length": 229440,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "original stereo mix",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "artist": {
+                  "name": "Elton John",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "country": "GB",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "sort-name": "John, Elton",
+                  "type": "Person",
+                  "disambiguation": "English singer, songwriter, pianist, and composer"
+                },
+                "name": "Elton John"
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "a5215e7d-36e8-3c17-abb7-5fc5e27b2312",
+                  "title": "Candle in the Wind",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "66c0f460-86f1-41e2-9391-e3dd244cbfaf",
+          "position": 3,
+          "title": "Bennie and the Jets",
+          "length": 320000,
+          "artist-credit": [
+            {
+              "artist": {
+                "name": "Elton John",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "country": "GB",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "type": "Person",
+                "sort-name": "John, Elton"
+              },
+              "name": "Elton John",
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "5df9640d-217a-4480-bdc8-8173d137dd54",
+            "title": "Bennie and the Jets",
+            "length": 322826,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "artist": {
+                  "country": "GB",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "name": "Elton John",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "sort-name": "John, Elton",
+                  "type": "Person"
+                },
+                "name": "Elton John"
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "acoustic guitar",
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "6ef8fb46-a4dc-312f-9a18-e21682fd7550",
+                  "title": "Bennie and the Jets",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "20152e6f-8a57-4981-b853-6f0c90711129",
+          "position": 4,
+          "title": "Goodbye Yellow Brick Road",
+          "length": 194000,
+          "artist-credit": [
+            {
+              "name": "Elton John",
+              "artist": {
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "type": "Person",
+                "sort-name": "John, Elton",
+                "name": "Elton John",
+                "country": "GB",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "e492bc5b-469e-497b-903d-64a9713deee0",
+            "title": "Goodbye Yellow Brick Road",
+            "length": 194773,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "name": "Elton John",
+                "artist": {
+                  "type": "Person",
+                  "sort-name": "John, Elton",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "name": "Elton John"
+                },
+                "joinphrase": ""
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "orchestrator",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "1da3639f-2e13-46eb-9814-ff5c61af2362",
+                  "name": "Del Newman",
+                  "type": "Person",
+                  "disambiguation": "British conductor, orchestrator, arranger"
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "619f48c9-3cc8-3cf2-85a3-cc0fc360d780",
+                  "title": "Goodbye Yellow Brick Road",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "1d0c2d4e-8235-4c1a-920c-e3db875f6b2e",
+          "position": 5,
+          "title": "This Song Has No Title",
+          "length": 143000,
+          "artist-credit": [
+            {
+              "joinphrase": "",
+              "artist": {
+                "sort-name": "John, Elton",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "type": "Person",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "name": "Elton John"
+              },
+              "name": "Elton John"
+            }
+          ],
+          "recording": {
+            "id": "22abe160-0342-49da-934a-97f963563717",
+            "title": "This Song Has No Title",
+            "length": 143293,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "name": "Elton John",
+                "artist": {
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB",
+                  "name": "Elton John",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "sort-name": "John, Elton",
+                  "type": "Person"
+                }
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "9969f89b-e9e1-3a24-8704-6c7bb001ea1f",
+                  "title": "This Song Has No Title",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "3415699d-9499-49b4-8978-7eede98852c8",
+          "position": 6,
+          "title": "Grey Seal",
+          "length": 238000,
+          "artist-credit": [
+            {
+              "joinphrase": "",
+              "artist": {
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "type": "Person",
+                "sort-name": "John, Elton",
+                "name": "Elton John",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "country": "GB",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822"
+              },
+              "name": "Elton John"
+            }
+          ],
+          "recording": {
+            "id": "325eb5d5-970a-441d-9a9f-07b3f0327616",
+            "title": "Grey Seal",
+            "length": 240360,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "'Goodbye Yellow Brick Road' album version",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "name": "Elton John",
+                "artist": {
+                  "type": "Person",
+                  "sort-name": "John, Elton",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "name": "Elton John"
+                }
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "congas",
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "ddb0ca7e-38aa-30dd-90d6-150e44339fbb",
+                  "title": "Grey Seal",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "930acce5-7874-4300-ba76-aed777664131",
+          "position": 7,
+          "title": "Jamaica Jerk Off",
+          "length": 239000,
+          "artist-credit": [
+            {
+              "artist": {
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "country": "GB",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "name": "Elton John",
+                "sort-name": "John, Elton",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "type": "Person"
+              },
+              "name": "Elton John",
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "f5a9f313-121d-42fe-a1f3-e244591bfb5d",
+            "title": "Jamaica Jerk‐Off",
+            "length": 218666,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "artist": {
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "type": "Person",
+                  "sort-name": "John, Elton",
+                  "name": "Elton John",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+                },
+                "name": "Elton John"
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "other vocals"
+                ],
+                "artist": {
+                  "id": "188a8929-6071-4b2f-9c0f-57d187dacf5b",
+                  "name": "Prince Rhino",
+                  "type": null,
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "53ef3104-91ff-3fe8-80c4-f16dd3d6c787",
+                  "title": "Jamaica Jerk-Off",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "fd9bbe04-cec3-4ace-9c3c-242dce49a82f",
+          "position": 8,
+          "title": "I've Seen That Movie Too",
+          "length": 359000,
+          "artist-credit": [
+            {
+              "artist": {
+                "type": "Person",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "sort-name": "John, Elton",
+                "name": "Elton John",
+                "country": "GB",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "name": "Elton John",
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "f82a6021-a2ab-4fab-be8e-2f57851c7d8d",
+            "title": "I’ve Seen That Movie Too",
+            "length": 358693,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "name": "Elton John",
+                "artist": {
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "type": "Person",
+                  "sort-name": "John, Elton",
+                  "country": "GB",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "name": "Elton John"
+                }
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "acoustic guitar",
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "membranophone"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "orchestrator",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "1da3639f-2e13-46eb-9814-ff5c61af2362",
+                  "name": "Del Newman",
+                  "type": "Person",
+                  "disambiguation": "British conductor, orchestrator, arranger"
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "05f9c331-f072-3444-974d-82bf51f585ec",
+                  "title": "I’ve Seen That Movie Too",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "format": "12\" Vinyl",
+      "title": "",
+      "id": "e7630c1b-2cf0-3742-8f60-6a942ac80d00",
+      "tracks": [
+        {
+          "id": "aa5071de-0448-4c46-8607-38d786cd9128",
+          "position": 1,
+          "title": "Sweet Painted Lady",
+          "length": 233000,
+          "artist-credit": [
+            {
+              "name": "Elton John",
+              "artist": {
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB",
+                "name": "Elton John",
+                "sort-name": "John, Elton",
+                "type": "Person",
+                "disambiguation": "English singer, songwriter, pianist, and composer"
+              },
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "a2f5a915-eb71-4b6e-aecb-a43347315058",
+            "title": "Sweet Painted Lady",
+            "length": 234733,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "name": "Elton John",
+                "artist": {
+                  "country": "GB",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "name": "Elton John",
+                  "sort-name": "John, Elton",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "type": "Person"
+                }
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "acoustic guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)",
+                  "tambourine"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "orchestrator",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "1da3639f-2e13-46eb-9814-ff5c61af2362",
+                  "name": "Del Newman",
+                  "type": "Person",
+                  "disambiguation": "British conductor, orchestrator, arranger"
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "b8981ce6-ebe3-31d1-a7b4-62b58ee8970f",
+                  "title": "Sweet Painted Lady",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "f113c05d-30e9-433b-873c-c932a0f0dcd6",
+          "position": 2,
+          "title": "The Ballad of Danny Bailey (1909-34)",
+          "length": 261000,
+          "artist-credit": [
+            {
+              "joinphrase": "",
+              "name": "Elton John",
+              "artist": {
+                "name": "Elton John",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "sort-name": "John, Elton",
+                "type": "Person"
+              }
+            }
+          ],
+          "recording": {
+            "id": "87ab63f4-f557-4160-8ff4-d9bef0507ccd",
+            "title": "The Ballad of Danny Bailey (1909–34)",
+            "length": 263640,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "artist": {
+                  "sort-name": "John, Elton",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "type": "Person",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB",
+                  "name": "Elton John"
+                },
+                "name": "Elton John"
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "orchestrator",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "1da3639f-2e13-46eb-9814-ff5c61af2362",
+                  "name": "Del Newman",
+                  "type": "Person",
+                  "disambiguation": "British conductor, orchestrator, arranger"
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "442a56d4-9f64-3720-abe3-755ed7e5bab0",
+                  "title": "The Ballad of Danny Bailey (1909-34)",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "93d129b2-5926-453b-a27e-8387483935b2",
+          "position": 3,
+          "title": "Dirty Little Girl",
+          "length": 300000,
+          "artist-credit": [
+            {
+              "joinphrase": "",
+              "name": "Elton John",
+              "artist": {
+                "type": "Person",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "sort-name": "John, Elton",
+                "name": "Elton John",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB"
+              }
+            }
+          ],
+          "recording": {
+            "id": "93389136-4657-44c5-829d-ce2e231a21e9",
+            "title": "Dirty Little Girl",
+            "length": 301000,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "artist": {
+                  "sort-name": "John, Elton",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "type": "Person",
+                  "country": "GB",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "name": "Elton John"
+                },
+                "name": "Elton John",
+                "joinphrase": ""
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "db162da7-6b98-3fac-8884-85c280e19c78",
+                  "title": "Dirty Little Girl",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "2b6dcb61-2fc2-4ad1-beb9-b320bbed4813",
+          "position": 4,
+          "title": "All the Girls Love Alice",
+          "length": 307000,
+          "artist-credit": [
+            {
+              "joinphrase": "",
+              "artist": {
+                "name": "Elton John",
+                "country": "GB",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "type": "Person",
+                "sort-name": "John, Elton",
+                "disambiguation": "English singer, songwriter, pianist, and composer"
+              },
+              "name": "Elton John"
+            }
+          ],
+          "recording": {
+            "id": "75cc3191-0af1-4690-a53c-5b4fd8f49e5a",
+            "title": "All the Girls Love Alice",
+            "length": 309200,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "name": "Elton John",
+                "artist": {
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "type": "Person",
+                  "sort-name": "John, Elton",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB",
+                  "name": "Elton John"
+                }
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "tambourine"
+                ],
+                "artist": {
+                  "id": "9e8fbf65-e9f9-43c4-a72c-655c379ab42b",
+                  "name": "Ray Cooper",
+                  "type": "Person",
+                  "disambiguation": "percussionist"
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "synthesizer"
+                ],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "ccb4d559-44f9-4927-9cf3-cd1530cc5bcc",
+                  "name": "Kiki Dee",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "d19f71c0-a6d7-3cf8-92e0-a2637ba9f684",
+                  "title": "All the Girls Love Alice",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "4827e7a1-957c-4bee-9668-645d73ed6984",
+          "position": 5,
+          "title": "Your Sister Can't Twist (but She Can Rock'n'Roll)",
+          "length": 162000,
+          "artist-credit": [
+            {
+              "artist": {
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "country": "GB",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "name": "Elton John",
+                "sort-name": "John, Elton",
+                "type": "Person",
+                "disambiguation": "English singer, songwriter, pianist, and composer"
+              },
+              "name": "Elton John",
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "87796b4c-ca10-47bc-a608-299401674653",
+            "title": "Your Sister Can’t Twist (but She Can Rock ’n Roll)",
+            "length": 162000,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "artist": {
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "type": "Person",
+                  "sort-name": "John, Elton",
+                  "name": "Elton John",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "country": "GB",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822"
+                },
+                "name": "Elton John"
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar",
+                  "slide guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "67c2a444-764b-3980-92ba-5b4170d735db",
+                  "title": "Your Sister Can't Twist (but She Can Rock 'n Roll)",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "93b75c50-8deb-46d8-a81d-05a7d00653c1",
+          "position": 6,
+          "title": "Saturday Night's Alright for Fighting",
+          "length": 294000,
+          "artist-credit": [
+            {
+              "joinphrase": "",
+              "name": "Elton John",
+              "artist": {
+                "name": "Elton John",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "type": "Person",
+                "sort-name": "John, Elton",
+                "disambiguation": "English singer, songwriter, pianist, and composer"
+              }
+            }
+          ],
+          "recording": {
+            "id": "f8f27c10-47d7-40dc-a0a1-49eaba96d8ca",
+            "title": "Saturday Night’s Alright for Fighting",
+            "length": 294973,
+            "first-release-date": "1973-06-29",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "name": "Elton John",
+                "artist": {
+                  "sort-name": "John, Elton",
+                  "type": "Person",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "name": "Elton John",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB"
+                }
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "be98f7f3-6576-3c45-a575-69cfd3db1ccb",
+                  "title": "Saturday Night’s Alright for Fighting",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "987e119d-b420-4ba2-906f-25bc36930359",
+          "position": 7,
+          "title": "Roy Rogers",
+          "length": 248000,
+          "artist-credit": [
+            {
+              "joinphrase": "",
+              "artist": {
+                "sort-name": "John, Elton",
+                "type": "Person",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "name": "Elton John",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "name": "Elton John"
+            }
+          ],
+          "recording": {
+            "id": "ba687861-c45a-4eb3-995e-1dd0bb51215d",
+            "title": "Roy Rogers",
+            "length": 248000,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "name": "Elton John",
+                "artist": {
+                  "country": "GB",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "name": "Elton John",
+                  "type": "Person",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "sort-name": "John, Elton"
+                },
+                "joinphrase": ""
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "acoustic guitar",
+                  "steel guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "orchestrator",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "1da3639f-2e13-46eb-9814-ff5c61af2362",
+                  "name": "Del Newman",
+                  "type": "Person",
+                  "disambiguation": "British conductor, orchestrator, arranger"
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "2ba7c626-28e3-3956-86a7-8042ab903e3a",
+                  "title": "Roy Rogers",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "145abc60-8b18-4af0-81a2-d139f3f37a1e",
+          "position": 8,
+          "title": "Social Disease",
+          "length": 224000,
+          "artist-credit": [
+            {
+              "artist": {
+                "sort-name": "John, Elton",
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "type": "Person",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "country": "GB",
+                "name": "Elton John"
+              },
+              "name": "Elton John",
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "082f5909-5a8a-4115-bb9d-2ebf66958cc1",
+            "title": "Social Disease",
+            "length": 224000,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "joinphrase": "",
+                "artist": {
+                  "type": "Person",
+                  "disambiguation": "English singer, songwriter, pianist, and composer",
+                  "sort-name": "John, Elton",
+                  "name": "Elton John",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB"
+                },
+                "name": "Elton John"
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "saxophone"
+                ],
+                "artist": {
+                  "id": "93457d90-c05c-4a77-871d-6d804ee744f0",
+                  "name": "Leroy Gomez",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "banjo",
+                  "electric guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "b055dd9e-d025-3be5-a13f-9b514aa25a2d",
+                  "title": "Social Disease",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "df698e97-a68f-4e9e-954e-a0a41a578398",
+          "position": 9,
+          "title": "Harmony",
+          "length": 165000,
+          "artist-credit": [
+            {
+              "name": "Elton John",
+              "artist": {
+                "disambiguation": "English singer, songwriter, pianist, and composer",
+                "type": "Person",
+                "sort-name": "John, Elton",
+                "name": "Elton John",
+                "country": "GB",
+                "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df"
+              },
+              "joinphrase": ""
+            }
+          ],
+          "recording": {
+            "id": "b0a5811c-c53a-4253-be28-716a8398db4e",
+            "title": "Harmony",
+            "length": 166426,
+            "first-release-date": "1973-10-05",
+            "disambiguation": "",
+            "artist-credit": [
+              {
+                "name": "Elton John",
+                "artist": {
+                  "name": "Elton John",
+                  "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+                  "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                  "country": "GB",
+                  "sort-name": "John, Elton",
+                  "type": "Person",
+                  "disambiguation": "English singer, songwriter, pianist, and composer"
+                },
+                "joinphrase": ""
+              }
+            ],
+            "genres": [],
+            "relations": [
+              {
+                "type": "engineer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dae302ca-dd6c-4104-87f8-a03303ef857a",
+                  "name": "David Hentschel",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "acoustic guitar"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "bass guitar"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "instrument",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "drums (drum set)"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "orchestrator",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "1da3639f-2e13-46eb-9814-ff5c61af2362",
+                  "name": "Del Newman",
+                  "type": "Person",
+                  "disambiguation": "British conductor, orchestrator, arranger"
+                }
+              },
+              {
+                "type": "producer",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [],
+                "artist": {
+                  "id": "dddcd10e-672b-4145-aca1-0fba534d1782",
+                  "name": "Gus Dudgeon",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "df579c81-4154-4aaa-be94-4b460334b318",
+                  "name": "Davey Johnstone",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "e4bdbd9a-c345-4f4b-9a0e-60dc4b486406",
+                  "name": "Dee Murray",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "vocal",
+                "target-type": "artist",
+                "direction": "backward",
+                "attributes": [
+                  "background vocals"
+                ],
+                "artist": {
+                  "id": "cc1c5ad9-1ee0-4f83-bd2f-d7f66a4ebdf0",
+                  "name": "Nigel Olsson",
+                  "type": "Person",
+                  "disambiguation": ""
+                }
+              },
+              {
+                "type": "performance",
+                "target-type": "work",
+                "direction": "forward",
+                "attributes": [],
+                "work": {
+                  "id": "e41b023f-f8a4-3a30-9ee1-e2599f4e6db1",
+                  "title": "Harmony",
+                  "type": "Song",
+                  "disambiguation": "",
+                  "attributes": [],
+                  "relations": [
+                    {
+                      "type": "composer",
+                      "target-type": "artist",
+                      "direction": "backward",
+                      "attributes": [],
+                      "artist": {
+                        "id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+                        "name": "Elton John",
+                        "type": "Person",
+                        "disambiguation": "English singer, songwriter, pianist, and composer"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
