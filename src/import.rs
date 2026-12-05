@@ -1215,10 +1215,11 @@ impl Importer {
     /// distance. On a near tie MusicBrainz leads, since its releases carry
     /// recording and artist ids a Discogs release lacks. Discogs is given
     /// [`DISCOGS_WAIT`] and left out if it takes longer, so its outage holds
-    /// nothing up. When MusicBrainz is unavailable, the import goes ahead
-    /// only on a Discogs match strong enough to apply; anything less is
-    /// better decided once MusicBrainz answers, so the error is returned for
-    /// the import to be put off.
+    /// nothing up. When MusicBrainz is unavailable, Discogs' releases are
+    /// returned alone, with the reason: a strong one is applied, and a weak
+    /// one goes to review, where the caller may file it, wait for
+    /// MusicBrainz, or let a person choose. Only when Discogs has nothing
+    /// is the error returned, for the import to be put off.
     async fn candidates(
         &self,
         dir: &Path,
@@ -1257,17 +1258,25 @@ impl Importer {
             }
             Err(e @ ImportError::MusicBrainz(_)) if e.is_transient() => {
                 matches.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
-                if !matches
-                    .first()
-                    .is_some_and(|m| self.review_reason(m).is_none())
-                {
-                    let _ = writeln!(
-                        log,
-                        "musicbrainz unavailable ({e}) and discogs has no strong match; waiting for musicbrainz"
-                    );
-                    return Err(e);
+                match matches.first() {
+                    None => {
+                        let _ = writeln!(
+                            log,
+                            "musicbrainz unavailable ({e}) and nothing on discogs; waiting for musicbrainz"
+                        );
+                        return Err(e);
+                    }
+                    Some(m) if self.review_reason(m).is_none() => {
+                        let _ =
+                            writeln!(log, "musicbrainz unavailable ({e}); using discogs' match");
+                    }
+                    Some(_) => {
+                        let _ = writeln!(
+                            log,
+                            "musicbrainz unavailable ({e}) and discogs has no strong match; discogs' releases for review"
+                        );
+                    }
                 }
-                let _ = writeln!(log, "musicbrainz unavailable ({e}); using discogs' match");
                 Some(e.to_string())
             }
             Err(e) => return Err(e),
@@ -3262,7 +3271,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_weak_discogs_match_waits_for_musicbrainz() {
+    async fn a_weak_discogs_match_is_offered_for_review() {
         let importer = musicbrainz_down(vec![
             (200, "", r#"{"results":[{"id":1}]}"#),
             (
@@ -3277,12 +3286,14 @@ mod tests {
         ])
         .await;
         let mut log = String::new();
-        let err = importer
+        let (matches, unavailable) = importer
             .candidates(Path::new("a"), &geogaddi(), &mut log)
             .await
-            .unwrap_err();
-        assert!(err.is_transient(), "{err}");
-        assert!(log.contains("waiting for musicbrainz"), "{log}");
+            .unwrap();
+        assert_eq!(matches[0].release.id, "discogs:1");
+        assert!(importer.review_reason(&matches[0]).is_some(), "{log}");
+        assert!(unavailable.is_some());
+        assert!(log.contains("discogs' releases for review"), "{log}");
     }
 
     #[tokio::test]
