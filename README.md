@@ -130,7 +130,8 @@ a near tie, since it carries recording and artist ids a Discogs release
 lacks. Discogs is given 20 seconds and left out after that, so its outage
 holds nothing up. While MusicBrainz is unavailable, an import goes ahead on
 a Discogs match strong enough to apply, even for files that name a
-MusicBrainz release; with anything weaker it waits for MusicBrainz. It needs a personal access token, from
+MusicBrainz release; a weaker one is held for review with Discogs'
+releases, and with nothing on Discogs it waits for MusicBrainz. It needs a personal access token, from
 `discogs.user_token` or the `DISCOGS_TOKEN` environment variable, generated
 at <https://www.discogs.com/settings/developers>; `discogs.index_tracks`
 (default off) prefixes a medley's sub-tracks with the enclosing index
