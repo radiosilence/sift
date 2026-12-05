@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.4
+
+### Fixed
+
+- **A weak Discogs match goes to review again while MusicBrainz is unavailable.** Since 0.15 an import whose MusicBrainz search failed returned the error unless Discogs matched strongly, discarding Discogs' releases, so a caller could only wait out the outage. It now returns `Outcome::Review` with those releases and `musicbrainz_unavailable` set, as 0.13 did; the error is returned only when Discogs has nothing.
+
 ## 0.16.3
 
 ### Security
