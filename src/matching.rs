@@ -315,29 +315,31 @@ pub fn score_with(
 
     // The numbers stand unless the audio contradicts one of their pairs:
     // a misnumbered file heard as another track is paired by cost instead.
-    // So do the titles: when most of the titled files land on a track of
-    // another name, the numbers count something else, as a bonus disc
-    // ripped on its own and numbered from 1 against the whole release.
-    let titles_disagree = |pairs: &[(usize, usize)]| {
-        let titled: Vec<f64> = pairs
-            .iter()
-            .filter(|&&(l, _)| local[l].title.as_deref().is_some_and(|t| !t.is_empty()))
-            .map(|&(l, r)| cost(l, r).0)
-            .collect();
-        titled.iter().filter(|&&t| t > 0.5).count() * 2 > titled.len()
-    };
-    let numbered = pair_by_number(local, release).filter(|pairs| {
-        !pairs.iter().any(|&(l, r)| heard_as(l, r) == Some(false)) && !titles_disagree(pairs)
-    });
+    // So do the titles, when pairing on titles and lengths places at least
+    // as many files and most of the numbered pairs' titles disagree: a bonus
+    // disc ripped on its own and numbered from 1 against the whole release.
+    // Titles that resemble nothing ("Track 01") place few files that way,
+    // and leave the numbers standing.
     // A file heard as another recording is not kept out of a pair: a
     // remaster's recordings are often not the ones AcoustID links, and the
     // penalty is charged below.
-    let pairs = numbered.unwrap_or_else(|| {
-        pair_by_cost(local.len(), remote.len(), |l, r| {
-            let (t, len) = cost(l, r);
-            W_TITLE * t + W_LENGTH * len
-        })
+    let by_cost = pair_by_cost(local.len(), remote.len(), |l, r| {
+        let (t, len) = cost(l, r);
+        W_TITLE * t + W_LENGTH * len
     });
+    let title_cost =
+        |pairs: &[(usize, usize)]| pairs.iter().map(|&(l, r)| cost(l, r).0).sum::<f64>();
+    let titles_overrule = |pairs: &[(usize, usize)]| {
+        let disagree = pairs.iter().filter(|&&(l, r)| cost(l, r).0 > 0.5).count();
+        disagree * 2 > pairs.len()
+            && by_cost.len() >= pairs.len()
+            && title_cost(&by_cost) < title_cost(pairs) / 2.0
+    };
+    let pairs = pair_by_number(local, release)
+        .filter(|pairs| {
+            !pairs.iter().any(|&(l, r)| heard_as(l, r) == Some(false)) && !titles_overrule(pairs)
+        })
+        .unwrap_or_else(|| by_cost.clone());
 
     // Every file, not only every pair: an EP holding a few of an untagged
     // album's recordings is not vouched for by the audio.
@@ -761,6 +763,30 @@ mod tests {
         let m = score(&local, &with_bonus);
         assert_eq!(m.pairs, [(0, 2), (1, 3), (2, 4)]);
         assert_eq!((m.missing, m.extra), (2, 0));
+    }
+
+    #[test]
+    fn numbers_stand_over_titles_that_resemble_no_track() {
+        let local = vec![
+            track("Track 01", Some(1), 59),
+            track("Track 02", Some(2), 321),
+            track("Track 03", Some(3), 37),
+        ];
+        let m = score(&local, &release());
+        assert_eq!(m.pairs, [(0, 0), (1, 1), (2, 2)]);
+        assert_eq!((m.missing, m.extra), (0, 0));
+    }
+
+    #[test]
+    fn untitled_files_keep_their_numbers() {
+        let mut local = vec![
+            track("Music Is Math", Some(1), 59),
+            track("Ready Lets Go", Some(2), 321),
+            track("", Some(3), 40),
+        ];
+        local[2].title = None;
+        let m = score(&local, &release());
+        assert_eq!(m.pairs, [(0, 0), (1, 1), (2, 2)]);
     }
 
     #[test]
