@@ -150,6 +150,10 @@ jobs:
               ;;
           esac
           touches() { printf '%s\n' "$files" | grep -E "$1" | grep -qvE '\.md$'; }
+          # A workflow change counts for every job on main, and on a pull request
+          # only for the workflow lint: a full run for every CI edit buys nothing
+          # main's own run does not catch.
+          github='|^\.github/'; [ "${{ github.event_name }}" != pull_request ] || github=
           if [ "$state" != "OPEN" ]; then
             echo "pull request #$PR is no longer open -- skipping everything"
             rust=false apple=false dist=false release=false
@@ -158,7 +162,7 @@ jobs:
             printf '%s\n' "$files" | sed 's/^/  /'
 
             # Anything cargo compiles or packages, or that decides how.
-            touches '^\.gitignore$|^LICENSE$|^src/|^tests/|^benches/|^examples/|^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain|^\.github/' || rust=false
+            touches '^\.gitignore$|^LICENSE$|^src/|^tests/|^benches/|^examples/|^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github" || rust=false
 
             # What the release binaries' build adds to the checks: the musl
             # targets and the ARM runner. A pull request builds them only when
@@ -167,7 +171,7 @@ jobs:
             # builds from.
             dist=$rust
             if [ "$EVENT" = "pull_request" ]; then
-              touches '^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain|^\.github/' || dist=false
+              touches '^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github" || dist=false
             fi
 
             # The macOS runners are few. sift is pure Rust and the Linux jobs
@@ -180,7 +184,7 @@ jobs:
             apple=false
             if [ "$EVENT" != "pull_request" ]; then
               apple=$rust
-            elif touches '^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain|^\.github/'; then
+            elif touches '^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github"; then
               apple=true
             else
               for f in $(printf '%s\n' "$files" | grep '\.rs$' || true); do
