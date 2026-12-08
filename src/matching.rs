@@ -315,17 +315,32 @@ pub fn score_with(
 
     // The numbers stand unless the audio contradicts one of their pairs:
     // a misnumbered file heard as another track is paired by cost instead.
-    let numbered = pair_by_number(local, release)
-        .filter(|pairs| !pairs.iter().any(|&(l, r)| heard_as(l, r) == Some(false)));
+    // So do the titles, when most of the numbered pairs' titles disagree
+    // and pairing on titles and lengths places at least as many files for
+    // under half the cost: a bonus disc ripped on its own and numbered from
+    // 1 against the whole release. Titles that resemble nothing ("Track
+    // 01") place few files that way, and lengths that agree with the
+    // numbers keep their cost low, so either leaves the numbers standing.
     // A file heard as another recording is not kept out of a pair: a
     // remaster's recordings are often not the ones AcoustID links, and the
     // penalty is charged below.
-    let pairs = numbered.unwrap_or_else(|| {
-        pair_by_cost(local.len(), remote.len(), |l, r| {
-            let (t, len) = cost(l, r);
-            W_TITLE * t + W_LENGTH * len
+    let pair_cost = |l: usize, r: usize| {
+        let (t, len) = cost(l, r);
+        W_TITLE * t + W_LENGTH * len
+    };
+    let by_cost = pair_by_cost(local.len(), remote.len(), pair_cost);
+    let total = |pairs: &[(usize, usize)]| pairs.iter().map(|&(l, r)| pair_cost(l, r)).sum::<f64>();
+    let titles_overrule = |pairs: &[(usize, usize)]| {
+        let disagree = pairs.iter().filter(|&&(l, r)| cost(l, r).0 > 0.5).count();
+        disagree * 2 > pairs.len()
+            && by_cost.len() >= pairs.len()
+            && total(&by_cost) < total(pairs) / 2.0
+    };
+    let pairs = pair_by_number(local, release)
+        .filter(|pairs| {
+            !pairs.iter().any(|&(l, r)| heard_as(l, r) == Some(false)) && !titles_overrule(pairs)
         })
-    });
+        .unwrap_or_else(|| by_cost.clone());
 
     // Every file, not only every pair: an EP holding a few of an untagged
     // album's recordings is not vouched for by the audio.
@@ -720,6 +735,59 @@ mod tests {
         let m = score(&local, &two_sides);
         assert_eq!(m.pairs, [(0, 0), (1, 1), (2, 2), (3, 3)]);
         assert!(m.is_complete());
+    }
+
+    #[test]
+    fn a_bonus_disc_numbered_from_one_pairs_by_title() {
+        let with_bonus: Release = serde_json::from_value(serde_json::json!({
+            "id": "r", "title": "Geogaddi",
+            "artist-credit": [{"name": "Boards of Canada", "joinphrase": "", "artist": {"id": "a", "name": "Boards of Canada"}}],
+            "media": [
+                {"position": 1, "tracks": [
+                    {"id": "t1", "position": 1, "title": "Ready Lets Go", "length": 59000, "recording": {"id": "r1"}},
+                    {"id": "t2", "position": 2, "title": "Music Is Math", "length": 321000, "recording": {"id": "r2"}}
+                ]},
+                {"position": 2, "tracks": [
+                    {"id": "t3", "position": 1, "title": "Beware the Friendly Stranger", "length": 37000, "recording": {"id": "r3"}},
+                    {"id": "t4", "position": 2, "title": "Gyroscope", "length": 215000, "recording": {"id": "r4"}},
+                    {"id": "t5", "position": 3, "title": "Dandelion", "length": 75000, "recording": {"id": "r5"}}
+                ]}
+            ]
+        }))
+        .unwrap();
+        // Disc 2 alone, tagged as disc 1, tracks 1–3.
+        let local = vec![
+            track("Beware the Friendly Stranger", Some(1), 37),
+            track("Gyroscope", Some(2), 215),
+            track("Dandelion", Some(3), 75),
+        ];
+        let m = score(&local, &with_bonus);
+        assert_eq!(m.pairs, [(0, 2), (1, 3), (2, 4)]);
+        assert_eq!((m.missing, m.extra), (2, 0));
+    }
+
+    #[test]
+    fn numbers_stand_over_titles_that_resemble_no_track() {
+        let local = vec![
+            track("Track 01", Some(1), 59),
+            track("Track 02", Some(2), 321),
+            track("Track 03", Some(3), 37),
+        ];
+        let m = score(&local, &release());
+        assert_eq!(m.pairs, [(0, 0), (1, 1), (2, 2)]);
+        assert_eq!((m.missing, m.extra), (0, 0));
+    }
+
+    #[test]
+    fn untitled_files_keep_their_numbers() {
+        let mut local = vec![
+            track("Music Is Math", Some(1), 59),
+            track("Ready Lets Go", Some(2), 321),
+            track("", Some(3), 40),
+        ];
+        local[2].title = None;
+        let m = score(&local, &release());
+        assert_eq!(m.pairs, [(0, 0), (1, 1), (2, 2)]);
     }
 
     #[test]

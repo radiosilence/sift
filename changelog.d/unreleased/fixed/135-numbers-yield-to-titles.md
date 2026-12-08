@@ -1,0 +1,1 @@
+- **Track numbers give way to titles that contradict them.** A bonus disc ripped on its own and numbered from 1 no longer pairs with the first disc's tracks.
