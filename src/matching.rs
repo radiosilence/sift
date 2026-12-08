@@ -315,25 +315,26 @@ pub fn score_with(
 
     // The numbers stand unless the audio contradicts one of their pairs:
     // a misnumbered file heard as another track is paired by cost instead.
-    // So do the titles, when pairing on titles and lengths places at least
-    // as many files and most of the numbered pairs' titles disagree: a bonus
-    // disc ripped on its own and numbered from 1 against the whole release.
-    // Titles that resemble nothing ("Track 01") place few files that way,
-    // and leave the numbers standing.
+    // So do the titles, when most of the numbered pairs' titles disagree
+    // and pairing on titles and lengths places at least as many files for
+    // under half the cost: a bonus disc ripped on its own and numbered from
+    // 1 against the whole release. Titles that resemble nothing ("Track
+    // 01") place few files that way, and lengths that agree with the
+    // numbers keep their cost low, so either leaves the numbers standing.
     // A file heard as another recording is not kept out of a pair: a
     // remaster's recordings are often not the ones AcoustID links, and the
     // penalty is charged below.
-    let by_cost = pair_by_cost(local.len(), remote.len(), |l, r| {
+    let pair_cost = |l: usize, r: usize| {
         let (t, len) = cost(l, r);
         W_TITLE * t + W_LENGTH * len
-    });
-    let title_cost =
-        |pairs: &[(usize, usize)]| pairs.iter().map(|&(l, r)| cost(l, r).0).sum::<f64>();
+    };
+    let by_cost = pair_by_cost(local.len(), remote.len(), pair_cost);
+    let total = |pairs: &[(usize, usize)]| pairs.iter().map(|&(l, r)| pair_cost(l, r)).sum::<f64>();
     let titles_overrule = |pairs: &[(usize, usize)]| {
         let disagree = pairs.iter().filter(|&&(l, r)| cost(l, r).0 > 0.5).count();
         disagree * 2 > pairs.len()
             && by_cost.len() >= pairs.len()
-            && title_cost(&by_cost) < title_cost(pairs) / 2.0
+            && total(&by_cost) < total(pairs) / 2.0
     };
     let pairs = pair_by_number(local, release)
         .filter(|pairs| {
