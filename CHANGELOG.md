@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.5
+
+### Internal
+
+- **Cargo dependencies updated.** `cargo update` moves 10 crate(s) to their newest releases: `borsh`, `borsh-derive`, `getrandom`, `hyper`, `memchr`, `r-efi`, `serde_json`, `signal-hook-registry`, `simd_cesu8`, `sync_wrapper`.
+
 ## 0.16.4
 
 ### Fixed
