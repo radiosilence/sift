@@ -315,8 +315,20 @@ pub fn score_with(
 
     // The numbers stand unless the audio contradicts one of their pairs:
     // a misnumbered file heard as another track is paired by cost instead.
-    let numbered = pair_by_number(local, release)
-        .filter(|pairs| !pairs.iter().any(|&(l, r)| heard_as(l, r) == Some(false)));
+    // So do the titles: when most of the titled files land on a track of
+    // another name, the numbers count something else, as a bonus disc
+    // ripped on its own and numbered from 1 against the whole release.
+    let titles_disagree = |pairs: &[(usize, usize)]| {
+        let titled: Vec<f64> = pairs
+            .iter()
+            .filter(|&&(l, _)| local[l].title.as_deref().is_some_and(|t| !t.is_empty()))
+            .map(|&(l, r)| cost(l, r).0)
+            .collect();
+        titled.iter().filter(|&&t| t > 0.5).count() * 2 > titled.len()
+    };
+    let numbered = pair_by_number(local, release).filter(|pairs| {
+        !pairs.iter().any(|&(l, r)| heard_as(l, r) == Some(false)) && !titles_disagree(pairs)
+    });
     // A file heard as another recording is not kept out of a pair: a
     // remaster's recordings are often not the ones AcoustID links, and the
     // penalty is charged below.
@@ -720,6 +732,35 @@ mod tests {
         let m = score(&local, &two_sides);
         assert_eq!(m.pairs, [(0, 0), (1, 1), (2, 2), (3, 3)]);
         assert!(m.is_complete());
+    }
+
+    #[test]
+    fn a_bonus_disc_numbered_from_one_pairs_by_title() {
+        let with_bonus: Release = serde_json::from_value(serde_json::json!({
+            "id": "r", "title": "Geogaddi",
+            "artist-credit": [{"name": "Boards of Canada", "joinphrase": "", "artist": {"id": "a", "name": "Boards of Canada"}}],
+            "media": [
+                {"position": 1, "tracks": [
+                    {"id": "t1", "position": 1, "title": "Ready Lets Go", "length": 59000, "recording": {"id": "r1"}},
+                    {"id": "t2", "position": 2, "title": "Music Is Math", "length": 321000, "recording": {"id": "r2"}}
+                ]},
+                {"position": 2, "tracks": [
+                    {"id": "t3", "position": 1, "title": "Beware the Friendly Stranger", "length": 37000, "recording": {"id": "r3"}},
+                    {"id": "t4", "position": 2, "title": "Gyroscope", "length": 215000, "recording": {"id": "r4"}},
+                    {"id": "t5", "position": 3, "title": "Dandelion", "length": 75000, "recording": {"id": "r5"}}
+                ]}
+            ]
+        }))
+        .unwrap();
+        // Disc 2 alone, tagged as disc 1, tracks 1–3.
+        let local = vec![
+            track("Beware the Friendly Stranger", Some(1), 37),
+            track("Gyroscope", Some(2), 215),
+            track("Dandelion", Some(3), 75),
+        ];
+        let m = score(&local, &with_bonus);
+        assert_eq!(m.pairs, [(0, 2), (1, 3), (2, 4)]);
+        assert_eq!((m.missing, m.extra), (2, 0));
     }
 
     #[test]
