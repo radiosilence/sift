@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.6
+
+### Fixed
+
+- **Track numbers give way to titles that contradict them.** A bonus disc ripped on its own and numbered from 1 no longer pairs with the first disc's tracks.
+
 ## 0.16.5
 
 ### Internal
