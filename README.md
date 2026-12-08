@@ -297,7 +297,7 @@ Many of these came from koan, where each was a bug first.
 
 ## Development
 
-`just hooks` installs a pre-commit hook that formats; `just check` runs what
+`mise run setup:hooks` installs a pre-commit hook that formats; `mise run check` runs what
 CI runs. A change adds a changelog fragment under `changelog.d/unreleased/`
 (see `changelog.d/README.md`) rather than editing CHANGELOG.md, which is
 generated, so open pull requests do not conflict on it.
@@ -315,7 +315,7 @@ under `.github/` count for every domain, and Markdown counts for none. To add
 a domain, give `changes` an output and an allowlist of paths for it, put the
 new job under that output's `if:`, and add the job to `Checks`'s `needs`.
 
-`just release patch|minor|major` opens a release pull request with the
+`mise run release patch|minor|major` opens a release pull request with the
 version bumped and the changelog written; the Release workflow does the same
 from GitHub. Merging it publishes `sift-music` to crates.io, then the GitHub
 release with the Linux binaries, then the notarised macOS binary once its
