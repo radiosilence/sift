@@ -105,6 +105,31 @@ pub fn base_title(s: &str) -> String {
     out
 }
 
+/// A title split from the catalogue number some labels and shops put before
+/// it: "WARP100: Geogaddi" and "[WARP100] Geogaddi" are `("WARP100",
+/// "Geogaddi")`.
+pub fn catalogued(title: &str) -> Option<(&str, &str)> {
+    static NUMBER: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        let number = r"([A-Z]{2,}[A-Z0-9-]*\d{2,}[A-Z]{0,3})";
+        regex::Regex::new(&format!(
+            r"^(?:\[{number}\]\s*|{number}(?::\s*|\s+[-–]\s+))(\S.*)$"
+        ))
+        .expect("static regex")
+    });
+    let c = NUMBER.captures(title.trim())?;
+    let number = c.get(1).or_else(|| c.get(2))?;
+    Some((number.as_str(), c.get(3)?.as_str()))
+}
+
+/// An artist without the guests credited after them: "Burial (ft. Four
+/// Tet)" is "Burial".
+pub fn without_guests(artist: &str) -> &str {
+    static GUESTS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"(?i)\s+[(\[]?(?:feat|ft|featuring)\b.*$").expect("static regex")
+    });
+    GUESTS.find(artist).map_or(artist, |m| &artist[..m.start()])
+}
+
 pub fn string_distance(a: &str, b: &str) -> f64 {
     // Beets' `string_dist`, ported with its test suite: parts that differ
     // between editions of the same thing (a leading "the", a bracketed
@@ -267,7 +292,24 @@ pub fn score_with(
     )
     .unwrap_or_default();
 
-    let d_album = string_distance(&base_title(&album), &base_title(&release.title));
+    // A catalogue number before the title is no part of it when it is this
+    // release's own.
+    let plain = |s: &str| -> String {
+        s.chars()
+            .filter(|c| c.is_alphanumeric())
+            .flat_map(char::to_lowercase)
+            .collect()
+    };
+    let title = catalogued(&album)
+        .filter(|(number, _)| {
+            release
+                .label_info
+                .iter()
+                .filter_map(|l| l.catalog_number.as_deref())
+                .any(|n| plain(n) == plain(number))
+        })
+        .map_or(album.as_str(), |(_, title)| title);
+    let d_album = string_distance(&base_title(title), &base_title(&release.title));
     let d_artist = if release.is_compilation()
         && ["various artists", "various", "va"].contains(&normalise(&artist).as_str())
     {
@@ -638,6 +680,42 @@ mod tests {
             base_title("Music Has the Right to Children"),
             "Music Has the Right to Children"
         );
+    }
+
+    #[test]
+    fn catalogue_numbers_come_off_titles() {
+        assert_eq!(
+            catalogued("HYPWAX002: The WRRRITALIN EP"),
+            Some(("HYPWAX002", "The WRRRITALIN EP"))
+        );
+        assert_eq!(
+            catalogued("[WARP100] Geogaddi"),
+            Some(("WARP100", "Geogaddi"))
+        );
+        assert_eq!(
+            catalogued("XLLP-155 - Boy in da Corner"),
+            Some(("XLLP-155", "Boy in da Corner"))
+        );
+        for title in [
+            "Geogaddi",
+            "MMXIV: The Album",
+            "OK Computer",
+            "BBC 1967-1970",
+            "WARP100",
+        ] {
+            assert_eq!(catalogued(title), None, "{title}");
+        }
+    }
+
+    #[test]
+    fn guests_come_off_artists() {
+        assert_eq!(
+            without_guests("We Rob Rave & RRRitalin (ft. Samurai Breaks)"),
+            "We Rob Rave & RRRitalin"
+        );
+        assert_eq!(without_guests("Burial feat. Four Tet"), "Burial");
+        assert_eq!(without_guests("Little Feat"), "Little Feat");
+        assert_eq!(without_guests("Daft Punk"), "Daft Punk");
     }
 
     /// Beets' `StringDistanceTest`, case for case.

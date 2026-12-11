@@ -178,6 +178,16 @@ impl Discogs {
 
     /// Release ids matching an artist and album title, best first.
     pub async fn search(&self, artist: &str, album: &str) -> Result<Vec<u64>, DiscogsError> {
+        self.hits(&[("artist", artist), ("release_title", album)])
+            .await
+    }
+
+    /// Release ids carrying a label's catalogue number.
+    pub async fn search_catalogue(&self, number: &str) -> Result<Vec<u64>, DiscogsError> {
+        self.hits(&[("catno", number)]).await
+    }
+
+    async fn hits(&self, terms: &[(&str, &str)]) -> Result<Vec<u64>, DiscogsError> {
         #[derive(Debug, Deserialize, Default)]
         struct Results {
             #[serde(default)]
@@ -187,17 +197,8 @@ impl Discogs {
         struct Hit {
             id: u64,
         }
-        let found: Results = self
-            .get(
-                "database/search",
-                &[
-                    ("type", "release"),
-                    ("artist", artist),
-                    ("release_title", album),
-                    ("per_page", "10"),
-                ],
-            )
-            .await?;
+        let query = [&[("type", "release")], terms, &[("per_page", "10")]].concat();
+        let found: Results = self.get("database/search", &query).await?;
         Ok(found.results.into_iter().map(|h| h.id).collect())
     }
 
