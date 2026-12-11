@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.16.7
+
+### Fixed
+
+- **Discogs is searched again when the tags as they are find nothing.** It returns only releases holding every word asked for, so a guest credited in the artist or a catalogue number before the album title (`HYPWAX002: The Wrrritalin EP`) found nothing. It is now asked again without those, and then by the catalogue number, which also no longer counts against the release that carries it.
+
+### Internal
+
+- **Shared release tasks.** `changelog`, `release` and a new `unreleased` (what is waiting to be released; exit 1 when nothing is) come from radiosilence/repo-tools at a pinned commit, in place of copies that had drifted.
+- **Shared tasks from repo-tools' main.** `changelog`, `unreleased`, `release`, `fmt`, `audit` and `setup:hooks` come from radiosilence/repo-tools as a whole directory, so new shared tasks arrive without a change here; a task of the same name here still wins.
+- **README pin moved by the shared release.** The `release:bump` hook that kept the README's dependency line in step is gone; the shared release does it.
+
 ## 0.16.6
 
 ### Fixed
