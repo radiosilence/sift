@@ -127,7 +127,9 @@ carried over, and it refuses to overwrite any file already there.
 With `discogs` in the `plugins` list, Discogs is searched beside MusicBrainz
 for every import and the two compete on distance. A MusicBrainz release wins
 a near tie, since it carries recording and artist ids a Discogs release
-lacks. Discogs is given 20 seconds and left out after that, so its outage
+lacks. Discogs returns only releases holding every word asked for, so when
+the tags find nothing it is asked again without the guests, catalogue number
+or edition they name, then by that catalogue number. It is given 20 seconds and left out after that, so its outage
 holds nothing up. While MusicBrainz is unavailable, an import goes ahead on
 a Discogs match strong enough to apply, even for files that name a
 MusicBrainz release; a weaker one is held for review with Discogs'

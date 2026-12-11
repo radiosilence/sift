@@ -198,6 +198,10 @@ const DISCOGS_WAIT: std::time::Duration = std::time::Duration::from_secs(20);
 /// one: MusicBrainz's carry recording and artist ids, so they win a near tie.
 const DISCOGS_HANDICAP: f64 = 0.01;
 
+/// A release found by its catalogue number alone, at least this far from the
+/// files, is another label's release under the same number.
+const UNRELATED: f64 = 0.5;
+
 /// A candidate's place in the ranking, lowest first.
 fn rank(m: &Match) -> f64 {
     match source_of(&m.release.id) {
@@ -1286,7 +1290,10 @@ impl Importer {
     }
 
     /// Discogs' releases for the artist and album, scored; none when Discogs
-    /// is off or fails, which is logged and left at that.
+    /// is off or fails, which is logged and left at that. Discogs returns
+    /// only releases holding every word asked for, so when the tags as they
+    /// are find nothing, it is asked again without the guests, catalogue
+    /// number and edition they may name, and then by the catalogue number.
     async fn discogs_candidates(
         &self,
         tracks: &[Track],
@@ -1298,7 +1305,32 @@ impl Importer {
             return Vec::new();
         };
         let _ = writeln!(log, "searching discogs for {artist:?} — {album:?}");
-        let ids = match discogs.search(artist, album).await {
+        let (number, title) = match matching::catalogued(album) {
+            Some((number, title)) => (Some(number), title),
+            None => (None, album),
+        };
+        let (act, title) = (
+            matching::without_guests(artist),
+            matching::base_title(title),
+        );
+        let mut by_number = false;
+        let found = async {
+            let mut ids = discogs.search(artist, album).await?;
+            if ids.is_empty() && (act, title.as_str()) != (artist, album) {
+                let _ = writeln!(log, "searching discogs for {act:?} — {title:?}");
+                ids = discogs.search(act, &title).await?;
+            }
+            if let Some(number) = number
+                && ids.is_empty()
+            {
+                let _ = writeln!(log, "searching discogs for catalogue number {number:?}");
+                ids = discogs.search_catalogue(number).await?;
+                by_number = true;
+            }
+            Ok::<_, DiscogsError>(ids)
+        }
+        .await;
+        let ids = match found {
             Ok(ids) => ids,
             Err(e) => {
                 let _ = writeln!(log, "discogs search failed: {e}");
@@ -1309,7 +1341,14 @@ impl Importer {
         let mut matches = Vec::new();
         for id in ids.into_iter().take(5) {
             match discogs.release(id, index_tracks).await {
-                Ok(r) => matches.push(matching::score(tracks, &r)),
+                Ok(r) => {
+                    let m = matching::score(tracks, &r);
+                    // Labels share catalogue numbers, so one alone may name
+                    // some other release entirely.
+                    if !by_number || m.distance < UNRELATED {
+                        matches.push(m);
+                    }
+                }
                 Err(e) => {
                     let _ = writeln!(log, "discogs release {id}: {e}");
                 }
@@ -3086,6 +3125,58 @@ mod tests {
                 t
             })
             .collect()
+    }
+
+    #[tokio::test]
+    async fn discogs_is_asked_by_catalogue_number_when_the_tags_find_nothing() {
+        let nothing = (200, "", r#"{"results":[]}"#);
+        let discogs = serve(vec![
+            nothing,
+            nothing,
+            (200, "", r#"{"results":[{"id":34276507}]}"#),
+            (
+                200,
+                "",
+                r#"{
+                    "title": "The Wrrritalin EP",
+                    "artists": [{"name": "We Rob Rave", "join": "&"}, {"name": "RRRitalin"}],
+                    "labels": [{"name": "Hypercolour", "catno": "HYPWAX 002"}],
+                    "tracklist": [
+                        {"position": "A1", "type_": "track", "title": "London Crew", "duration": "6:58"},
+                        {"position": "A2", "type_": "track", "title": "Roosy", "duration": "3:43"}
+                    ]
+                }"#,
+            ),
+        ])
+        .await;
+        let mb = serve(vec![(200, "", r#"{"releases":[]}"#)]).await;
+        let importer = Importer::with_clients(
+            Config::default(),
+            MusicBrainz::with_base(&mb, "test"),
+            Some(Discogs::with_base(&discogs, "token", "test")),
+        );
+        let tracks: Vec<Track> = [("London Crew", 418), ("Roosy", 223)]
+            .iter()
+            .enumerate()
+            .map(|(i, (title, secs))| {
+                let mut t = tagged(
+                    &format!("a/0{} {title}.flac", i + 1),
+                    Some("HYPWAX002: The WRRRITALIN EP"),
+                    Some("We Rob Rave & RRRitalin (ft. Samurai Breaks)"),
+                    Some(i as u32 + 1),
+                    Some(title),
+                );
+                t.duration = std::time::Duration::from_secs(*secs);
+                t
+            })
+            .collect();
+        let mut log = String::new();
+        let (found, _) = importer
+            .candidates(Path::new("a"), &tracks, &mut log)
+            .await
+            .unwrap();
+        assert_eq!(found[0].release.id, "discogs:34276507", "{log}");
+        assert!(importer.review_reason(&found[0]).is_none(), "{log}");
     }
 
     /// Serves the Apple Music search, answering `results`, and a 1200px
