@@ -125,7 +125,7 @@ pub fn catalogued(title: &str) -> Option<(&str, &str)> {
 /// Tet)" is "Burial".
 pub fn without_guests(artist: &str) -> &str {
     static GUESTS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-        regex::Regex::new(r"(?i)\s+[(\[]?(?:feat|ft|featuring)\b.*$").expect("static regex")
+        regex::Regex::new(r"(?i)\s+[(\[]?(?:feat|ft|featuring)\.?\s+\S.*$").expect("static regex")
     });
     GUESTS.find(artist).map_or(artist, |m| &artist[..m.start()])
 }
