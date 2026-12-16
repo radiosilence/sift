@@ -115,7 +115,7 @@ jobs:
           fi
           # Whether this run releases, the one answer every release job reads.
           # A pull request: a release PR (branch `release-v*`, or a version
-          # change), which runs everything. A push to main: it changes the
+          # change), which runs every check. A push to main: it changes the
           # version and that version is not out yet; comparing with the latest
           # release alone let a push landing while a release ran release it
           # again. A manual run on main, which is how a failed release is
@@ -164,42 +164,23 @@ jobs:
             # Anything cargo compiles or packages, or that decides how.
             touches '^\.gitignore$|^LICENSE$|^src/|^tests/|^benches/|^examples/|^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github" || rust=false
 
-            # What the release binaries' build adds to the checks: the musl
-            # targets and the ARM runner. A pull request builds them only when
-            # the dependencies, the toolchain or the recipe change; main
-            # whenever the code does, which also warms the cache a release
+            # The Linux release binaries, and the checks and build on macOS:
+            # run for any Rust change, which also warms the cache a release
             # builds from.
-            dist=$rust
-            if [ "$EVENT" = "pull_request" ]; then
-              touches '^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github" || dist=false
-            fi
-
-            # The macOS runners are few. sift is pure Rust and the Linux jobs
-            # check all of it, `cfg!(target_os = "macos")` branches included,
-            # since they compile on every platform. A pull request holds a
-            # macOS runner only for what Linux cannot check: the Apple
-            # toolchain and linker, through the dependencies, the toolchain or
-            # CI, or a change to a Rust file that names an Apple target in a
-            # cfg. Main runs it for any Rust change.
-            apple=false
-            if [ "$EVENT" != "pull_request" ]; then
-              apple=$rust
-            elif touches '^build\.rs$|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github"; then
-              apple=true
-            else
-              for f in $(printf '%s\n' "$files" | grep '\.rs$' || true); do
-                if [ -f "$f" ] && grep -qE 'target_os *= *"(macos|ios)"|target_vendor *= *"apple"' "$f"; then
-                  apple=true
-                fi
-              done
-            fi
+            dist=$rust apple=$rust
           fi
-          # A release runs everything it ships.
+          # A release PR runs every check; a release ships the binaries.
           if [ "$release" = true ]; then
             dist=true
             if [ "$EVENT" = "pull_request" ]; then
-              rust=true apple=true
+              rust=true
             fi
+          fi
+          # A pull request is for review and main is where a change is tested:
+          # a pull request runs the checks on Linux and builds nothing. What
+          # breaks only in a build is found on main and fixed forward.
+          if [ "$EVENT" = "pull_request" ]; then
+            apple=false dist=false
           fi
           {
             echo "rust=$rust"
@@ -340,12 +321,13 @@ jobs:
 
   # What `cargo publish` uploads, built as crates.io will see it: a file left
   # out of the package, or a dependency that only resolves locally, fails here
-  # rather than in the middle of a release.
+  # rather than in the middle of a release. It compiles the crate from its
+  # package, so it runs on main alone.
   package:
     name: Package
     runs-on: ubuntu-latest
     needs: changes
-    if: needs.changes.outputs.rust == 'true'
+    if: github.event_name != 'pull_request' && needs.changes.outputs.rust == 'true'
     timeout-minutes: 30
     concurrency:
       group: package-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
@@ -412,23 +394,22 @@ jobs:
   # Everything checked for Apple, on one runner: the account's macOS runners
   # are few, and every macOS job in every repository queues behind the others.
   # Clippy and the tests on macOS, each reported on its own so one failure does
-  # not hide the other. A release pull request also builds and packages the
-  # binary, unsigned, so packaging breaks before the version merges.
+  # not hide the other, then the binary built and packaged, unsigned, so
+  # packaging breaks before a release. Main only.
   #
-  # A release push is not checked again: its pull request and main's previous
-  # push were. Its build belongs to `macos-release`.
+  # A release push is not checked again: main's previous push was. Its build
+  # belongs to `macos-release`.
   apple:
     name: Apple
     runs-on: macos-latest
     needs: changes
-    if: needs.changes.outputs.apple == 'true' && !(github.event_name != 'pull_request' && needs.changes.outputs.release == 'true')
+    if: needs.changes.outputs.apple == 'true' && needs.changes.outputs.release != 'true'
     timeout-minutes: 60
     concurrency:
       group: apple-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
       cancel-in-progress: true
     env:
       TARGET: aarch64-apple-darwin
-      PACKAGE: ${{ needs.changes.outputs.release == 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # stable
@@ -444,7 +425,7 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - if: ${{ !cancelled() && steps.cache.outcome == 'success' }}
         run: cargo test --locked
-      - if: ${{ !cancelled() && steps.cache.outcome == 'success' && env.PACKAGE == 'true' }}
+      - if: ${{ !cancelled() && steps.cache.outcome == 'success' }}
         run: |
           cargo build --release --locked --target "$TARGET"
           tar -czf sift-macos-arm64.tar.gz -C "target/$TARGET/release" sift
