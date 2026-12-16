@@ -1,0 +1,1 @@
+- **Pull requests run the checks on Linux and build nothing.** A PR no longer takes a macOS runner, builds the release binaries or dry-runs the crate's publish. Main does all three for any Rust change, and its macOS job now builds and packages the binary as well.
