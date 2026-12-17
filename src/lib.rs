@@ -1,3 +1,5 @@
+#[cfg(feature = "about")]
+pub mod about;
 #[cfg(feature = "tagger")]
 pub mod acoustid;
 #[cfg(feature = "tagger")]

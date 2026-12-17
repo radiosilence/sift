@@ -278,6 +278,8 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - name: Clippy (format only)
         run: cargo clippy --locked --lib --no-default-features -- -D warnings
+      - name: Clippy (about only)
+        run: cargo clippy --locked --lib --no-default-features --features about -- -D warnings
 
   format:
     name: Check Formatting

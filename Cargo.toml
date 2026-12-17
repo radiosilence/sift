@@ -19,10 +19,13 @@ path = "src/main.rs"
 required-features = ["tagger"]
 
 # `format` alone needs none of the tagger's dependencies; `default-features =
-# false` builds just the template engine.
+# false` builds just the template engine, and `about` adds only what asking a
+# web service takes.
 [features]
 default = ["tagger"]
+about = ["dep:reqwest", "dep:serde", "dep:serde_json", "dep:tokio"]
 tagger = [
+    "about",
     "dep:mimalloc",
     "dep:anyhow",
     "dep:bytes",
@@ -82,3 +85,7 @@ mimalloc = { version = "0.1.52", optional = true }
 proptest = "1.12.0"
 tempfile = "3.27.0"
 tokio = { version = "1.54.1", features = ["full"] }
+
+[[example]]
+name = "about"
+required-features = ["about"]

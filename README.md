@@ -19,6 +19,15 @@ and build none of the tagger's dependencies:
 sift = { package = "sift-music", version = "0.16", default-features = false }
 ```
 
+`features = ["about"]` beside that adds `sift::about` and an HTTP client: what
+has been written about an album, from its Wikipedia article, else its Last.fm
+wiki, else its Discogs notes. An article is found through the Wikidata item
+naming the album's MusicBrainz release group, fifty albums to a request, so a
+whole library can be looked up without spending MusicBrainz's rate limit and
+without a title search that could answer for another record of the same name.
+Last.fm needs an API key and Discogs a token; a source without one is not
+asked. `examples/about.rs` is a complete use.
+
 ```console
 $ mise use -g github:radiosilence/sift        # or brew install radiosilence/tap/sift,
                                               # or a static binary from the releases

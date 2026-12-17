@@ -1,0 +1,1 @@
+- **What has been written about an album.** `sift::about`, behind a feature of its own, gives the opening of an album's Wikipedia article, else its Last.fm wiki, else its Discogs notes. Articles are found by MusicBrainz release group through Wikidata, fifty albums to a request, so a whole library can be looked up without spending MusicBrainz's rate limit.
