@@ -18,26 +18,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .with_lastfm(&var("LASTFM_API_KEY"))
         .with_discogs(&var("DISCOGS_TOKEN"));
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let groups: Vec<&str> = args.chunks_exact(3).map(|a| a[0].as_str()).collect();
+    let (albums, _) = args.as_chunks::<3>();
+    let groups: Vec<&str> = albums.iter().map(|[group, ..]| group.as_str()).collect();
     let mut items = sources.items(&groups).await?;
-    for album in args.chunks_exact(3) {
+    for [group, artist, title] in albums {
         let found = sources
             .about(&Album {
-                item: items.remove(&album[0]).unwrap_or_default(),
-                artist: &album[1],
-                title: &album[2],
+                item: items.remove(group).unwrap_or_default(),
+                artist,
+                title,
                 discogs: None,
             })
             .await;
         match found.about {
             Some(about) => println!(
                 "{} ({})\n{}\n{}\n",
-                album[2],
+                title,
                 about.source.name(),
                 about.text,
                 about.url
             ),
-            None => println!("{}: nothing found\n", album[2]),
+            None => println!("{}: nothing found\n", title),
         }
         for problem in found.problems {
             eprintln!("{problem}");
