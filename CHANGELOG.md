@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.17.0
+
+### Changed
+
+- **Classical albums are credited to composer and performers.** `albumartist` is "Antonín Dvořák; Philharmonia Orchestra, Antal Doráti" rather than the composer alone, so recordings of one work can be told apart, and its tracks carry the same credit. A track is credited differently only where it is by another composer, orchestra or conductor, or has a performer the album does not name. `ALBUMARTISTS` and `ARTISTS` name each artist in the credit. An artist MusicBrainz names in another script is credited in Latin script: "Pyotr Ilyich Tchaikovsky". Classical albums file under the new credit when next re-imported.
+
+### Internal
+
+- **Pull requests run the checks on Linux and build nothing.** A PR no longer takes a macOS runner, builds the release binaries or dry-runs the crate's publish. Main does all three for any Rust change, and its macOS job now builds and packages the binary as well.
+- **Dependencies are updated.** Every crate moves to its newest compatible release that is at least three days old. `cargo audit` now runs on every push to `main`, and a release waits for it.
+
 ## 0.16.7
 
 ### Fixed
