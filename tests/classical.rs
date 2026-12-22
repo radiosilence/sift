@@ -2,7 +2,7 @@
 
 //! Classical releases credited from MusicBrainz's relationships, against a
 //! local server answering with real release lookups (trimmed of fields sift
-//! does not read): the album to its composer, each track to its performers.
+//! does not read): album and track to the composer and the performers.
 
 use std::path::{Path, PathBuf};
 
@@ -14,6 +14,7 @@ use tokio::net::TcpListener;
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures");
 const DVORAK: &str = "819eaeb2-8dd8-48a5-ad07-0bcd137985ef";
+const DORÁTI: &str = "Antonín Dvořák; Philharmonia Orchestra, Antal Doráti";
 
 /// Answers every request with `body`.
 async fn serve(body: String) -> String {
@@ -142,34 +143,32 @@ fn names(v: &[&str]) -> Vec<String> {
 }
 
 #[tokio::test]
-async fn an_orchestral_release_is_filed_under_its_composer_and_credited_to_its_performers() {
+async fn an_orchestral_release_is_credited_alike_on_album_and_track() {
     let root = tempfile::tempdir().unwrap();
     let (dir, tracks) = reimport(root.path(), &fixture("mb-dvorak-symphony.json"), None).await;
     assert_eq!(
         dir,
-        Path::new("Antonín Dvořák").join("(1967) Symphony no. 9 _From the New World_ [FLAC]")
+        Path::new(DORÁTI).join("(1967) Symphony no. 9 _From the New World_ [FLAC]")
     );
     assert_eq!(tracks.len(), 4);
     for t in &tracks {
-        assert_eq!(t.album_artist.as_deref(), Some("Antonín Dvořák"));
-        assert_eq!(t.album_artists, names(&["Antonín Dvořák"]));
-        assert_eq!(t.mb_album_artist_ids, names(&[DVORAK]));
+        assert_eq!(t.album_artist.as_deref(), Some(DORÁTI));
         assert_eq!(
-            t.artist.as_deref(),
-            Some("Philharmonia Orchestra, Antal Doráti")
+            t.album_artists,
+            names(&["Antonín Dvořák", "Philharmonia Orchestra", "Antal Doráti"])
         );
-        assert_eq!(
-            t.artists,
-            names(&["Philharmonia Orchestra", "Antal Doráti"])
-        );
-        assert_eq!(t.mb_artist_ids.len(), 2);
+        assert_eq!(t.mb_album_artist_ids.len(), 3);
+        assert_eq!(t.mb_album_artist_ids[0], DVORAK);
+        assert_eq!(t.artist, t.album_artist);
+        assert_eq!(t.artists, t.album_artists);
+        assert_eq!(t.mb_artist_ids, t.mb_album_artist_ids);
         assert_eq!(t.composers, names(&["Antonín Dvořák"]));
         assert_eq!(t.conductors, names(&["Antal Doráti"]));
     }
     assert!(
         tracks[0]
             .path
-            .ends_with("0101. Philharmonia Orchestra, Antal Doráti - Symphony no. 9. in E minor, op. 95_ 1st Movement. Adagio - Allegro molto.flac"),
+            .ends_with("0101. Antonín Dvořák; Philharmonia Orchestra, Antal Doráti - Symphony no. 9. in E minor, op. 95_ 1st Movement. Adagio - Allegro molto.flac"),
         "{}",
         tracks[0].path.display()
     );
@@ -179,21 +178,31 @@ async fn an_orchestral_release_is_filed_under_its_composer_and_credited_to_its_p
 async fn an_album_tagged_this_way_matches_its_release_again() {
     let root = tempfile::tempdir().unwrap();
     let release = fixture("mb-dvorak-symphony.json");
-    let (dir, _) = reimport(root.path(), &release, None).await;
+    let (dir, tracks) = reimport(root.path(), &release, None).await;
     let lib = root.path().join("lib");
-    let outcome = importer(&lib, &release)
-        .await
-        .reimport(&lib.join(&dir), None)
-        .await
-        .unwrap();
-    let Outcome::Imported { dir: again, .. } = outcome else {
-        panic!("the album artist the files carry counts against nothing: {outcome:?}");
-    };
-    assert_eq!(again, lib.join(dir));
+    // As sift credits it, and as it is with the composer alone.
+    for album_artist in [DORÁTI, "Antonín Dvořák"] {
+        for t in &tracks {
+            meta::set(
+                &t.path,
+                &[("albumartist".into(), Some(album_artist.into()))],
+            )
+            .unwrap();
+        }
+        let outcome = importer(&lib, &release)
+            .await
+            .reimport(&lib.join(&dir), None)
+            .await
+            .unwrap();
+        let Outcome::Imported { dir: again, .. } = outcome else {
+            panic!("{album_artist} counts against nothing: {outcome:?}");
+        };
+        assert_eq!(again, lib.join(&dir));
+    }
 }
 
 #[tokio::test]
-async fn a_concerto_credits_its_soloist_first_and_the_composer_by_their_own_name() {
+async fn a_track_names_its_own_performers_where_they_are_not_the_albums() {
     // MusicBrainz credits this release to "Dvořák; Heinrich Schiff, Royal
     // Concertgebouw Orchestra, Sir Colin Davis, Antal Doráti".
     let root = tempfile::tempdir().unwrap();
@@ -202,23 +211,56 @@ async fn a_concerto_credits_its_soloist_first_and_the_composer_by_their_own_name
     assert_eq!(tracks.len(), 7);
     assert_eq!(
         tracks[0].artist.as_deref(),
-        Some("Heinrich Schiff, Koninklijk Concertgebouworkest, Sir Colin Davis"),
+        Some("Antonín Dvořák; Heinrich Schiff, Koninklijk Concertgebouworkest, Sir Colin Davis"),
         "soloist, orchestra, conductor; the producer is not a performer"
     );
     assert_eq!(tracks[0].conductors, names(&["Sir Colin Davis"]));
     assert_eq!(
         tracks[3].artist.as_deref(),
-        Some("Koninklijk Concertgebouworkest, Antal Doráti")
+        Some("Antonín Dvořák; Koninklijk Concertgebouworkest, Antal Doráti")
     );
     assert_eq!(tracks[3].conductors, names(&["Antal Doráti"]));
     for t in &tracks {
-        assert_eq!(t.album_artist.as_deref(), Some("Antonín Dvořák"));
+        assert_eq!(
+            t.album_artist.as_deref(),
+            Some(
+                "Antonín Dvořák; Heinrich Schiff, Koninklijk Concertgebouworkest, Sir Colin Davis, Antal Doráti"
+            )
+        );
         assert_eq!(t.composers, names(&["Antonín Dvořák"]));
     }
 }
 
 #[tokio::test]
-async fn a_release_of_several_composers_lists_them_all_and_files_under_the_first() {
+async fn an_album_of_several_orchestras_names_each_on_its_tracks() {
+    // MusicBrainz credits this release to "Vaughan Williams; Sir Adrian
+    // Boult", who conducts three orchestras on it.
+    let root = tempfile::tempdir().unwrap();
+    let (_, tracks) = reimport(
+        root.path(),
+        &fixture("mb-boult-vaughan-williams.json"),
+        None,
+    )
+    .await;
+    for t in &tracks {
+        assert_eq!(
+            t.album_artist.as_deref(),
+            Some("Ralph Vaughan Williams; Sir Adrian Boult")
+        );
+        assert_eq!(t.conductors, names(&["Sir Adrian Boult"]));
+    }
+    assert_eq!(
+        tracks[1].artist.as_deref(),
+        Some("Ralph Vaughan Williams; London Symphony Orchestra, Sir Adrian Boult")
+    );
+    assert_eq!(
+        tracks[7].artist.as_deref(),
+        Some("Ralph Vaughan Williams; Hugh Bean, Philharmonia Orchestra, Sir Adrian Boult")
+    );
+}
+
+#[tokio::test]
+async fn a_release_of_several_composers_names_each_on_their_own_tracks() {
     let root = tempfile::tempdir().unwrap();
     let (dir, tracks) = reimport(
         root.path(),
@@ -226,23 +268,24 @@ async fn a_release_of_several_composers_lists_them_all_and_files_under_the_first
         None,
     )
     .await;
-    assert!(dir.starts_with("George Gershwin"), "{}", dir.display());
+    let album = "George Gershwin, Samuel Barber, Aaron Copland; Los Angeles Philharmonic, Leonard Bernstein";
+    assert!(dir.starts_with(album), "{}", dir.display());
     let composers = ["George Gershwin", "Samuel Barber", "Aaron Copland"];
     for (t, composer) in tracks.iter().zip(composers) {
-        assert_eq!(t.album_artist.as_deref(), Some("George Gershwin"));
-        assert_eq!(t.album_artists, names(&composers));
-        assert_eq!(t.mb_album_artist_ids.len(), 3);
+        assert_eq!(t.album_artist.as_deref(), Some(album));
+        assert_eq!(t.album_artists[..3], names(&composers));
+        assert_eq!(t.mb_album_artist_ids.len(), 5);
         assert_eq!(t.composers, names(&[composer]));
         assert_eq!(t.conductors, names(&["Leonard Bernstein"]));
     }
     // Bernstein plays the piano and conducts: credited once, as soloist.
     assert_eq!(
         tracks[0].artist.as_deref(),
-        Some("Leonard Bernstein, Los Angeles Philharmonic")
+        Some("George Gershwin; Leonard Bernstein, Los Angeles Philharmonic")
     );
     assert_eq!(
         tracks[1].artist.as_deref(),
-        Some("Los Angeles Philharmonic, Leonard Bernstein")
+        Some("Samuel Barber; Los Angeles Philharmonic, Leonard Bernstein")
     );
 }
 
@@ -322,7 +365,7 @@ async fn two_recordings_of_one_work_in_different_years_file_apart() {
         };
         filed.push(dir.strip_prefix(&lib).unwrap().to_path_buf());
     }
-    let composer = Path::new("Antonín Dvořák");
+    let composer = Path::new(DORÁTI);
     assert_eq!(
         filed,
         [
@@ -400,7 +443,7 @@ async fn under_the_default_path_another_recording_of_a_work_files_beside_the_fir
         };
         filed.push(dir.strip_prefix(&lib).unwrap().to_path_buf());
     }
-    let work = Path::new("Antonín Dvořák");
+    let work = Path::new(DORÁTI);
     let title = "Symphony no. 9 _From the New World_";
     assert_eq!(
         filed,

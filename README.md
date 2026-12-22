@@ -187,17 +187,21 @@ instead of disambiguated.
 - **Classical releases are credited by their relationships.** MusicBrainz
   credits a classical release as its sleeve does ("Dvořák; Royal
   Philharmonic Orchestra, Antal Doráti") and each track to the composer, so
-  taken as they stand every recording of a work files under a different
-  album artist and no track names who plays it. For a classical release,
-  `albumartist` is the composer the release's credit names first, by the
-  composer's own MusicBrainz name rather than as credited, so every Dvořák
-  album files under "Antonín Dvořák"; `ALBUMARTISTS` lists every composer on
-  it. Where the credit names no composer, the album is filed under the
-  composer only when every track is theirs; a recital of Chopin, Liszt and
-  Ravel keeps the release's own credit. `artist` is the recording's
-  performers, soloists first, then orchestras, ensembles and choirs, then
-  the conductor; with no performer relationships, the release's credit
-  without its composers. `COMPOSER` and `CONDUCTOR` are written per track.
+  taken as they stand no track names who plays it, and one composer goes by
+  several names. sift credits album and track alike, "Antonín Dvořák; Royal
+  Philharmonic Orchestra, Antal Doráti": the composers, then the performers,
+  soloists first, then orchestras, ensembles and choirs, then the conductor,
+  all by their own MusicBrainz names. The credit tells one recording of a
+  work from another, and `ALBUMARTISTS` and `ARTISTS` name each artist in it,
+  so a player that reads them lists every Dvořák album under Dvořák. A track
+  is credited differently from its album only where different artists are on
+  it: its own composer in a programme of several, its own orchestra, a
+  soloist on one work. Where the release's credit names no performer, the
+  album gains those on every track; where it names no composer, it gains one
+  only when every track is theirs, so a recital of Chopin, Liszt and Ravel
+  keeps the release's own credit and its tracks name the composers. A track
+  with no performer relationships takes the album's. `COMPOSER` and
+  `CONDUCTOR` are written per track.
   A release counts as classical when its recordings perform works with
   composers and either its credit names a composer who performs on none of
   them beside an artist who is not a composer, or MusicBrainz's genres for
@@ -214,8 +218,8 @@ instead of disambiguated.
   500 tracks, so such a box set is credited as any other release.
 - **Another release of an album goes beside it.** When the folder an album
   would be filed in already holds a different release, as a second
-  recording of a work does under a classical composer with the default
-  path, which has no year, the album is filed as "Album (1959)" by its
+  recording of a work by the same performers does with the default path,
+  which has no year, the album is filed as "Album (1959)" by its
   year, or "Album (2)", "Album (3)" where that is taken too. A re-import of
   the release already there still files into its own folder, and a
   replacing import still sets the old copy aside.
