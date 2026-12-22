@@ -194,9 +194,10 @@ instead of disambiguated.
   all by their own MusicBrainz names. The credit tells one recording of a
   work from another, and `ALBUMARTISTS` and `ARTISTS` name each artist in it,
   so a player that reads them lists every Dvořák album under Dvořák. A track
-  is credited differently from its album only where different artists are on
-  it: its own composer in a programme of several, its own orchestra, a
-  soloist on one work. Where the release's credit names no performer, the
+  is credited differently from its album only where it is by another
+  composer, orchestra or conductor, or has a performer the album does not
+  name; a movement one of the album's soloists sits out is not. Where the
+  release's credit names no performer, the
   album gains those on every track; where it names no composer, it gains one
   only when every track is theirs, so a recital of Chopin, Liszt and Ravel
   keeps the release's own credit and its tracks name the composers. A track

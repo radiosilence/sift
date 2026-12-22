@@ -11,9 +11,10 @@
 //! recording of a work from another, and [`Credits::album_artists`] names
 //! each artist in it, so a player lists the album under its composer.
 //!
-//! A track carries the album's credit, as on any other album, unless the
-//! artists on it differ: a programme of several composers, a second
-//! orchestra, a soloist on one work.
+//! A track carries the album's credit, as on any other album, unless it is
+//! by another composer, orchestra or conductor, or has a performer the album
+//! does not name. A soloist the album names is on it whether or not they are
+//! on every track: movements they sit out are not credited apart.
 //!
 //! A release is classical when its recordings are performances of works with
 //! composers, and either the release's credit names a composer who does not
@@ -51,8 +52,8 @@ pub struct Credits {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct TrackCredits {
-    /// The album's credit where the same artists are on the track, otherwise
-    /// its own: "Antonín Dvořák; Heinrich Schiff, Koninklijk
+    /// The album's credit unless the track's artists vary from it, then its
+    /// own: "Antonín Dvořák; Heinrich Schiff, Koninklijk
     /// Concertgebouworkest, Sir Colin Davis".
     pub artist: String,
     /// The artists `artist` names, in its order.
@@ -112,7 +113,7 @@ pub fn credits(release: &Release) -> Option<Credits> {
         album_performers = performers[0]
             .iter()
             .copied()
-            .filter(|a| performers.iter().all(|t| t.iter().any(|p| p.id == a.id)))
+            .filter(|a| performers.iter().all(|t| named(t, a)))
             .collect();
     }
     // In the order a track's are, whatever order the sleeve has them in. One
@@ -150,30 +151,34 @@ pub fn credits(release: &Release) -> Option<Credits> {
             } else {
                 performers
             };
-            let (own, artists) = credit(&by, with);
-            let same = artists.len() == album_artists.len()
-                && artists
-                    .iter()
-                    .all(|a| album_artists.iter().any(|b| b.id == a.id));
-            let (artist, artists) = if same || artists.is_empty() {
-                (album_artist.clone(), album_artists.clone())
+            let another_composer = !by.is_empty()
+                && (by.len() != album_composers.len()
+                    || by.iter().any(|a| !named(&album_composers, a)));
+            let unnamed = with
+                .iter()
+                .any(|a| !album_artists.iter().any(|b| b.id == a.id));
+            // One of the album's several orchestras or conductors. A track
+            // with none related is one MusicBrainz says less about.
+            let one_of_several = ["performing orchestra", "conductor"].iter().any(|role| {
+                let here = in_role(recording, role);
+                !here.is_empty()
+                    && album_performers.iter().any(|a| {
+                        !named(&here, a) && recordings.iter().any(|r| named(&in_role(r, role), a))
+                    })
+            });
+            let (artist, artists) = if another_composer || unnamed || one_of_several {
+                credit(&by, with)
             } else {
-                (own, artists)
+                (album_artist.clone(), album_artists.clone())
             };
             TrackCredits {
                 artist,
                 artists,
                 composers: composers.iter().map(|a| a.name.clone()).collect(),
-                conductors: unique(
-                    recording
-                        .relations
-                        .iter()
-                        .filter(|r| r.kind == "conductor")
-                        .filter_map(|r| r.artist.as_ref()),
-                )
-                .into_iter()
-                .map(|a| a.name.clone())
-                .collect(),
+                conductors: in_role(recording, "conductor")
+                    .into_iter()
+                    .map(|a| a.name.clone())
+                    .collect(),
             }
         })
         .collect();
@@ -206,6 +211,21 @@ fn credit(composers: &[&Artist], performers: &[&Artist]) -> (String, Vec<Artist>
         .join("; ");
     let artists = composers.iter().copied().chain(performers).map(plain);
     (text, artists.collect())
+}
+
+fn named(artists: &[&Artist], a: &Artist) -> bool {
+    artists.iter().any(|b| b.id == a.id)
+}
+
+/// The artists `recording` relates as `role`.
+fn in_role<'a>(recording: &'a Recording, role: &str) -> Vec<&'a Artist> {
+    unique(
+        recording
+            .relations
+            .iter()
+            .filter(|r| r.kind == role)
+            .filter_map(|r| r.artist.as_ref()),
+    )
 }
 
 /// The composers of the works `recording` performs.
@@ -422,5 +442,53 @@ mod tests {
         let c = credits(&recital(("a", "Martha Argerich"), &[chopin, chopin])).unwrap();
         assert_eq!(c.album_artist, "Frédéric Chopin; Martha Argerich");
         assert_eq!(c.tracks[1].artist, c.album_artist);
+    }
+    /// "Composer; Soprano, Orchestra, Conductor", each track with `rels`
+    /// besides its work.
+    fn symphony(tracks: &[Vec<serde_json::Value>]) -> Release {
+        let credit = [
+            ("c", "Composer"),
+            ("s", "Soprano"),
+            ("o", "Orchestra"),
+            ("d", "Conductor"),
+        ]
+        .map(|(id, name)| serde_json::json!({"name": name, "artist": {"id": id, "name": name}}));
+        let tracks: Vec<_> = tracks
+            .iter()
+            .enumerate()
+            .map(|(i, rels)| {
+                let mut rels = rels.clone();
+                rels.push(work(("c", "Composer")));
+                serde_json::json!({"id": format!("t{i}"), "position": i + 1, "title": "Movement",
+                    "recording": {"id": format!("rec{i}"), "relations": rels}})
+            })
+            .collect();
+        serde_json::from_value(serde_json::json!({
+            "id": "r", "title": "x", "artist-credit": credit,
+            "media": [{"position": 1, "tracks": tracks}]
+        }))
+        .unwrap()
+    }
+
+    #[test]
+    fn a_movement_a_named_soloist_sits_out_is_credited_as_the_album() {
+        let orchestra = rel("performing orchestra", ("o", "Orchestra"));
+        let conductor = rel("conductor", ("d", "Conductor"));
+        let soprano = rel("vocal", ("s", "Soprano"));
+        let oboe = rel("instrument", ("b", "Oboist"));
+        let c = credits(&symphony(&[
+            vec![orchestra.clone(), conductor.clone()],
+            vec![soprano, orchestra.clone(), conductor.clone()],
+            // The conductor is missing from MusicBrainz, not from the track.
+            vec![orchestra.clone()],
+            vec![oboe, orchestra, conductor],
+        ]))
+        .unwrap();
+        assert_eq!(c.album_artist, "Composer; Soprano, Orchestra, Conductor");
+        for t in &c.tracks[..3] {
+            assert_eq!(t.artist, c.album_artist);
+            assert_eq!(t.artists, c.album_artists);
+        }
+        assert_eq!(c.tracks[3].artist, "Composer; Oboist, Orchestra, Conductor");
     }
 }
