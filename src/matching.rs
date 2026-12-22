@@ -315,9 +315,11 @@ pub fn score_with(
     {
         0.0
     } else {
-        // Files sift tagged as classical name the composer alone.
-        let classical = crate::classical::credits(release)
-            .map_or(1.0, |c| string_distance(&artist, &c.album_artist));
+        // Classical files carry sift's own credit, or the composer alone.
+        let classical = crate::classical::credits(release).map_or(1.0, |c| {
+            let composer = c.album_artists.first().map_or("", |a| a.name.as_str());
+            string_distance(&artist, &c.album_artist).min(string_distance(&artist, composer))
+        });
         string_distance(&artist, &release.artist()).min(classical)
     };
 

@@ -423,6 +423,7 @@ fn artist_credits(artists: &[DArtist]) -> Vec<ArtistCredit> {
                     id,
                     name: name.clone(),
                     kind: None,
+                    sort_name: None,
                     genres: Vec::new(),
                 },
                 name,
