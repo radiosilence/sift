@@ -589,12 +589,31 @@ pub struct ArtistCredit {
 pub struct Artist {
     pub id: String,
     pub name: String,
+    /// "Tchaikovsky, Pyotr Ilyich": in Latin script whatever `name` is in.
+    #[serde(rename = "sort-name", default)]
+    pub sort_name: Option<String>,
     /// "Person", "Orchestra", "Choir"…, given on a relationship's artist.
     #[serde(rename = "type", default)]
     pub kind: Option<String>,
     /// Given on a release's credited artists.
     #[serde(default)]
     pub genres: Vec<Genre>,
+}
+
+impl Artist {
+    /// The artist's name in Latin script: "Pyotr Ilyich Tchaikovsky", whom
+    /// MusicBrainz names "Пётр Ильич Чайковский". `name` where it is in Latin
+    /// script already, or no other is given.
+    pub fn latin_name(&self) -> String {
+        let latin = |s: &str| s.chars().any(|c| c.is_ascii_alphabetic());
+        match self.sort_name.as_deref() {
+            Some(sort) if !latin(&self.name) && latin(sort) => match sort.split_once(", ") {
+                Some((family, given)) => format!("{given} {family}"),
+                None => sort.to_string(),
+            },
+            _ => self.name.clone(),
+        }
+    }
 }
 
 /// "Artist A feat. Artist B", as the credit reads.

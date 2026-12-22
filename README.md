@@ -191,32 +191,32 @@ instead of disambiguated.
   several names. sift credits album and track alike, "Antonín Dvořák; Royal
   Philharmonic Orchestra, Antal Doráti": the composers, then the performers,
   soloists first, then orchestras, ensembles and choirs, then the conductor,
-  all by their own MusicBrainz names. The credit tells one recording of a
-  work from another, and `ALBUMARTISTS` and `ARTISTS` name each artist in it,
-  so a player that reads them lists every Dvořák album under Dvořák. A track
-  is credited differently from its album only where it is by another
-  composer, orchestra or conductor, or has a performer the album does not
-  name; a movement one of the album's soloists sits out is not. Where the
-  release's credit names no performer, the
-  album gains those on every track; where it names no composer, it gains one
-  only when every track is theirs, so a recital of Chopin, Liszt and Ravel
-  keeps the release's own credit and its tracks name the composers. A track
-  with no performer relationships takes the album's. `COMPOSER` and
-  `CONDUCTOR` are written per track.
-  A release counts as classical when its recordings perform works with
-  composers and either its credit names a composer who performs on none of
-  them beside an artist who is not a composer, or MusicBrainz's genres for
-  it include a classical one with at least a third of the top genre's
-  votes, so one stray "classical" tag on a rock album does not count. Songs
-  have works too, but their writers perform them, are credited alone (a
-  songwriter's session band counts only when the release credits it), or
-  are not credited on the release, so popular music is credited as before,
-  and its `COMPOSER` is left as the file has it. A composer performing
-  their own work (Bernstein conducting Bernstein) is recognised only
-  through the genres. Everything comes from the one release lookup, so it
-  costs no extra request; re-importing an album applies it. MusicBrainz
-  leaves the recordings' relationships out of a release of more than about
-  500 tracks, so such a box set is credited as any other release.
+  all by their own MusicBrainz names, or where those are in another script
+  their sort names in natural order ("Pyotr Ilyich Tchaikovsky"). The credit
+  tells one recording of a work from another, and `ALBUMARTISTS` and
+  `ARTISTS` name each artist in it, so a player that reads them lists every
+  Dvořák album under Dvořák. A track is credited differently from its album
+  only where it is by another composer, orchestra or conductor, or has a
+  performer the album does not name; a movement one of the album's soloists
+  sits out is not. Where the release's credit names no performer, the album
+  gains those on every track; where it names no composer, it gains one only
+  when every track is theirs, so a recital of Chopin, Liszt and Ravel keeps
+  the release's own credit and its tracks name the composers. A track with
+  no performer relationships takes the album's. `COMPOSER` and `CONDUCTOR`
+  are written per track. A release counts as classical when its recordings
+  perform works with composers and either its credit names a composer who
+  performs on none of them beside an artist who is not a composer, or
+  MusicBrainz's genres for it include a classical one with at least a third
+  of the top genre's votes, so one stray "classical" tag on a rock album
+  does not count. Songs have works too, but their writers perform them, are
+  credited alone (a songwriter's session band counts only when the release
+  credits it), or are not credited on the release, so popular music is
+  credited as before, and its `COMPOSER` is left as the file has it. A
+  composer performing their own work (Bernstein conducting Bernstein) is
+  recognised only through the genres. Everything comes from the one release
+  lookup, so it costs no extra request; re-importing an album applies it.
+  MusicBrainz leaves the recordings' relationships out of a release of more
+  than about 500 tracks, so such a box set is credited as any other release.
 - **Another release of an album goes beside it.** When the folder an album
   would be filed in already holds a different release, as a second
   recording of a work by the same performers does with the default path,

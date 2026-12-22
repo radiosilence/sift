@@ -5,10 +5,10 @@
 //! Royal Philharmonic Orchestra, Antal Doráti", with each track credited to
 //! the composer alone, and the composer often by a short name ("Dvořák").
 //! Written as they stand, no track names who plays it, and one composer goes
-//! by several names. So a classical release is credited from its
-//! relationships instead, album and track alike as "Composer; soloists,
-//! ensembles, conductor", by the artists' own names. The credit tells one
-//! recording of a work from another, and [`Credits::album_artists`] names
+//! by several names. So a classical release is credited from its relationships
+//! instead, album and track alike as "Composer; soloists, ensembles,
+//! conductor", by the artists' own names, in Latin script. The credit tells
+//! one recording of a work from another, and [`Credits::album_artists`] names
 //! each artist in it, so a player lists the album under its composer.
 //!
 //! A track carries the album's credit, as on any other album, unless it is
@@ -174,10 +174,10 @@ pub fn credits(release: &Release) -> Option<Credits> {
             TrackCredits {
                 artist,
                 artists,
-                composers: composers.iter().map(|a| a.name.clone()).collect(),
+                composers: composers.iter().map(|a| a.latin_name()).collect(),
                 conductors: in_role(recording, "conductor")
                     .into_iter()
-                    .map(|a| a.name.clone())
+                    .map(Artist::latin_name)
                     .collect(),
             }
         })
@@ -200,7 +200,7 @@ fn credit(composers: &[&Artist], performers: &[&Artist]) -> (String, Vec<Artist>
     let named = |artists: &[&Artist]| {
         artists
             .iter()
-            .map(|a| a.name.as_str())
+            .map(|a| a.latin_name())
             .collect::<Vec<_>>()
             .join(", ")
     };
@@ -280,11 +280,13 @@ fn unique<'a>(artists: impl Iterator<Item = &'a Artist>) -> Vec<&'a Artist> {
     out
 }
 
-/// The artist's id and own name, without the type a relationship carries.
+/// The artist's id and name as credits spell it, without the type a
+/// relationship carries.
 fn plain(a: &Artist) -> Artist {
     Artist {
         id: a.id.clone(),
-        name: a.name.clone(),
+        name: a.latin_name(),
+        sort_name: None,
         kind: None,
         genres: Vec::new(),
     }
@@ -490,5 +492,31 @@ mod tests {
             assert_eq!(t.artists, c.album_artists);
         }
         assert_eq!(c.tracks[3].artist, "Composer; Oboist, Orchestra, Conductor");
+    }
+    #[test]
+    fn a_name_in_another_script_is_credited_in_latin_script() {
+        let person = |id: &str, name: &str, sort: &str| serde_json::json!({"id": id, "name": name, "sort-name": sort, "type": "Person"});
+        let composer = person("t", "Пётр Ильич Чайковский", "Tchaikovsky, Pyotr Ilyich");
+        let conductor = person("r", "Мстислав Ростропович", "Rostropovich, Mstislav");
+        let r: Release = serde_json::from_value(serde_json::json!({
+            "id": "r", "title": "x",
+            "artist-credit": [{"name": "Tchaikovsky", "artist": composer},
+                              {"name": "Rostropovich", "artist": conductor}],
+            "media": [{"position": 1, "tracks": [{"id": "t", "position": 1, "title": "Waltz",
+                "recording": {"id": "rec", "relations": [
+                    {"type": "conductor", "artist": conductor},
+                    {"type": "performance", "work": {"id": "w",
+                        "relations": [{"type": "composer", "artist": composer}]}}]}}]}]
+        }))
+        .unwrap();
+        let c = credits(&r).unwrap();
+        assert_eq!(
+            c.album_artist,
+            "Pyotr Ilyich Tchaikovsky; Mstislav Rostropovich"
+        );
+        assert_eq!(c.album_artists[0].name, "Pyotr Ilyich Tchaikovsky");
+        assert_eq!(c.tracks[0].artist, c.album_artist);
+        assert_eq!(c.tracks[0].composers, ["Pyotr Ilyich Tchaikovsky"]);
+        assert_eq!(c.tracks[0].conductors, ["Mstislav Rostropovich"]);
     }
 }
