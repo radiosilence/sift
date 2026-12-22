@@ -182,12 +182,103 @@ fn beside(path: &Path, disc: u32) -> PathBuf {
     path.with_file_name(format!("{stem} (disc {disc}){ext}"))
 }
 
+/// The disc numbers and totals `tracks`, one album's files, lack: a disc
+/// for a file with none, and a total that is absent or lower than the
+/// highest number held. A total already high enough is kept, since the album
+/// may be missing its last tracks. Files that need nothing are left out.
+pub fn totals<'a>(
+    tracks: impl IntoIterator<Item = &'a Track>,
+) -> Vec<(PathBuf, Vec<meta::Change>)> {
+    let mut discs: std::collections::BTreeMap<u32, Vec<&Track>> = Default::default();
+    for t in tracks {
+        discs.entry(t.disc.unwrap_or(1)).or_default().push(t);
+    }
+    let last_disc = discs.keys().next_back().copied().unwrap_or(1);
+    // The highest track number or total on each disc.
+    let mut ends: Vec<u32> = discs
+        .values()
+        .map(|d| {
+            d.iter()
+                .map(|t| t.track.max(t.track_total).unwrap_or(0))
+                .max()
+                .unwrap_or(0)
+        })
+        .collect();
+    // Discs whose numbers each carry on from the one before are one
+    // sequence, with one total.
+    let spans: Vec<(u32, u32)> = discs
+        .values()
+        .filter_map(|d| {
+            let numbers = || d.iter().filter_map(|t| t.track);
+            Some((numbers().min()?, numbers().max()?))
+        })
+        .collect();
+    if spans.len() > 1 && spans.windows(2).all(|w| w[1].0 > w[0].1) {
+        let end = ends.iter().copied().max().unwrap_or(0);
+        ends.fill(end);
+    }
+    let mut out = Vec::new();
+    for ((disc, tracks), end) in discs.into_iter().zip(ends) {
+        for t in tracks {
+            let mut changes: Vec<meta::Change> = Vec::new();
+            let mut set = |field: &str, n: u32| changes.push((field.into(), Some(n.to_string())));
+            if t.disc.is_none() {
+                set("disc", disc);
+            }
+            if t.disc_total.unwrap_or(0) < last_disc {
+                set("disctotal", last_disc);
+            }
+            if t.track.is_some() && t.track_total.unwrap_or(0) < end {
+                set("tracktotal", end);
+            }
+            if !changes.is_empty() {
+                out.push((t.path.clone(), changes));
+            }
+        }
+    }
+    out
+}
+
+/// Write what [`totals`] finds lacking in `tracks`, and index it.
+async fn fill_totals(lib: &mut Library, tracks: &[&Track]) -> Result<(), LibraryError> {
+    let changes = totals(tracks.iter().copied());
+    let files: Vec<PathBuf> = changes.iter().map(|(p, _)| p.clone()).collect();
+    let written = tokio::task::spawn_blocking(move || {
+        changes.iter().try_for_each(|(path, c)| {
+            meta::set(path, c).map_err(|e| LibraryError::Io(path.clone(), std::io::Error::other(e)))
+        })
+    })
+    .await
+    .expect("tagging panicked");
+    // Indexed even when a write failed, for the files written before it.
+    let indexed = lib.refresh(&files);
+    written?;
+    indexed?;
+    Ok(())
+}
+
 /// Carry out a plan from [`plan_move`], keeping the index in step, then
 /// remove the directories it emptied (the album's, then its artist's). A
 /// directory is only ever removed empty. A move that fails, an index that
 /// cannot be updated, or a dropped future puts every file back, so the
-/// album stays whole where it was and the index still agrees.
+/// album stays whole where it was and the index still agrees. Joining files
+/// already in the new directory, both get the [`totals`] of the album they
+/// make, before anything moves.
 pub async fn execute(lib: &mut Library, album: &Album, moves: &[Move]) -> Result<(), LibraryError> {
+    let into: std::collections::HashSet<&Path> = moves
+        .iter()
+        .filter_map(|m| m.to.parent())
+        .filter(|d| *d != album.dir)
+        .collect();
+    for there in lib.albums_in(into)? {
+        let whole: Vec<&Track> = there
+            .items
+            .iter()
+            .chain(&album.items)
+            .map(|i| &i.track)
+            .collect();
+        fill_totals(lib, &whole).await?;
+    }
     let owned = moves.to_vec();
     let journal = tokio::task::spawn_blocking(move || {
         let mut journal = paths::Journal::default();
@@ -309,7 +400,8 @@ pub struct ModifyReport {
 
 /// Change fields on the files `query` matches (every file of each matching
 /// album with `albums`), then re-file the albums whose path that changes.
-/// With `pretend`, only report which files would change.
+/// A change to the album, disc or track number also fills in the [`totals`]
+/// those albums lack. With `pretend`, only report which files would change.
 pub async fn modify(
     cfg: &Config,
     lib: &mut Library,
@@ -350,6 +442,15 @@ pub async fn modify(
         .iter()
         .filter_map(|f| f.parent().map(Path::to_path_buf))
         .collect();
+    if changes
+        .iter()
+        .any(|(f, _)| matches!(f.as_str(), "album" | "disc" | "track"))
+    {
+        for album in lib.albums_in(dirs.iter().map(PathBuf::as_path))? {
+            let tracks: Vec<&Track> = album.items.iter().map(|i| &i.track).collect();
+            fill_totals(lib, &tracks).await?;
+        }
+    }
     for album in lib.albums_in(dirs.iter().map(PathBuf::as_path))? {
         match plan_move(cfg, &album) {
             Plan::InPlace => {}
@@ -767,7 +868,16 @@ replace:
             let dir = lib_root.join(format!("Lenard/(1994) Swan Lake {n} [WAV]"));
             let path = dir.join(format!("0{d}01. Lenard - {title}.wav"));
             file(&path, "Lenard", &format!("Swan Lake {n}"), title, 1);
-            meta::set(&path, &[("disc".into(), Some(d.to_string()))]).unwrap();
+            let disc = (d > 1).then(|| d.to_string());
+            meta::set(
+                &path,
+                &[
+                    ("disc".into(), disc),
+                    ("disctotal".into(), None),
+                    ("tracktotal".into(), None),
+                ],
+            )
+            .unwrap();
             std::fs::write(dir.join("cover.jpg"), format!("cover {n}")).unwrap();
         }
         let mut lib = Library::in_memory().unwrap();
@@ -786,7 +896,21 @@ replace:
         assert!(report.left.is_empty(), "{:?}", report.left);
         let artist = root.path().join("lib/Lenard");
         let dir = artist.join("(1994) Swan Lake [WAV]");
-        assert_eq!(album_of(&lib, &dir).items.len(), 2);
+        let numbers: Vec<_> = album_of(&lib, &dir)
+            .items
+            .iter()
+            .map(|i| {
+                let t = meta::read(&i.track.path).unwrap();
+                (t.disc, t.disc_total, t.track, t.track_total)
+            })
+            .collect();
+        assert_eq!(
+            numbers,
+            [
+                (Some(1), Some(2), Some(1), Some(1)),
+                (Some(2), Some(2), Some(1), Some(1))
+            ]
+        );
         assert_eq!(std::fs::read(dir.join("cover.jpg")).unwrap(), b"cover 1");
         assert_eq!(
             std::fs::read(dir.join("cover (disc 2).jpg")).unwrap(),
@@ -904,6 +1028,56 @@ replace:
             items: vec![item(1, 1, 2, 3), item(1, 2, 2, 3), item(2, 3, 2, 3)],
         };
         assert!(missing(&straight_through).is_empty());
+    }
+
+    #[test]
+    fn totals_are_filled_or_raised_and_never_lowered() {
+        let track = |disc: Option<u32>, n, disc_total, track_total| Track {
+            path: format!("{}-{n}", disc.unwrap_or(0)).into(),
+            disc,
+            track: Some(n),
+            disc_total,
+            track_total,
+            ..Default::default()
+        };
+        let filled = |tracks: &[Track]| -> Vec<String> {
+            let mut out = Vec::new();
+            for (path, changes) in totals(tracks) {
+                for (field, value) in changes {
+                    out.push(format!("{} {field}={}", path.display(), value.unwrap()));
+                }
+            }
+            out
+        };
+        // Each disc numbered from 1.
+        assert_eq!(
+            filled(&[
+                track(None, 1, None, None),
+                track(None, 2, Some(1), Some(2)),
+                track(Some(2), 1, Some(2), None),
+                track(Some(2), 3, Some(2), Some(1)),
+            ]),
+            [
+                "0-1 disc=1",
+                "0-1 disctotal=2",
+                "0-1 tracktotal=2",
+                "0-2 disc=1",
+                "0-2 disctotal=2",
+                "2-1 tracktotal=3",
+                "2-3 tracktotal=3",
+            ]
+        );
+        // Numbered straight through.
+        assert_eq!(
+            filled(&[
+                track(Some(1), 1, Some(2), Some(2)),
+                track(Some(1), 2, Some(2), Some(2)),
+                track(Some(2), 3, Some(2), None),
+            ]),
+            ["1-1 tracktotal=3", "1-2 tracktotal=3", "2-3 tracktotal=3"]
+        );
+        // Missing its last tracks and discs, which the totals say.
+        assert!(filled(&[track(Some(1), 1, Some(3), Some(9))]).is_empty());
     }
 
     #[test]
