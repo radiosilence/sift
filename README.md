@@ -300,7 +300,9 @@ instead of disambiguated.
   an album alone rather than move part of it. Duplicates are moved to a bin,
   not deleted. Discs of one album filed in separate folders join when
   their tags name one album and artist and no disc is in both; a cover whose
-  name is taken is kept as `cover (disc 2).jpg`.
+  name is taken is kept as `cover (disc 2).jpg`. Joining, and changing an
+  album, disc or track number with `modify`, fills in disc and track totals
+  that are absent or too low.
 
 Many of these came from koan, where each was a bug first.
 
