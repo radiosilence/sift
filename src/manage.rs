@@ -108,6 +108,9 @@ pub fn plan_move(cfg: &Config, album: &Album) -> Plan {
 
     // The album's other files follow it only when all of it moves to one
     // new directory; otherwise nothing says which part a cover belongs to.
+    // Where that directory holds the album's other discs, a file whose name
+    // is taken there is kept under its disc's name.
+    let mut joins: Option<Option<u32>> = None;
     let dirs: std::collections::HashSet<PathBuf> = moves
         .iter()
         .filter_map(|m| m.to.parent().map(Path::to_path_buf))
@@ -126,7 +129,12 @@ pub fn plan_move(cfg: &Config, album: &Album) -> Plan {
             {
                 continue;
             }
-            let to = new_dir.join(entry.file_name());
+            let mut to = new_dir.join(entry.file_name());
+            if to.exists()
+                && let Some(disc) = *joins.get_or_insert_with(|| joining_disc(album, &new_dir))
+            {
+                to = beside(&to, disc);
+            }
             if to.exists() {
                 return Plan::Refused(format!("{} already exists", to.display()));
             }
@@ -134,6 +142,44 @@ pub fn plan_move(cfg: &Config, album: &Album) -> Plan {
         }
     }
     Plan::Moves(moves)
+}
+
+/// The first disc of `album`, when moving it into `dir` joins discs of one
+/// album: `dir` holds audio, all of it tagged with the same album and album
+/// artist, and no disc is in both. A file that cannot be read means no.
+fn joining_disc(album: &Album, dir: &Path) -> Option<u32> {
+    let name = |t: &Track| (t.album.clone(), tags_of(t).album_artist);
+    let disc = |t: &Track| t.disc.unwrap_or(1);
+    let ours: std::collections::BTreeSet<u32> =
+        album.items.iter().map(|i| disc(&i.track)).collect();
+    let mut names = album.items.iter().map(|i| name(&i.track));
+    let want = names.next()?;
+    if want.0.is_none() || names.any(|n| n != want) {
+        return None;
+    }
+    let mut joined = false;
+    for entry in std::fs::read_dir(dir).ok()? {
+        let path = entry.ok()?.path();
+        if !meta::is_audio(&path) || paths::is_scratch(&path) {
+            continue;
+        }
+        let there = meta::read(&path).ok()?;
+        if name(&there) != want || ours.contains(&disc(&there)) {
+            return None;
+        }
+        joined = true;
+    }
+    joined.then(|| ours.first().copied()).flatten()
+}
+
+/// `cover.jpg` as `cover (disc 2).jpg`.
+fn beside(path: &Path, disc: u32) -> PathBuf {
+    let stem = path.file_stem().unwrap_or_default().to_string_lossy();
+    let ext = path
+        .extension()
+        .map(|e| format!(".{}", e.to_string_lossy()))
+        .unwrap_or_default();
+    path.with_file_name(format!("{stem} (disc {disc}){ext}"))
 }
 
 /// Carry out a plan from [`plan_move`], keeping the index in step, then
@@ -709,6 +755,53 @@ replace:
         assert_eq!(std::fs::read(&moves[1].to).unwrap(), b"someone else");
         let r = lib.update(&lib_root).unwrap();
         assert_eq!((r.removed, r.changed), (0, 0), "the index never moved");
+    }
+
+    /// Two folders of "Swan Lake", each with a cover, the second holding
+    /// `disc`; renamed to one album.
+    async fn join(disc: u32) -> (tempfile::TempDir, Library, ModifyReport) {
+        let root = tempfile::tempdir().unwrap();
+        let cfg = config(root.path());
+        let lib_root = root.path().join("lib");
+        for (n, title, d) in [(1, "Scene", 1), (2, "Waltz", disc)] {
+            let dir = lib_root.join(format!("Lenard/(1994) Swan Lake {n} [WAV]"));
+            let path = dir.join(format!("0{d}01. Lenard - {title}.wav"));
+            file(&path, "Lenard", &format!("Swan Lake {n}"), title, 1);
+            meta::set(&path, &[("disc".into(), Some(d.to_string()))]).unwrap();
+            std::fs::write(dir.join("cover.jpg"), format!("cover {n}")).unwrap();
+        }
+        let mut lib = Library::in_memory().unwrap();
+        lib.update(&lib_root).unwrap();
+        let query = Query::parse(&["album:swan"]).unwrap();
+        let changes = [("album".to_string(), Some("Swan Lake".to_string()))];
+        let report = modify(&cfg, &mut lib, &query, true, &changes, false)
+            .await
+            .unwrap();
+        (root, lib, report)
+    }
+
+    #[tokio::test]
+    async fn discs_filed_apart_join_in_one_folder_and_keep_both_covers() {
+        let (root, lib, report) = join(2).await;
+        assert!(report.left.is_empty(), "{:?}", report.left);
+        let artist = root.path().join("lib/Lenard");
+        let dir = artist.join("(1994) Swan Lake [WAV]");
+        assert_eq!(album_of(&lib, &dir).items.len(), 2);
+        assert_eq!(std::fs::read(dir.join("cover.jpg")).unwrap(), b"cover 1");
+        assert_eq!(
+            std::fs::read(dir.join("cover (disc 2).jpg")).unwrap(),
+            b"cover 2"
+        );
+        assert_eq!(std::fs::read_dir(artist).unwrap().count(), 1);
+    }
+
+    #[tokio::test]
+    async fn folders_holding_the_same_disc_do_not_join() {
+        let (root, _, report) = join(1).await;
+        assert_eq!(report.left.len(), 1);
+        assert!(report.left[0].1.contains("cover.jpg already exists"));
+        let left = root.path().join("lib/Lenard/(1994) Swan Lake 2 [WAV]");
+        assert!(left.join("cover.jpg").exists());
     }
 
     #[tokio::test]

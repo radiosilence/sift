@@ -298,7 +298,9 @@ instead of disambiguated.
 - **Changing the library is album-at-a-time and planned first.** `move` and
   `duplicates --bin` check every destination before any file moves and leave
   an album alone rather than move part of it. Duplicates are moved to a bin,
-  not deleted.
+  not deleted. Discs of one album filed in separate folders join when
+  their tags name one album and artist and no disc is in both; a cover whose
+  name is taken is kept as `cover (disc 2).jpg`.
 
 Many of these came from koan, where each was a bug first.
 

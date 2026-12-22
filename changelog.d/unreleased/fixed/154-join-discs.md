@@ -1,0 +1,1 @@
+- **Discs of one album join in one folder.** Moving a disc into the folder that holds the others was refused when both had a file of the same name, usually `cover.jpg`. The second is now kept beside the first as `cover (disc 2).jpg`. Folders that share a disc number, or whose tags name different albums or album artists, are refused as before.
