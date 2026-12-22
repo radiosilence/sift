@@ -207,7 +207,8 @@ async fn a_track_names_its_own_performers_where_they_are_not_the_albums() {
     // Concertgebouw Orchestra, Sir Colin Davis, Antal Doráti".
     let root = tempfile::tempdir().unwrap();
     let (dir, tracks) = reimport(root.path(), &fixture("mb-dvorak-concerto.json"), None).await;
-    assert!(dir.starts_with("Antonín Dvořák"), "{}", dir.display());
+    let album = "Antonín Dvořák; Heinrich Schiff, Koninklijk Concertgebouworkest, Sir Colin Davis, Antal Doráti";
+    assert!(dir.starts_with(album), "{}", dir.display());
     assert_eq!(tracks.len(), 7);
     assert_eq!(
         tracks[0].artist.as_deref(),
@@ -221,12 +222,7 @@ async fn a_track_names_its_own_performers_where_they_are_not_the_albums() {
     );
     assert_eq!(tracks[3].conductors, names(&["Antal Doráti"]));
     for t in &tracks {
-        assert_eq!(
-            t.album_artist.as_deref(),
-            Some(
-                "Antonín Dvořák; Heinrich Schiff, Koninklijk Concertgebouworkest, Sir Colin Davis, Antal Doráti"
-            )
-        );
+        assert_eq!(t.album_artist.as_deref(), Some(album));
         assert_eq!(t.composers, names(&["Antonín Dvořák"]));
     }
 }
