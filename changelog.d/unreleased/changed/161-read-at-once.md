@@ -1,0 +1,1 @@
+- **The files of an album are read eight at once.** On a hard disk, a long album is listed in under half the time.
