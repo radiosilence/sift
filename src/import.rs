@@ -2808,9 +2808,11 @@ async fn read_dir(dir: &Path) -> Result<Vec<Track>, ImportError> {
         if files.is_empty() {
             return Err(ImportError::Empty(dir));
         }
-        files
-            .iter()
-            .map(|p| meta::read(p).map_err(ImportError::from))
+        // Each read waits on the disk or the share more than on the CPU.
+        const AT_ONCE: usize = 8;
+        crate::par::map(&files, AT_ONCE, |p| meta::read(p))
+            .into_iter()
+            .map(|read| Ok(read.expect("a panic in the parser is an error of its file")?))
             .collect()
     })
     .await
