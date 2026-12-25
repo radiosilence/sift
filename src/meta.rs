@@ -92,14 +92,12 @@ fn lofty<E: std::error::Error + Send + Sync + 'static>(
 /// lofty refuses any tag that would allocate past a global cap, 16 MB by
 /// default — small enough that one record with 4000×4000 art in its Vorbis
 /// comments fails to parse at all. The cap exists to stop a hostile file
-/// exhausting memory, which 256 MB still does.
+/// exhausting memory, which 256 MB still does. It keeps the cap for each
+/// thread, and files are read on many, so this is said before every read.
 fn raise_allocation_limit() {
-    static ONCE: std::sync::Once = std::sync::Once::new();
-    ONCE.call_once(|| {
-        lofty::config::apply_global_options(
-            lofty::config::GlobalOptions::new().allocation_limit(256 * 1024 * 1024),
-        );
-    });
+    lofty::config::apply_global_options(
+        lofty::config::GlobalOptions::new().allocation_limit(256 * 1024 * 1024),
+    );
 }
 
 /// Read one file's tags. A corrupt tag can panic inside the parser; that is
@@ -1518,6 +1516,35 @@ mod tests {
         assert_eq!(lyrics.len(), 1);
         assert_eq!(&lyrics[0].language, b"XXX");
         assert_eq!(lyrics[0].content, "words");
+    }
+
+    #[test]
+    fn a_tag_past_the_cap_of_lofty_is_read_on_every_thread() {
+        let chunk = |name: &[u8; 4], content: &[u8]| {
+            let size = (content.len() as u32).to_le_bytes();
+            [name.as_slice(), &size, content].concat()
+        };
+        let mut title = b"The title".to_vec();
+        title.resize(18 * 1024 * 1024, 0);
+        let info = [b"INFO".as_slice(), &chunk(b"INAM", &title)].concat();
+        let mut format = Vec::new();
+        for field in [1u16, 1, 8000, 0, 16000, 0, 2, 16] {
+            format.extend_from_slice(&field.to_le_bytes());
+        }
+        let chunks = [
+            b"WAVE".to_vec(),
+            chunk(b"fmt ", &format),
+            chunk(b"LIST", &info),
+            chunk(b"data", &[0; 16000]),
+        ];
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("long.wav");
+        std::fs::write(&path, chunk(b"RIFF", &chunks.concat())).unwrap();
+        for _ in 0..2 {
+            let path = path.clone();
+            let track = std::thread::spawn(move || read(&path)).join().unwrap();
+            assert_eq!(track.unwrap().title.as_deref(), Some("The title"));
+        }
     }
 
     /// A Vorbis comment crediting each artist by repeating `ARTIST`.
