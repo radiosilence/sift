@@ -1,0 +1,1 @@
+- **A file with more than 16 MB in its tags is read whichever thread reads it.** The cap was raised for one thread alone, so a scan of the library could refuse such a file.
