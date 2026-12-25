@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.18.2
+
+### Changed
+
+- **The files of an album are read eight at once.** On a hard disk, a long album is listed in under half the time.
+
+### Fixed
+
+- **A file with more than 16 MB in its tags is read whichever thread reads it.** The cap was raised for one thread alone, so a scan of the library could refuse such a file.
+
 ## 0.18.1
 
 ### Internal
