@@ -14,7 +14,7 @@ Music tagger and library organiser, published to crates.io as `sift-music`. koan
 
 ## Releasing
 
-`mise run release patch|minor|major` (or an exact `X.Y.Z`) branches from main, bumps `Cargo.toml`, `Cargo.lock` and the README's dependency line, turns the unreleased fragments into the version and opens the release PR; `gh workflow run release.yml` does the same from CI. Merging it is the release: CI publishes the crate, then the GitHub release with the Linux binaries and the changelog section as notes, then attaches the macOS binary once its build finishes, then the Homebrew formula. A push releases only when it changes the version; `gh workflow run ci-cd.yml` on main retries a release that failed part way; a macOS build that fails after the release is out is retried with `gh run rerun <id> --failed` on the release run.
+`mise run release patch|minor|major` (or an exact `X.Y.Z`) branches from main, bumps `Cargo.toml`, `Cargo.lock` and the README's dependency line, turns the unreleased fragments into the version and opens the release PR; `gh workflow run release.yml` does the same from CI. Merging it is the release: CI publishes the crate, then the GitHub release with the Linux binaries and the changelog section as notes, then attaches the macOS binary once its build finishes, then the Homebrew formula. A push releases only when it changes the version; `gh workflow run ci-cd.yml` on main retries a release that failed part way; a macOS build that fails after the release is out is retried with `gh run rerun <id> --failed` on the release run. The crate job runs in the `crates-io` environment, which only `main` may use and which crates.io requires, so no other branch can publish.
 
 ## CI
 
