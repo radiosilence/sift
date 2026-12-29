@@ -640,11 +640,75 @@ fn misspelled(a: &str, b: &str) -> bool {
         && strsim::levenshtein(short, long) == 1
 }
 
+/// Whether two titles may credit these guests and name one recording: the same
+/// ones, or none in one title. Nothing marks where a name ends and a version
+/// begins ("feat. Foo Remix"), so a credit that may hold a version is not left
+/// out. Its first word is a name: "Clean Bandit".
+fn same_guests(a: &[String], b: &[String]) -> bool {
+    const VERSIONS: &[&str] = &[
+        "acapella",
+        "acappella",
+        "acoustic",
+        "alternate",
+        "alternative",
+        "bootleg",
+        "capella",
+        "cappella",
+        "censored",
+        "clean",
+        "demo",
+        "demos",
+        "dub",
+        "dubs",
+        "edit",
+        "edited",
+        "edits",
+        "explicit",
+        "extended",
+        "inst",
+        "instr",
+        "instrumental",
+        "instrumentals",
+        "karaoke",
+        "live",
+        "mix",
+        "mixes",
+        "mono",
+        "orchestral",
+        "piano",
+        "remaster",
+        "remastered",
+        "remix",
+        "remixed",
+        "remixes",
+        "reprise",
+        "rework",
+        "rmx",
+        "session",
+        "sessions",
+        "slowed",
+        "sped",
+        "stereo",
+        "unplugged",
+        "version",
+        "vip",
+        "vivo",
+        "vocal",
+    ];
+    let is_version =
+        |w: &String| VERSIONS.contains(&w.as_str()) || w.contains(|c: char| c.is_ascii_digit());
+    match (a, b) {
+        ([], guests) | (guests, []) => !guests.iter().skip(1).any(is_version),
+        _ => a == b,
+    }
+}
+
 /// Whether two titles name one recording: the same words in the same order,
 /// so that any word only one of them has, known or not, makes it another
 /// version. A word may be [`misspelled`] before the first break in the title;
-/// after it, where remixers and takes are named, it may not. Guests may be
-/// credited in one title alone. A missing title names none.
+/// after it, where remixers and takes are named, it may not. The guests
+/// credited are compared apart, by [`same_guests`]. A missing title names no
+/// recording.
 fn close_titles(a: &Option<String>, b: &Option<String>) -> bool {
     let (Some(a), Some(b)) = (stated(a), stated(b)) else {
         return false;
@@ -656,7 +720,7 @@ fn close_titles(a: &Option<String>, b: &Option<String>) -> bool {
     let main = a.main.min(b.main);
     !a.words.is_empty()
         && a.words.len() == b.words.len()
-        && (a.guests.is_empty() || b.guests.is_empty() || a.guests == b.guests)
+        && same_guests(&a.guests, &b.guests)
         && (a.words.iter().zip(&b.words).enumerate())
             .all(|(i, (a, b))| a == b || i < main && misspelled(a, b))
 }
@@ -664,7 +728,8 @@ fn close_titles(a: &Option<String>, b: &Option<String>) -> bool {
 /// An album's title without the brackets at its end that say only how it was
 /// issued: "Monster (25th Anniversary Edition)" is "Monster". A bracket with
 /// any other word in it is part of the title, since it may tell one version of
-/// the music from another: "Red (Taylor's Version)" is not "Red".
+/// the music from another: "Red (Taylor's Version)" is not "Red". So is one
+/// that only dates it, as each year's album in a series is.
 fn album_name(title: &str) -> String {
     const ISSUE: &[&str] = &[
         "deluxe",
@@ -673,7 +738,6 @@ fn album_name(title: &str) -> String {
         "collectors",
         "expanded",
         "anniversary",
-        "edition",
         "remaster",
         "remastered",
         "reissue",
@@ -690,11 +754,12 @@ fn album_name(title: &str) -> String {
         "flac",
         "24bit",
     ];
-    // A year or "25th". "2" may be the second of two discs.
-    let is_number = |w: &str| {
+    let is_issue = |w: &String| ISSUE.contains(&w.as_str());
+    // "Edition", a year or "25th". "2" may be the second of two discs.
+    let is_beside = |w: &String| {
         let after = w.trim_start_matches(|c: char| c.is_ascii_digit());
         let ordinal = ["st", "nd", "rd", "th"].contains(&after);
-        after.len() < w.len() && (ordinal || after.is_empty() && w.len() == 4)
+        w == "edition" || after.len() < w.len() && (ordinal || after.is_empty() && w.len() == 4)
     };
     let mut name = title.trim();
     while let Some(open) = match name.chars().last() {
@@ -702,8 +767,10 @@ fn album_name(title: &str) -> String {
         Some(']') => name.rfind('['),
         _ => None,
     } {
-        let issue = words(&name[open..]);
-        if open == 0 || !(issue.iter()).all(|w| ISSUE.contains(&w.as_str()) || is_number(w)) {
+        let words = words(&name[open..]);
+        let issued =
+            words.iter().any(is_issue) && words.iter().all(|w| is_issue(w) || is_beside(w));
+        if open == 0 || !issued {
             break;
         }
         name = name[..open].trim_end();
@@ -749,9 +816,9 @@ fn holds(keep: &Album, other: &Album) -> bool {
     })
 }
 
-/// The same music tagged differently: the same number of tracks, each the [`same_recording`], in order. What pairs two copies whose
-/// album artist is spelled differently, or whose track titles are, which the
-/// exact key cannot.
+/// The same music tagged differently: the same number of tracks, each the
+/// [`same_recording`], in order. What pairs two copies whose album artist is
+/// spelled differently, or whose track titles are, which the exact key cannot.
 fn same_music(a: &Album, b: &Album) -> bool {
     let (a, b) = (in_order(a), in_order(b));
     a.len() == b.len() && a.iter().zip(&b).all(|(x, y)| same_recording(x, y))
@@ -1440,6 +1507,8 @@ replace:
                 "Untrue (Live in Paris Edition)",
             ),
             ("Untrue (CD 1)", "Untrue (CD 2)"),
+            ("Untrue (1999)", "Untrue (2000)"),
+            ("Untrue (1999 Edition)", "Untrue (2000 Edition)"),
             ("(Deluxe)", "(Expanded)"),
         ];
         assert_eq!(misjudged(false, same, &two), NONE);
@@ -1508,6 +1577,13 @@ replace:
             // A version beside the guests.
             ("Song", "Song (feat. Foo, Sped Up)"),
             ("Song", "Song (feat. Foo - Live)"),
+            ("Song", "Song (feat. Foo Remix)"),
+            ("Song", "Song ft. Foo Instrumental"),
+            ("Song", "Song feat. Foo Live"),
+            ("Song", "Song (feat. Foo Live at Wembley)"),
+            ("Song", "Song (feat. Foo V.I.P.)"),
+            ("Song", "Song (feat. Foo A Cappella)"),
+            ("Song", "Song ft. Foo Pt. 2"),
             ("Song (feat. Foo)", "Song (feat. Foo Remix)"),
             ("Song (feat. Foo)", "Song (feat. Foo) [Instrumental]"),
         ];
