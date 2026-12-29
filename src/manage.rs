@@ -611,7 +611,33 @@ impl Title {
         });
         // "One Ft." is no length, but "Number One ft. Foo" is common.
         const NUMBERS: &[&str] = &[
-            "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "hundred",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "eleven",
+            "twelve",
+            "thirteen",
+            "fourteen",
+            "fifteen",
+            "sixteen",
+            "seventeen",
+            "eighteen",
+            "nineteen",
+            "twenty",
+            "thirty",
+            "forty",
+            "fifty",
+            "sixty",
+            "seventy",
+            "eighty",
+            "ninety",
+            "hundred",
             "thousand",
         ];
         let mut guests = Vec::new();
@@ -1619,6 +1645,7 @@ replace:
             // Words that look like a guest credit.
             ("6", "6 Ft. Deep"),
             ("Six", "Six Ft. Under"),
+            ("Twenty", "Twenty Ft. Tall"),
             ("No Small", "No Small Feat."),
             ("No Small Feat", "No Small Feat Indeed"),
             // Numbers.
