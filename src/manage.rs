@@ -583,13 +583,10 @@ fn stated(tag: &Option<String>) -> Option<&str> {
 
 /// `text` in words, "V.I.P." and "Don't" each being one.
 fn words(text: &str) -> Vec<String> {
-    let whole = text.replace(['.', '\'', '\u{2019}'], "");
-    // One at a time, since a leading "the" is dropped from a longer text.
-    let plain = whole.split_whitespace().map(matching::normalise);
-    plain
-        .flat_map(|w| w.split(' ').map(String::from).collect::<Vec<_>>())
-        .filter(|w| !w.is_empty())
-        .collect()
+    let text = text.replace(['.', '\'', '\u{2019}'], "");
+    // After another word, since a "the" that comes first is dropped.
+    let plain = matching::normalise(&format!("a {text}"));
+    plain.split(' ').skip(1).map(String::from).collect()
 }
 
 /// A track title as [`close_titles`] compares it.
@@ -603,14 +600,61 @@ struct Title {
 
 impl Title {
     fn read(title: &str) -> Self {
-        // To the next break, since a version may follow the names. A hyphen
-        // within a name is none.
-        static GUESTS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-            regex::Regex::new(r"(?i)\b(?:feat|ft|featuring)\b((?:[\w\s.'\u{2019}&]|\b-\b)*)")
-                .expect("static regex")
+        // The names run to the next break, since a version may follow them. A
+        // hyphen within a name is none.
+        static CREDIT: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+            regex::Regex::new(
+                r"(?ix) (?<bracket> [(\[\u{ff08}] \s* )? \b (?:feat|ft|featuring) \b (?<stop> \. )?
+                (?<names> [\s'\u{2019}]* \w (?: [\w\s.'\u{2019}&] | \b-\b )* )",
+            )
+            .expect("static regex")
         });
-        let guests = GUESTS.captures_iter(title).flat_map(|c| words(&c[1]));
-        let song = GUESTS.replace_all(title, " ");
+        // "One Ft." is no length, but "Number One ft. Foo" is common.
+        const NUMBERS: &[&str] = &[
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "eleven",
+            "twelve",
+            "thirteen",
+            "fourteen",
+            "fifteen",
+            "sixteen",
+            "seventeen",
+            "eighteen",
+            "nineteen",
+            "twenty",
+            "thirty",
+            "forty",
+            "fifty",
+            "sixty",
+            "seventy",
+            "eighty",
+            "ninety",
+            "hundred",
+            "thousand",
+        ];
+        let mut guests = Vec::new();
+        let song = CREDIT.replace_all(title, |c: &regex::Captures| {
+            // Unmarked, it may be a word of the title: "No Small Feat", "6 Ft.".
+            let before = words(&title[..c.get(0).map_or(0, |m| m.start())]);
+            let after_number = before.last().is_some_and(|w| {
+                w.ends_with(|c: char| c.is_ascii_digit()) || NUMBERS.contains(&w.as_str())
+            });
+            let is_credit =
+                c.name("bracket").is_some() || c.name("stop").is_some() && !after_number;
+            if !is_credit {
+                return c[0].to_string();
+            }
+            guests.extend(words(&c["names"]));
+            " ".to_string()
+        });
         let is_break = |c: char| {
             let mark = unicode_normalization::char::is_combining_mark(c);
             !(c.is_alphanumeric() || c.is_whitespace() || mark || ".'\u{2019}".contains(c))
@@ -620,7 +664,7 @@ impl Title {
         Self {
             main: main.len(),
             words: main.into_iter().chain(words(rest)).collect(),
-            guests: guests.collect(),
+            guests,
         }
     }
 }
@@ -778,14 +822,43 @@ fn album_name(title: &str) -> String {
     matching::normalise(name)
 }
 
+/// Who a track is by, for telling two copies: its album artist, or else its
+/// own. "Various Artists" names nobody.
+fn artist(track: &meta::Track) -> Option<&str> {
+    let is_named =
+        |a: &&str| matching::normalise(crate::musicbrainz::various(a)) != "various artists";
+    let credits = [&track.album_artist, &track.artist];
+    credits.into_iter().filter_map(stated).find(is_named)
+}
+
+/// Whether two credits may name one artist: the same words, or every name in
+/// one also in the other, as "Burial" is in "Burial & Four Tet". Whole names,
+/// since "Queen" is not "Queen Latifah".
+fn same_artist(a: &str, b: &str) -> bool {
+    let names = |credit| -> Vec<String> {
+        let names = crate::credits::names(credit).map(matching::normalise);
+        names.filter(|n| !n.is_empty()).collect()
+    };
+    let within = |a: &[String], b: &[String]| !a.is_empty() && a.iter().all(|n| b.contains(n));
+    let (some, others) = (names(a), names(b));
+    a.eq_ignore_ascii_case(b)
+        || !some.is_empty() && words(a) == words(b)
+        || within(&some, &others)
+        || within(&others, &some)
+}
+
 /// Whether two files hold one recording: the same MusicBrainz recording id
-/// where both have one, a close title otherwise, and the same length either
-/// way. A length that could not be read matches nothing.
+/// where both have one, a close title by the [`same_artist`] otherwise, and
+/// the same length either way. A length that could not be read matches
+/// nothing, and nor does a file that names no artist.
 fn same_recording(a: &Item, b: &Item) -> bool {
     let (a, b) = (&a.track, &b.track);
     let same_name = match (&a.mb_recording_id, &b.mb_recording_id) {
         (Some(a), Some(b)) => a == b,
-        _ => close_titles(&a.title, &b.title),
+        _ => {
+            let by = artist(a).zip(artist(b));
+            close_titles(&a.title, &b.title) && by.is_some_and(|(a, b)| same_artist(a, b))
+        }
     };
     same_name
         && !a.duration.is_zero()
@@ -1530,6 +1603,7 @@ replace:
             ("Song", "Song (feat. Foo)"),
             ("Song", "Song (feat. Clean Bandit)"),
             ("Song", "Song \u{ff08}feat. Foo\u{ff09}"),
+            ("Song", "Song (feat Foo)"),
             ("Song", "Song ft. Jay-Z"),
             ("Song ft. Foo (Dub)", "Song (Dub) [feat. Foo]"),
         ];
@@ -1567,6 +1641,13 @@ replace:
                 "Song \u{ff08}Foo Remix\u{ff09}",
                 "Song \u{ff08}Bar Remix\u{ff09}",
             ),
+            ("Song (The-Foo)", "Song (Foo)"),
+            // Words that look like a guest credit.
+            ("6", "6 Ft. Deep"),
+            ("Six", "Six Ft. Under"),
+            ("Twenty", "Twenty Ft. Tall"),
+            ("No Small", "No Small Feat."),
+            ("No Small Feat", "No Small Feat Indeed"),
             // Numbers.
             ("Song 1", "Song 2"),
             ("Song Take 1", "Song Take 2"),
@@ -1623,6 +1704,90 @@ replace:
         };
         assert_eq!(with(12), ["other"]);
         assert!(with(5).is_empty(), "both are like one track of the kept");
+    }
+
+    #[test]
+    fn copies_name_an_artist_in_common() {
+        // Each side is an album artist and a track artist, "" for no tag.
+        let copies = |a: (&str, &str), b: (&str, &str), album: &str, recording: Option<&str>| {
+            let spare = spares(|lib| {
+                for (dir, album, by) in [("x", "Stay", a), ("y", album, b)] {
+                    std::fs::create_dir_all(lib.join(dir)).unwrap();
+                    let path = lib.join(dir).join("1.wav");
+                    crate::library::tests::wav(&path, 44_100 * 4);
+                    let tags = Tags {
+                        title: "Stay".into(),
+                        album: album.into(),
+                        album_artist: by.0.into(),
+                        artist: by.1.into(),
+                        mb_recording_id: recording.map(String::from),
+                        ..Default::default()
+                    };
+                    meta::write(&path, &tags, None, false).unwrap();
+                    for (field, value) in [("albumartist", by.0), ("artist", by.1)] {
+                        if value.is_empty() {
+                            meta::set(&path, &[(field.into(), None)]).unwrap();
+                        }
+                    }
+                }
+            });
+            spare.len() == 1
+        };
+        let mut wrong = Vec::new();
+        // Under one title, albums with equal artists share the exact key.
+        for album in ["Stay", "Stay (Deluxe Edition)"] {
+            for (a, b, expected) in [
+                (("Foo", "Foo"), ("Bar", "Bar"), false),
+                (("DJ Foo", ""), ("DJ Bar", ""), false),
+                (("", "Foo"), ("", "Bar"), false),
+                (("", ""), ("", ""), false),
+                (("Foo", "Foo"), ("", ""), false),
+                (("Foo", "Foo"), ("", "Foo"), true),
+                (("Burial", "Burial"), ("Burial & Four Tet", ""), true),
+                (
+                    ("Various Artists", "Foo"),
+                    ("Various Artists", "Bar"),
+                    false,
+                ),
+                (("Various Artists", ""), ("Various Artists", ""), false),
+                (("Various", "VA"), ("Various", "VA"), false),
+                (("Various Artists", "Foo"), ("VA", "Foo"), true),
+            ] {
+                if copies(a, b, album, None) != expected {
+                    wrong.push(format!("{a:?} / {b:?}, {album}: not {expected}"));
+                }
+                if !copies(a, b, album, Some("recording")) {
+                    wrong.push(format!("{a:?} / {b:?}, {album}: one recording"));
+                }
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:#?}");
+    }
+
+    #[test]
+    fn an_artist_is_told_by_whole_names() {
+        let one = [
+            ("Beyonc\u{e9}", "BEYONCE"),
+            ("Jay-Z", "Jay Z"),
+            ("The Foos", "Foos, The"),
+            ("Burial", "Burial & Four Tet"),
+            ("Burial & Four Tet", "Four Tet, Burial"),
+            ("Foo feat. Bar", "Foo"),
+            ("Foo", "Foo and the Bars"),
+            ("Earth, Wind & Fire", "Earth Wind and Fire"),
+            ("!!!", "!!!"),
+        ];
+        assert_eq!(misjudged(true, same_artist, &one), NONE);
+        let two = [
+            ("Foo", "Bar"),
+            ("DJ Foo", "DJ Bar"),
+            ("Queen", "Queen Latifah"),
+            ("The The", "The Foos"),
+            ("Foo & Bar", "Foo & Baz"),
+            ("Malcolm X", "Malcolm"),
+            ("!!!", "???"),
+        ];
+        assert_eq!(misjudged(false, same_artist, &two), NONE);
     }
 
     #[tokio::test]

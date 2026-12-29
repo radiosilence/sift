@@ -526,7 +526,7 @@ impl MbError {
 
 /// Taggers abbreviate; MusicBrainz credits every compilation to one artist
 /// spelled in full.
-fn various(artist: &str) -> &str {
+pub(crate) fn various(artist: &str) -> &str {
     match crate::matching::normalise(artist).as_str() {
         "va" | "v a" | "various" | "various artist" => "Various Artists",
         _ => artist,

@@ -1,0 +1,1 @@
+- **`duplicates` no longer takes words of a title for a guest credit.** "6 Ft. Deep" passed for "6" and "No Small Feat Indeed" for "No Small Feat". "Feat", "ft" and "featuring" now start a credit only in a bracket, or with a full stop and not after a number. "Foo (The-Bar)" is no longer taken for "Foo (Bar)" either.
