@@ -573,10 +573,6 @@ fn why(keep: (bool, usize, u32, u8, bool), other: (bool, usize, u32, u8, bool)) 
     }
 }
 
-/// How far apart two track titles may be and still name one recording:
-/// "Dark Thing" and "Dark Ting", "VIP" and "V.I.P".
-const TITLE_DISTANCE: f64 = 0.3;
-
 /// How far apart two copies of one track may be in length.
 const LENGTH_SLACK: std::time::Duration = std::time::Duration::from_secs(3);
 
@@ -585,91 +581,134 @@ fn stated(tag: &Option<String>) -> Option<&str> {
     tag.as_deref().map(str::trim).filter(|t| !t.is_empty())
 }
 
-/// Words that name a version of a song or an album, each with its other
-/// spellings.
-const VERSIONS: &[&[&str]] = &[
-    &["instrumental", "instrumentals", "instr", "inst"],
-    &["acapella", "acapellas", "acappella", "acappellas"],
-    &["karaoke"],
-    &["remix", "remixes", "remixed", "rmx"],
-    &["mix", "mixes"],
-    &["edit", "edits"],
-    &["rework"],
-    &["bootleg"],
-    &["vip"],
-    &["dub", "dubs"],
-    &["live"],
-    &["acoustic"],
-    &["unplugged"],
-    &["session", "sessions"],
-    &["demo", "demos"],
-    &["alternate", "alternative"],
-    &["extended"],
-    &["orchestral"],
-    &["reprise"],
-    &["mono"],
-    &["stereo"],
-    &["clean"],
-    &["explicit"],
-];
-
-/// A title in words, "V.I.P.", "Don't" and "A Cappella" each being one.
-fn words(title: &str) -> Vec<String> {
-    let whole = title.replace(['.', '\'', '\u{2019}'], "");
-    let plain = format!(" {}", matching::normalise(&whole))
-        .replace(" a capella", " acapella")
-        .replace(" a cappella", " acappella");
-    plain.split_whitespace().map(String::from).collect()
+/// `text` in words, "V.I.P." and "Don't" each being one.
+fn words(text: &str) -> Vec<String> {
+    let whole = text.replace(['.', '\'', '\u{2019}'], "");
+    // One at a time, since a leading "the" is dropped from a longer text.
+    let plain = whole.split_whitespace().map(matching::normalise);
+    plain
+        .flat_map(|w| w.split(' ').map(String::from).collect::<Vec<_>>())
+        .filter(|w| !w.is_empty())
+        .collect()
 }
 
-fn version(word: &str) -> Option<usize> {
-    VERSIONS.iter().position(|named| named.contains(&word))
+/// A track title as [`close_titles`] compares it.
+struct Title {
+    /// Its words, without the guests.
+    words: Vec<String>,
+    /// How many of them come before its first bracket, dash or other break.
+    main: usize,
+    guests: Vec<String>,
 }
 
-/// The versions a title names, in the order of [`VERSIONS`].
-fn versions(title: &str) -> Vec<usize> {
-    let mut named: Vec<usize> = words(title).iter().filter_map(|w| version(w)).collect();
-    named.sort_unstable();
-    named
+impl Title {
+    fn read(title: &str) -> Self {
+        // To the next break, since a version may follow the names. A hyphen
+        // within a name is none.
+        static GUESTS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+            regex::Regex::new(r"(?i)\b(?:feat|ft|featuring)\b((?:[\w\s.'\u{2019}&]|\b-\b)*)")
+                .expect("static regex")
+        });
+        let guests = GUESTS.captures_iter(title).flat_map(|c| words(&c[1]));
+        let song = GUESTS.replace_all(title, " ");
+        let is_break = |c: char| {
+            let mark = unicode_normalization::char::is_combining_mark(c);
+            !(c.is_alphanumeric() || c.is_whitespace() || mark || ".'\u{2019}".contains(c))
+        };
+        let (main, rest) = song.split_at(song.find(is_break).unwrap_or(song.len()));
+        let main = words(main);
+        Self {
+            main: main.len(),
+            words: main.into_iter().chain(words(rest)).collect(),
+            guests: guests.collect(),
+        }
+    }
 }
 
-/// Whether two titles name one version of a song: they have the same words
-/// from [`VERSIONS`], and what either says in brackets or after a dash, which
-/// tells one remix, concert or take from another, is somewhere in the other.
-/// A guest credited there is no version.
-fn same_version(a: &str, b: &str) -> bool {
-    let alike = |a: &str, b: &str| {
-        let numbered = [a, b].iter().any(|w| w.contains(char::is_numeric));
-        a == b || !numbered && strsim::normalized_levenshtein(a, b) >= 1.0 - TITLE_DISTANCE
-    };
-    let is_guest = |part: &[String]| {
-        let first = part.first().map(String::as_str);
-        matches!(first, Some("feat" | "ft" | "featuring"))
-    };
-    let within = |title: &str, other: &str| {
-        let other = words(other);
-        title
-            .replace(['\u{2013}', '\u{2014}'], "-")
-            .split(['(', ')', '[', ']'])
-            .flat_map(|part| part.split(" - "))
-            .skip(1)
-            .map(words)
-            .filter(|part| !is_guest(part))
-            .flatten()
-            .filter(|word| version(word).is_none())
-            .all(|word| other.iter().any(|o| alike(&word, o)))
-    };
-    versions(a) == versions(b) && within(a, b) && within(b, a)
+/// Whether one word is the other with a letter left out: "Ting" and "Thing",
+/// "Mornin" and "Morning". Another letter in its place makes another word
+/// ("Mark" and "Park"), as any change does to a short word or a number, Roman
+/// ones included.
+fn misspelled(a: &str, b: &str) -> bool {
+    let (short, long) = if a.len() < b.len() { (a, b) } else { (b, a) };
+    let is_number = |w: &str| w.chars().all(|c| "ivxlcdm".contains(c));
+    long.len() >= 5
+        && long.len() == short.len() + 1
+        && [short, long]
+            .iter()
+            .all(|w| w.chars().all(|c| c.is_ascii_alphabetic()) && !is_number(w))
+        && strsim::levenshtein(short, long) == 1
 }
 
-/// Whether two titles name one recording: close in spelling, and the same
-/// version. A missing title names none.
+/// Whether two titles name one recording: the same words in the same order,
+/// so that any word only one of them has, known or not, makes it another
+/// version. A word may be [`misspelled`] before the first break in the title;
+/// after it, where remixers and takes are named, it may not. Guests may be
+/// credited in one title alone. A missing title names none.
 fn close_titles(a: &Option<String>, b: &Option<String>) -> bool {
     let (Some(a), Some(b)) = (stated(a), stated(b)) else {
         return false;
     };
-    a.eq_ignore_ascii_case(b)
-        || matching::string_distance(a, b) <= TITLE_DISTANCE && same_version(a, b)
+    if a.eq_ignore_ascii_case(b) {
+        return true;
+    }
+    let (a, b) = (Title::read(a), Title::read(b));
+    let main = a.main.min(b.main);
+    !a.words.is_empty()
+        && a.words.len() == b.words.len()
+        && (a.guests.is_empty() || b.guests.is_empty() || a.guests == b.guests)
+        && (a.words.iter().zip(&b.words).enumerate())
+            .all(|(i, (a, b))| a == b || i < main && misspelled(a, b))
+}
+
+/// An album's title without the brackets at its end that say only how it was
+/// issued: "Monster (25th Anniversary Edition)" is "Monster". A bracket with
+/// any other word in it is part of the title, since it may tell one version of
+/// the music from another: "Red (Taylor's Version)" is not "Red".
+fn album_name(title: &str) -> String {
+    const ISSUE: &[&str] = &[
+        "deluxe",
+        "special",
+        "limited",
+        "collectors",
+        "expanded",
+        "anniversary",
+        "edition",
+        "remaster",
+        "remastered",
+        "reissue",
+        "reissued",
+        "bonus",
+        "track",
+        "tracks",
+        "digital",
+        "vinyl",
+        "cd",
+        "lp",
+        "ep",
+        "web",
+        "flac",
+        "24bit",
+    ];
+    // A year or "25th". "2" may be the second of two discs.
+    let is_number = |w: &str| {
+        let after = w.trim_start_matches(|c: char| c.is_ascii_digit());
+        let ordinal = ["st", "nd", "rd", "th"].contains(&after);
+        after.len() < w.len() && (ordinal || after.is_empty() && w.len() == 4)
+    };
+    let mut name = title.trim();
+    while let Some(open) = match name.chars().last() {
+        Some(')') => name.rfind('('),
+        Some(']') => name.rfind('['),
+        _ => None,
+    } {
+        let issue = words(&name[open..]);
+        if open == 0 || !(issue.iter()).all(|w| ISSUE.contains(&w.as_str()) || is_number(w)) {
+            break;
+        }
+        name = name[..open].trim_end();
+    }
+    matching::normalise(name)
 }
 
 /// Whether two files hold one recording: the same MusicBrainz recording id
@@ -710,8 +749,7 @@ fn holds(keep: &Album, other: &Album) -> bool {
     })
 }
 
-/// The same music tagged differently: the same album title and number of
-/// tracks, each the [`same_recording`], in order. What pairs two copies whose
+/// The same music tagged differently: the same number of tracks, each the [`same_recording`], in order. What pairs two copies whose
 /// album artist is spelled differently, or whose track titles are, which the
 /// exact key cannot.
 fn same_music(a: &Album, b: &Album) -> bool {
@@ -724,9 +762,9 @@ fn same_music(a: &Album, b: &Album) -> bool {
 /// case-insensitively, so two editions with different track lists are not
 /// called duplicates. An album with no release id, whose tags name neither it
 /// nor any of its tracks, is grouped with nothing. Beyond those exact matches,
-/// albums whose titles are the same and name the same [`versions`], and that
-/// are [`same_music`], are one album under two spellings. A copy is spare only
-/// where the one kept [`holds`] all of it.
+/// albums that share an [`album_name`] and are [`same_music`] are one album
+/// under two spellings. A copy is spare only where the one kept [`holds`] all
+/// of it.
 pub fn duplicates<'a>(cfg: &Config, albums: &'a [Album]) -> Vec<Duplicate<'a>> {
     let key = |a: &Album| -> Option<String> {
         let first = &a.items.first()?.track;
@@ -747,8 +785,7 @@ pub fn duplicates<'a>(cfg: &Config, albums: &'a [Album]) -> Vec<Duplicate<'a>> {
         ))
     };
     // Groups are joined by index: first by the exact key, then pairwise
-    // within albums sharing a title, the versions it names and a track count.
-    // The base title alone leaves out "(Instrumental Version)".
+    // within albums sharing a name and a track count.
     let mut parent: Vec<usize> = (0..albums.len()).collect();
     fn root(parent: &mut [usize], mut i: usize) -> usize {
         while parent[i] != i {
@@ -762,7 +799,7 @@ pub fn duplicates<'a>(cfg: &Config, albums: &'a [Album]) -> Vec<Duplicate<'a>> {
         parent[a] = b;
     }
     let mut exact: HashMap<String, usize> = HashMap::new();
-    let mut titled: HashMap<(String, Vec<usize>, usize), Vec<usize>> = HashMap::new();
+    let mut titled: HashMap<(String, usize), Vec<usize>> = HashMap::new();
     for (i, a) in albums.iter().enumerate() {
         let Some(k) = key(a) else { continue };
         if let Some(&j) = exact.get(&k) {
@@ -772,16 +809,12 @@ pub fn duplicates<'a>(cfg: &Config, albums: &'a [Album]) -> Vec<Duplicate<'a>> {
         }
         let title = a.items[0].track.album.as_deref().unwrap_or("");
         titled
-            .entry((
-                matching::normalise(&matching::base_title(title)),
-                versions(title),
-                a.items.len(),
-            ))
+            .entry((album_name(title), a.items.len()))
             .or_default()
             .push(i);
     }
-    for ((title, ..), members) in &titled {
-        if title.is_empty() {
+    for ((name, _), members) in &titled {
+        if name.is_empty() {
             continue;
         }
         for (n, &i) in members.iter().enumerate() {
@@ -1342,12 +1375,19 @@ replace:
     fn another_version_of_an_album_is_not_a_copy() {
         let vocal = [("Arrakis", 4), ("Dawn", 4)];
         let instrumental = [("Arrakis (Instrumental)", 4), ("Dawn (Instrumental)", 4)];
-        for (album, tracks) in [
-            ("Untrue", instrumental),
-            ("Untrue (Instrumental Version)", vocal),
+        for (one, other, tracks, copies) in [
+            ("Untrue", "Untrue", instrumental, 0),
+            ("Untrue", "Untrue (Instrumental Version)", vocal, 0),
+            (
+                "Untrue (Foo Remix Edition)",
+                "Untrue (Bar Remix Edition)",
+                vocal,
+                0,
+            ),
+            ("Untrue", "Untrue (25th Anniversary Edition)", vocal, 1),
         ] {
             let spare = spares(|lib| {
-                for (dir, album, tracks) in [("x", "Untrue", vocal), ("y", album, tracks)] {
+                for (dir, album, tracks) in [("x", one, vocal), ("y", other, tracks)] {
                     disc(&lib.join(dir), 1, None, &tracks);
                     let named = [("album".into(), Some(album.into()))];
                     for n in 1..=tracks.len() {
@@ -1355,63 +1395,129 @@ replace:
                     }
                 }
             });
-            assert!(spare.is_empty(), "{album}, {tracks:?}: {spare:?}");
+            assert_eq!(spare.len(), copies, "{one} / {other}, {tracks:?}");
         }
+    }
+
+    /// The pairs that `same` judges other than `expected`, either way round.
+    fn misjudged(
+        expected: bool,
+        same: impl Fn(&str, &str) -> bool,
+        pairs: &[(&'static str, &'static str)],
+    ) -> Vec<(&'static str, &'static str)> {
+        let pairs = pairs.iter().copied();
+        pairs
+            .filter(|(a, b)| same(a, b) != expected || same(b, a) != expected)
+            .collect()
+    }
+
+    const NONE: [(&str, &str); 0] = [];
+
+    #[test]
+    fn an_album_name_leaves_out_only_how_it_was_issued() {
+        let same = |a: &str, b: &str| album_name(a) == album_name(b);
+        let one = [
+            ("Untrue", "untrue (Deluxe Edition)"),
+            ("Untrue", "Untrue [2011 Remaster]"),
+            ("Untrue", "Untrue (25th Anniversary Edition) [Vinyl]"),
+            ("Untrue", "Untrue (Collector's Edition)"),
+            ("Untrue (Live)", "Untrue [Live] (Remastered)"),
+            ("The Album", "Album"),
+        ];
+        assert_eq!(misjudged(true, same, &one), NONE);
+        let two = [
+            ("Untrue", "Untrue (Instrumental Version)"),
+            ("Untrue", "Untrue (Censored)"),
+            ("Untrue", "Untrue (Edited)"),
+            ("Untrue", "Untrue (Off Vocal)"),
+            ("Untrue", "Untrue (Piano)"),
+            ("Untrue", "Untrue (En Vivo)"),
+            ("Untrue", "Untrue (Foo's Version)"),
+            ("Untrue", "Untrue (Live) [Deluxe Edition]"),
+            ("Untrue (Foo Remix Edition)", "Untrue (Bar Remix Edition)"),
+            (
+                "Untrue (Live at Wembley Edition)",
+                "Untrue (Live in Paris Edition)",
+            ),
+            ("Untrue (CD 1)", "Untrue (CD 2)"),
+            ("(Deluxe)", "(Expanded)"),
+        ];
+        assert_eq!(misjudged(false, same, &two), NONE);
     }
 
     #[test]
     fn a_title_of_another_version_is_not_close() {
         let close = |a: &str, b: &str| close_titles(&Some(a.into()), &Some(b.into()));
-        let mut wrong = Vec::new();
-        for (a, b) in [
+        let one = [
+            ("Dark Thing", "Dark Ting"),
+            ("Dark Thing VIP", "Dark Thing (V.I.P.)"),
+            ("Til da Mornin", "Til Da Morning"),
+            ("Live Forever", "Live Forevr"),
+            ("Don\u{2019}t Stop", "Dont Stop!"),
+            ("Song (Instrumental)", "Song [instrumental]"),
+            ("Song (Foo Remix)", "Song - Foo Remix"),
+            ("Song (Foo Bar's Remix)", "Song (Foo Bars Remix)"),
+            ("(The) Song", "The Song"),
+            ("Song", "Song (feat. Foo)"),
+            ("Song", "Song (feat. Clean Bandit)"),
+            ("Song", "Song \u{ff08}feat. Foo\u{ff09}"),
+            ("Song", "Song ft. Jay-Z"),
+            ("Song ft. Foo (Dub)", "Song (Dub) [feat. Foo]"),
+        ];
+        assert_eq!(misjudged(true, close, &one), NONE);
+        let two = [
             ("Song", "Song (Instrumental)"),
-            ("Song", "Song (Dub)"),
             ("Song", "Song [Live]"),
-            ("Song", "Song (Acapella)"),
             ("Song", "Song (Foo Remix)"),
-            ("Song", "Song (Karaoke)"),
             ("Song", "Song (Sped Up)"),
+            ("Song", "Song (Off Vocal)"),
+            ("Song", "Song (Censored)"),
+            ("Song", "Song (Piano)"),
+            ("Song", "Song (En Vivo)"),
+            ("Live", "Live (Live)"),
+            ("Short Story", "Short Story (Short)"),
             (
                 "Something Quite Long to Say",
-                "Something Quite Long to Say Live",
+                "Something Quite Long to Say Edited",
             ),
             (
                 "Something Quite Long to Say",
                 "Something Quite Long to Say - Dub",
             ),
-            ("Song of Love", "Song of Love (Live)"),
-            ("Live", "Live (Live)"),
             ("Song (Clean)", "Song (Explicit)"),
-            ("Song (Foo Remix)", "Song (Bar Remix)"),
-            ("Something Long - Foo Remix", "Something Long - Bar Remix"),
             ("Song (Live at Wembley)", "Song (Live in Paris)"),
+            // Remixers, however they are set off.
+            ("Song (Mark Remix)", "Song (Park Remix)"),
+            ("Song (Marc Remix)", "Song (Marcs Remix)"),
+            ("Song Mark Remix", "Song Park Remix"),
+            ("Song - Foo Remix", "Song - Bar Remix"),
+            ("Song -Foo Remix", "Song -Bar Remix"),
+            ("Song / Foo Remix", "Song / Bar Remix"),
+            ("Song: Foo Remix", "Song: Bar Remix"),
+            (
+                "Song \u{ff08}Foo Remix\u{ff09}",
+                "Song \u{ff08}Bar Remix\u{ff09}",
+            ),
+            // Numbers.
+            ("Song 1", "Song 2"),
+            ("Song Take 1", "Song Take 2"),
             ("Song (Take 1)", "Song (Take 2)"),
-            ("Mama Cappuccino", "Mama Cappuccino (A Cappella)"),
-        ] {
-            if close(a, b) || close(b, a) {
-                wrong.push(format!("close: {a} / {b}"));
-            }
+            ("Song, Pt. 1", "Song, Pt. 2"),
+            ("Chapter 1", "Chapter 11"),
+            ("Variation XII", "Variation XIII"),
+            // A version beside the guests.
+            ("Song", "Song (feat. Foo, Sped Up)"),
+            ("Song", "Song (feat. Foo - Live)"),
+            ("Song (feat. Foo)", "Song (feat. Foo Remix)"),
+            ("Song (feat. Foo)", "Song (feat. Foo) [Instrumental]"),
+        ];
+        assert_eq!(misjudged(false, close, &two), NONE);
+        for title in (one.iter().chain(&two)).flat_map(|(a, b)| [*a, *b]) {
+            assert!(close(title, &title.to_uppercase()), "{title}");
         }
-        for (a, b) in [
-            ("Dark Thing", "Dark Ting"),
-            ("Dark Thing VIP", "Dark Thing (V.I.P.)"),
-            ("Til da Mornin", "Til Da Morning"),
-            ("Nite Moves", "Night Moves"),
-            ("Rock 'n' Roll", "Rock and Roll"),
-            ("Don\u{2019}t Stop", "Dont Stop!"),
-            ("Song (Instrumental)", "Song [instrumental]"),
-            ("Song (Acapella)", "Song (A Cappella)"),
-            ("Song (Foo Remix)", "Song - Foo Rmx"),
-            ("Song (Foo Bar's Remix)", "Song (Foo Bars Remix)"),
-            ("Live Forever", "Live Forevr"),
-            ("Song", "Song (feat. Foo)"),
-            ("Song ft. Foo (Dub)", "Song (Dub) [feat. Foo]"),
-        ] {
-            if !close(a, b) || !close(b, a) {
-                wrong.push(format!("not close: {a} / {b}"));
-            }
+        for title in ["(The) Caf\u{e9}", "[The] Song", "!!!", "\u{591c}"] {
+            assert!(close(title, &title.to_uppercase()), "{title}");
         }
-        assert!(wrong.is_empty(), "{wrong:#?}");
     }
 
     #[test]
