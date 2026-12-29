@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.6
+
+### Fixed
+
+- **`duplicates` tells versions of a song apart.** An instrumental, dub, live or remixed edition with the same track lengths and no MusicBrainz ids was called a copy of the original, and `--bin` moved one of them out of the library. Titles now have to name the same version, and to agree on what they say in brackets or after a dash, guests aside: "Song (2011 Remaster)" is no longer taken for "Song" either.
+- **`duplicates` no longer needs to know a version's name to keep it.** Track titles are compared word by word, so "Song (Piano)" or "Song (Bar Remix)" is never taken for "Song" or "Song (Foo Remix)", whatever the word; only a guest credit that names no version, or one letter left out of a longer word before any bracket, may differ. Two editions of an album are compared only when the brackets after its name are about packaging, as "(Deluxe Edition)" is and "(Bar Remix Edition)" is not. Copies whose titles differ by more, such as "Rock 'n' Roll" and "Rock and Roll", are left in place.
+- **`duplicates` no longer calls two artists' albums copies of each other.** Two singles of one title and length, or two albums whose tracks shared their titles and lengths, were copies whoever they were by, and `--bin` moved one of them out of the library. Without a MusicBrainz recording id in common, each track now has to name an artist the other also names: "Burial" and "Burial & Four Tet" still match, "Queen" and "Queen Latifah" do not, and "Various Artists" or a missing artist matches nothing.
+- **`duplicates` no longer takes words of a title for a guest credit.** "6 Ft. Deep" passed for "6" and "No Small Feat Indeed" for "No Small Feat". "Feat", "ft" and "featuring" now start a credit only in a bracket, or with a full stop and not after a number. "Foo (The-Bar)" is no longer taken for "Foo (Bar)" either.
+
 ## 0.18.5
 
 ### Fixed
