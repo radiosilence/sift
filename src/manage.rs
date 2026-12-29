@@ -583,13 +583,10 @@ fn stated(tag: &Option<String>) -> Option<&str> {
 
 /// `text` in words, "V.I.P." and "Don't" each being one.
 fn words(text: &str) -> Vec<String> {
-    let whole = text.replace(['.', '\'', '\u{2019}'], "");
-    // One at a time, since a leading "the" is dropped from a longer text.
-    let plain = whole.split_whitespace().map(matching::normalise);
-    plain
-        .flat_map(|w| w.split(' ').map(String::from).collect::<Vec<_>>())
-        .filter(|w| !w.is_empty())
-        .collect()
+    let text = text.replace(['.', '\'', '\u{2019}'], "");
+    // After another word, since a "the" that comes first is dropped.
+    let plain = matching::normalise(&format!("a {text}"));
+    plain.split(' ').skip(1).map(String::from).collect()
 }
 
 /// A track title as [`close_titles`] compares it.
@@ -603,14 +600,35 @@ struct Title {
 
 impl Title {
     fn read(title: &str) -> Self {
-        // To the next break, since a version may follow the names. A hyphen
-        // within a name is none.
-        static GUESTS: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-            regex::Regex::new(r"(?i)\b(?:feat|ft|featuring)\b((?:[\w\s.'\u{2019}&]|\b-\b)*)")
-                .expect("static regex")
+        // The names run to the next break, since a version may follow them. A
+        // hyphen within a name is none.
+        static CREDIT: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+            regex::Regex::new(
+                r"(?ix) (?<bracket> [(\[\u{ff08}] \s* )? \b (?:feat|ft|featuring) \b (?<stop> \. )?
+                (?<names> [\s'\u{2019}]* \w (?: [\w\s.'\u{2019}&] | \b-\b )* )",
+            )
+            .expect("static regex")
         });
-        let guests = GUESTS.captures_iter(title).flat_map(|c| words(&c[1]));
-        let song = GUESTS.replace_all(title, " ");
+        // "One Ft." is no length, but "Number One ft. Foo" is common.
+        const NUMBERS: &[&str] = &[
+            "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "hundred",
+            "thousand",
+        ];
+        let mut guests = Vec::new();
+        let song = CREDIT.replace_all(title, |c: &regex::Captures| {
+            // Unmarked, it may be a word of the title: "No Small Feat", "6 Ft.".
+            let before = words(&title[..c.get(0).map_or(0, |m| m.start())]);
+            let after_number = before.last().is_some_and(|w| {
+                w.ends_with(|c: char| c.is_ascii_digit()) || NUMBERS.contains(&w.as_str())
+            });
+            let is_credit =
+                c.name("bracket").is_some() || c.name("stop").is_some() && !after_number;
+            if !is_credit {
+                return c[0].to_string();
+            }
+            guests.extend(words(&c["names"]));
+            " ".to_string()
+        });
         let is_break = |c: char| {
             let mark = unicode_normalization::char::is_combining_mark(c);
             !(c.is_alphanumeric() || c.is_whitespace() || mark || ".'\u{2019}".contains(c))
@@ -620,7 +638,7 @@ impl Title {
         Self {
             main: main.len(),
             words: main.into_iter().chain(words(rest)).collect(),
-            guests: guests.collect(),
+            guests,
         }
     }
 }
@@ -1530,6 +1548,7 @@ replace:
             ("Song", "Song (feat. Foo)"),
             ("Song", "Song (feat. Clean Bandit)"),
             ("Song", "Song \u{ff08}feat. Foo\u{ff09}"),
+            ("Song", "Song (feat Foo)"),
             ("Song", "Song ft. Jay-Z"),
             ("Song ft. Foo (Dub)", "Song (Dub) [feat. Foo]"),
         ];
@@ -1567,6 +1586,12 @@ replace:
                 "Song \u{ff08}Foo Remix\u{ff09}",
                 "Song \u{ff08}Bar Remix\u{ff09}",
             ),
+            ("Song (The-Foo)", "Song (Foo)"),
+            // Words that look like a guest credit.
+            ("6", "6 Ft. Deep"),
+            ("Six", "Six Ft. Under"),
+            ("No Small", "No Small Feat."),
+            ("No Small Feat", "No Small Feat Indeed"),
             // Numbers.
             ("Song 1", "Song 2"),
             ("Song Take 1", "Song Take 2"),
