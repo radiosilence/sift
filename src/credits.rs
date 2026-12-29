@@ -176,6 +176,13 @@ pub fn split(credit: &str, known: &Known, dir: &Path) -> Option<Vec<String>> {
     best
 }
 
+/// The names `credit` may hold, split at every separator, whether or not it
+/// joins two artists.
+pub(crate) fn names(credit: &str) -> impl Iterator<Item = &str> {
+    let parts = pieces(credit).into_iter().map(|part| tidy(&credit[part]));
+    parts.filter(|name| !name.is_empty())
+}
+
 /// A part as a name: trimmed of whitespace and control characters (a stray
 /// NUL from a flattened list), without a bracket the split left unbalanced
 /// ("B)" of "A (feat. B)").

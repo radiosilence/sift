@@ -778,14 +778,42 @@ fn album_name(title: &str) -> String {
     matching::normalise(name)
 }
 
+/// Who a track is by, for telling two copies: its album artist, or its own
+/// where there is none or it is "Various Artists", which names nobody.
+fn artist(track: &meta::Track) -> Option<&str> {
+    let is_named =
+        |a: &&str| matching::normalise(crate::musicbrainz::various(a)) != "various artists";
+    (stated(&track.album_artist).filter(is_named)).or_else(|| stated(&track.artist))
+}
+
+/// Whether two credits may name one artist: the same words, or every name in
+/// one also in the other, as "Burial" is in "Burial & Four Tet". Whole names,
+/// since "Queen" is not "Queen Latifah".
+fn same_artist(a: &str, b: &str) -> bool {
+    let names = |credit| -> Vec<String> {
+        let names = crate::credits::names(credit).map(matching::normalise);
+        names.filter(|n| !n.is_empty()).collect()
+    };
+    let within = |a: &[String], b: &[String]| !a.is_empty() && a.iter().all(|n| b.contains(n));
+    let (some, others) = (names(a), names(b));
+    a.eq_ignore_ascii_case(b)
+        || !some.is_empty() && words(a) == words(b)
+        || within(&some, &others)
+        || within(&others, &some)
+}
+
 /// Whether two files hold one recording: the same MusicBrainz recording id
-/// where both have one, a close title otherwise, and the same length either
-/// way. A length that could not be read matches nothing.
+/// where both have one, a close title by the [`same_artist`] otherwise, and
+/// the same length either way. A length that could not be read matches
+/// nothing, and nor does a file that names no artist.
 fn same_recording(a: &Item, b: &Item) -> bool {
     let (a, b) = (&a.track, &b.track);
     let same_name = match (&a.mb_recording_id, &b.mb_recording_id) {
         (Some(a), Some(b)) => a == b,
-        _ => close_titles(&a.title, &b.title),
+        _ => {
+            let by = artist(a).zip(artist(b));
+            close_titles(&a.title, &b.title) && by.is_some_and(|(a, b)| same_artist(a, b))
+        }
     };
     same_name
         && !a.duration.is_zero()
@@ -1623,6 +1651,89 @@ replace:
         };
         assert_eq!(with(12), ["other"]);
         assert!(with(5).is_empty(), "both are like one track of the kept");
+    }
+
+    #[test]
+    fn copies_name_an_artist_in_common() {
+        // Each side is an album artist and a track artist, "" for no tag.
+        let copies = |a: (&str, &str), b: (&str, &str), album: &str, recording: Option<&str>| {
+            let spare = spares(|lib| {
+                for (dir, album, by) in [("x", "Stay", a), ("y", album, b)] {
+                    std::fs::create_dir_all(lib.join(dir)).unwrap();
+                    let path = lib.join(dir).join("1.wav");
+                    crate::library::tests::wav(&path, 44_100 * 4);
+                    let tags = Tags {
+                        title: "Stay".into(),
+                        album: album.into(),
+                        album_artist: by.0.into(),
+                        artist: by.1.into(),
+                        mb_recording_id: recording.map(String::from),
+                        ..Default::default()
+                    };
+                    meta::write(&path, &tags, None, false).unwrap();
+                    for (field, value) in [("albumartist", by.0), ("artist", by.1)] {
+                        if value.is_empty() {
+                            meta::set(&path, &[(field.into(), None)]).unwrap();
+                        }
+                    }
+                }
+            });
+            spare.len() == 1
+        };
+        let mut wrong = Vec::new();
+        // Under one title, albums with equal artists share the exact key.
+        for album in ["Stay", "Stay (Deluxe Edition)"] {
+            for (a, b, expected) in [
+                (("Foo", "Foo"), ("Bar", "Bar"), false),
+                (("DJ Foo", ""), ("DJ Bar", ""), false),
+                (("", "Foo"), ("", "Bar"), false),
+                (("", ""), ("", ""), false),
+                (("Foo", "Foo"), ("", ""), false),
+                (("Foo", "Foo"), ("", "Foo"), true),
+                (("Burial", "Burial"), ("Burial & Four Tet", ""), true),
+                (
+                    ("Various Artists", "Foo"),
+                    ("Various Artists", "Bar"),
+                    false,
+                ),
+                (("Various Artists", ""), ("Various Artists", ""), false),
+                (("Various Artists", "Foo"), ("VA", "Foo"), true),
+            ] {
+                if copies(a, b, album, None) != expected {
+                    wrong.push(format!("{a:?} / {b:?}, {album}: not {expected}"));
+                }
+                if !copies(a, b, album, Some("recording")) {
+                    wrong.push(format!("{a:?} / {b:?}, {album}: one recording"));
+                }
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:#?}");
+    }
+
+    #[test]
+    fn an_artist_is_told_by_whole_names() {
+        let one = [
+            ("Beyonc\u{e9}", "BEYONCE"),
+            ("Jay-Z", "Jay Z"),
+            ("The Foos", "Foos, The"),
+            ("Burial", "Burial & Four Tet"),
+            ("Burial & Four Tet", "Four Tet, Burial"),
+            ("Foo feat. Bar", "Foo"),
+            ("Foo", "Foo and the Bars"),
+            ("Earth, Wind & Fire", "Earth Wind and Fire"),
+            ("!!!", "!!!"),
+        ];
+        assert_eq!(misjudged(true, same_artist, &one), NONE);
+        let two = [
+            ("Foo", "Bar"),
+            ("DJ Foo", "DJ Bar"),
+            ("Queen", "Queen Latifah"),
+            ("The The", "The Foos"),
+            ("Foo & Bar", "Foo & Baz"),
+            ("Malcolm X", "Malcolm"),
+            ("!!!", "???"),
+        ];
+        assert_eq!(misjudged(false, same_artist, &two), NONE);
     }
 
     #[tokio::test]
