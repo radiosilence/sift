@@ -299,12 +299,13 @@ instead of disambiguated.
   `duplicates --bin` check every destination before any file moves and leave
   an album alone rather than move part of it. Duplicates are moved to a bin,
   not deleted, and an album is one only when the copy kept has each of its
-  tracks, by MusicBrainz recording id or title and by length: a real copy left
-  in place costs less than music binned by mistake. Discs of one album filed
-  in separate folders join when their tags name one album and artist and no
-  disc is in both; a cover whose name is taken is kept as
-  `cover (disc 2).jpg`. Joining, and changing an album, disc or track number
-  with `modify`, fills in disc and track totals that are absent or too low.
+  tracks, by MusicBrainz recording id or title and by length, a dub or a live
+  take being another track than the original: a real copy left in place costs
+  less than music binned by mistake. Discs of one album filed in separate
+  folders join when their tags name one album and artist and no disc is in
+  both; a cover whose name is taken is kept as `cover (disc 2).jpg`. Joining,
+  and changing an album, disc or track number with `modify`, fills in disc and
+  track totals that are absent or too low.
 
 Many of these came from koan, where each was a bug first.
 
