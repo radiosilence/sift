@@ -5,7 +5,7 @@
 //! an album whose plan collides with anything, the same guarantees import
 //! gives. Albums are the unit: half an album moved is worse than none.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use crate::config::Config;
@@ -573,17 +573,6 @@ fn why(keep: (bool, usize, u32, u8, bool), other: (bool, usize, u32, u8, bool)) 
     }
 }
 
-/// Whether `album` has the recording `item` is: by MusicBrainz recording id
-/// when both have one, by a close title otherwise.
-fn contains(album: &Album, item: &Item) -> bool {
-    album.items.iter().any(
-        |k| match (&k.track.mb_recording_id, &item.track.mb_recording_id) {
-            (Some(a), Some(b)) => a == b,
-            _ => close_titles(&k.track.title, &item.track.title),
-        },
-    )
-}
-
 /// How far apart two track titles may be and still name one recording:
 /// "Dark Thing" and "Dark Ting", "VIP" and "V.I.P".
 const TITLE_DISTANCE: f64 = 0.3;
@@ -591,9 +580,32 @@ const TITLE_DISTANCE: f64 = 0.3;
 /// How far apart two copies of one track may be in length.
 const LENGTH_SLACK: std::time::Duration = std::time::Duration::from_secs(3);
 
+/// What a tag says, or `None` where it is absent or blank.
+fn stated(tag: &Option<String>) -> Option<&str> {
+    tag.as_deref().map(str::trim).filter(|t| !t.is_empty())
+}
+
+/// Whether two titles name one recording. A missing title names none.
 fn close_titles(a: &Option<String>, b: &Option<String>) -> bool {
-    let (a, b) = (a.as_deref().unwrap_or(""), b.as_deref().unwrap_or(""));
-    a.trim().eq_ignore_ascii_case(b.trim()) || matching::string_distance(a, b) <= TITLE_DISTANCE
+    let (Some(a), Some(b)) = (stated(a), stated(b)) else {
+        return false;
+    };
+    a.eq_ignore_ascii_case(b) || matching::string_distance(a, b) <= TITLE_DISTANCE
+}
+
+/// Whether two files hold one recording: the same MusicBrainz recording id
+/// where both have one, a close title otherwise, and the same length either
+/// way. A length that could not be read matches nothing.
+fn same_recording(a: &Item, b: &Item) -> bool {
+    let (a, b) = (&a.track, &b.track);
+    let same_name = match (&a.mb_recording_id, &b.mb_recording_id) {
+        (Some(a), Some(b)) => a == b,
+        _ => close_titles(&a.title, &b.title),
+    };
+    same_name
+        && !a.duration.is_zero()
+        && !b.duration.is_zero()
+        && a.duration.abs_diff(b.duration) <= LENGTH_SLACK
 }
 
 fn in_order(a: &Album) -> Vec<&Item> {
@@ -602,42 +614,55 @@ fn in_order(a: &Album) -> Vec<&Item> {
     items
 }
 
+/// Whether `keep` has every recording `other` has, so that nothing is lost
+/// with `other`. Each is matched to one of its own: two tracks called
+/// "Untitled" need two in `keep`. Albums with no disc in common are two parts
+/// of a release, however alike their tracks look.
+fn holds(keep: &Album, other: &Album) -> bool {
+    let discs =
+        |a: &Album| -> HashSet<u32> { a.items.iter().map(|i| i.track.disc.unwrap_or(1)).collect() };
+    if discs(keep).is_disjoint(&discs(other)) {
+        return false;
+    }
+    let mut unmatched = in_order(keep);
+    in_order(other).into_iter().all(|item| {
+        let found = unmatched.iter().position(|k| same_recording(k, item));
+        found.map(|i| unmatched.remove(i)).is_some()
+    })
+}
+
 /// The same music tagged differently: the same album title and number of
-/// tracks, each track the same length and closely titled, in order. What
-/// pairs two copies whose album artist is spelled differently, or whose
-/// track titles are, which the exact key cannot.
+/// tracks, each the [`same_recording`], in order. What pairs two copies whose
+/// album artist is spelled differently, or whose track titles are, which the
+/// exact key cannot.
 fn same_music(a: &Album, b: &Album) -> bool {
     let (a, b) = (in_order(a), in_order(b));
-    a.len() == b.len()
-        && a.iter().zip(&b).all(|(x, y)| {
-            x.track.duration.abs_diff(y.track.duration) <= LENGTH_SLACK
-                && close_titles(&x.track.title, &y.track.title)
-        })
+    a.len() == b.len() && a.iter().zip(&b).all(|(x, y)| same_recording(x, y))
 }
 
 /// Albums that are the same release. With MusicBrainz ids, the same release
 /// id; without, the same album artist, album and track titles, compared
 /// case-insensitively, so two editions with different track lists are not
-/// called duplicates. Beyond those exact matches, albums with the same title
-/// that are [`same_music`] are one album under two spellings.
+/// called duplicates. An album with no release id, whose tags name neither it
+/// nor any of its tracks, is grouped with nothing. Beyond those exact matches,
+/// albums with the same title that are [`same_music`] are one album under two
+/// spellings. A copy is spare only where the one kept [`holds`] all of it.
 pub fn duplicates<'a>(cfg: &Config, albums: &'a [Album]) -> Vec<Duplicate<'a>> {
     let key = |a: &Album| -> Option<String> {
-        let first: &Item = a.items.first()?;
-        if let Some(id) = &first.track.mb_album_id {
+        let first = &a.items.first()?.track;
+        if let Some(id) = &first.mb_album_id {
             return Some(format!("mb:{id}"));
         }
-        let norm = |s: &Option<String>| s.as_deref().unwrap_or("").trim().to_lowercase();
+        let mut names = a.items.iter().map(|i| &i.track.title).chain([&first.album]);
+        if names.all(|name| stated(name).is_none()) {
+            return None;
+        }
+        let norm = |s: &Option<String>| stated(s).unwrap_or("").to_lowercase();
         let titles: Vec<String> = a.items.iter().map(|i| norm(&i.track.title)).collect();
         Some(format!(
             "tags:{}\u{1f}{}\u{1f}{}",
-            norm(
-                &first
-                    .track
-                    .album_artist
-                    .clone()
-                    .or(first.track.artist.clone())
-            ),
-            norm(&first.track.album),
+            norm(&first.album_artist.clone().or(first.artist.clone())),
+            norm(&first.album),
             titles.join("\u{1f}")
         ))
     };
@@ -700,13 +725,12 @@ pub fn duplicates<'a>(cfg: &Config, albums: &'a [Album]) -> Vec<Duplicate<'a>> {
             let mut g: Vec<_> = g.into_iter().map(|a| (rank(cfg, a), a)).collect();
             g.sort_by_key(|(r, _)| std::cmp::Reverse(*r));
             let (k, keep) = g[0];
-            // A copy is spare only if the kept one has every track it has.
             // One release in several directories (a folder per disc) is an
             // album in pieces, which `move` puts back together; binning a
             // piece would lose music.
             let others: Vec<_> = g[1..]
                 .iter()
-                .filter(|(_, a)| a.items.iter().all(|i| contains(keep, i)))
+                .filter(|(_, a)| holds(keep, a))
                 .map(|&(r, a)| {
                     let reason = match why(k, r) {
                         "identical copy" if key(a) != key(keep) => {
@@ -1154,6 +1178,111 @@ replace:
         lib.update(&lib_root).unwrap();
         let albums = lib.albums(&Query::default()).unwrap();
         duplicates(&cfg, &albums).len()
+    }
+
+    /// `dir` as one disc of an album by "A": silent files, each a title and a
+    /// length in seconds. A file whose title is empty has no title tag.
+    fn disc(dir: &Path, disc: u32, release: Option<&str>, tracks: &[(&str, u32)]) {
+        std::fs::create_dir_all(dir).unwrap();
+        for (n, (title, seconds)) in (1..).zip(tracks) {
+            let path = dir.join(format!("{n}.wav"));
+            crate::library::tests::wav(&path, 44_100 * seconds);
+            let tags = Tags {
+                title: title.to_string(),
+                artist: "A".into(),
+                album: "B".into(),
+                album_artist: "A".into(),
+                track: n,
+                disc,
+                mb_album_id: release.map(String::from),
+                ..Default::default()
+            };
+            meta::write(&path, &tags, None, false).unwrap();
+            if title.is_empty() {
+                meta::set(&path, &[("title".into(), None)]).unwrap();
+            }
+        }
+    }
+
+    /// The folders found to be spare in the library that `fill` makes.
+    fn spares(fill: impl Fn(&Path)) -> Vec<String> {
+        let root = tempfile::tempdir().unwrap();
+        let cfg = config(root.path());
+        let lib_root = root.path().join("lib");
+        fill(&lib_root);
+        let mut lib = Library::in_memory().unwrap();
+        lib.update(&lib_root).unwrap();
+        let albums = lib.albums(&Query::default()).unwrap();
+        assert!(albums.len() > 1, "the fixture is indexed");
+        let dupes = duplicates(&cfg, &albums);
+        let others = dupes.iter().flat_map(|d| &d.others);
+        others
+            .map(|(a, _)| a.dir.file_name().unwrap().to_string_lossy().into_owned())
+            .collect()
+    }
+
+    #[test]
+    fn albums_without_tags_are_not_copies_of_each_other() {
+        for seconds in [2, 8] {
+            let spare = spares(|lib| {
+                for (album, seconds) in [("One Thing", 2), ("Another Thing", seconds)] {
+                    std::fs::create_dir_all(lib.join(album)).unwrap();
+                    let path = lib.join(album).join("a.wav");
+                    crate::library::tests::wav(&path, 44_100 * seconds);
+                }
+            });
+            assert!(spare.is_empty(), "2 s and {seconds} s: {spare:?}");
+        }
+    }
+
+    #[test]
+    fn a_disc_is_not_a_copy_of_another_disc() {
+        let untitled = [("", 2), ("", 2)];
+        let numbered = [("Track 1", 2), ("Track 2", 2)];
+        let longer = [("Track 1", 8), ("Track 2", 8)];
+        for release in [None, Some("release")] {
+            for (what, numbers, first, second) in [
+                ("no titles", (1, 2), untitled, untitled),
+                ("no titles or disc numbers", (0, 0), untitled, untitled),
+                ("titles and lengths alike", (1, 2), numbered, numbered),
+                ("titles alike, no disc numbers", (0, 0), numbered, longer),
+            ] {
+                let spare = spares(|lib| {
+                    disc(&lib.join("CD1"), numbers.0, release, &first);
+                    disc(&lib.join("CD2"), numbers.1, release, &second);
+                });
+                assert!(spare.is_empty(), "{what}, {release:?}: {spare:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn copies_have_tracks_of_the_same_length() {
+        for release in [None, Some("release")] {
+            let with = |seconds| {
+                spares(|lib| {
+                    disc(&lib.join("x"), 1, release, &[("One", 4), ("Two", 4)]);
+                    disc(&lib.join("y"), 1, release, &[("One", 4), ("Two", seconds)]);
+                })
+            };
+            assert_eq!(with(4).len(), 1, "{release:?}");
+            assert_eq!(with(6).len(), 1, "{release:?}: within the slack");
+            assert!(with(9).is_empty(), "{release:?}");
+        }
+    }
+
+    #[test]
+    fn each_track_of_a_copy_is_matched_to_one_of_its_own() {
+        let kept = [("Untitled", 4), ("Untitled", 12), ("Other", 4)];
+        let with = |seconds| {
+            spares(|lib| {
+                disc(&lib.join("kept"), 1, Some("release"), &kept);
+                let tracks = [("Untitled", 4), ("Untitled", seconds)];
+                disc(&lib.join("other"), 1, Some("release"), &tracks);
+            })
+        };
+        assert_eq!(with(12), ["other"]);
+        assert!(with(5).is_empty(), "both are like one track of the kept");
     }
 
     #[tokio::test]
