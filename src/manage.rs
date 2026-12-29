@@ -796,12 +796,13 @@ fn album_name(title: &str) -> String {
     matching::normalise(name)
 }
 
-/// Who a track is by, for telling two copies: its album artist, or its own
-/// where there is none or it is "Various Artists", which names nobody.
+/// Who a track is by, for telling two copies: its album artist, or else its
+/// own. "Various Artists" names nobody.
 fn artist(track: &meta::Track) -> Option<&str> {
     let is_named =
         |a: &&str| matching::normalise(crate::musicbrainz::various(a)) != "various artists";
-    (stated(&track.album_artist).filter(is_named)).or_else(|| stated(&track.artist))
+    let credits = [&track.album_artist, &track.artist];
+    credits.into_iter().filter_map(stated).find(is_named)
 }
 
 /// Whether two credits may name one artist: the same words, or every name in
@@ -1722,6 +1723,7 @@ replace:
                     false,
                 ),
                 (("Various Artists", ""), ("Various Artists", ""), false),
+                (("Various", "VA"), ("Various", "VA"), false),
                 (("Various Artists", "Foo"), ("VA", "Foo"), true),
             ] {
                 if copies(a, b, album, None) != expected {
