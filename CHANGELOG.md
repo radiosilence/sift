@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.18.5
+
+### Fixed
+
+- **`duplicates` no longer takes unrelated music for a copy.** Untagged albums with the same number of tracks were called identical, as were two discs of an album whose tracks have no titles, and `--bin` moved one of them out of the library. A copy now needs a title or MusicBrainz recording id on every track, the same lengths to within 3 seconds, and a disc in common with the album kept. A real copy that falls short of that is no longer reported.
+
+### Internal
+
+- **Cargo dependencies updated.** `tokio`.
+
 ## 0.18.4
 
 ### Internal
