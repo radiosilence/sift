@@ -23,7 +23,6 @@ required-features = ["tagger"]
 [features]
 default = ["tagger"]
 tagger = [
-    "dep:mimalloc",
     "dep:anyhow",
     "dep:bytes",
     "dep:clap",
@@ -48,6 +47,9 @@ tagger = [
     "dep:tracing-subscriber",
     "dep:unicode-normalization",
 ]
+# The allocator the released binaries are built with. Only `main.rs` uses it,
+# and no other feature may turn it on: cargo allows one version of the native
+# library per build, so a library that brought it would fix its callers' version.
 mimalloc = ["dep:mimalloc"]
 
 [dependencies]
@@ -76,7 +78,7 @@ tracing = { version = "0.1.44", optional = true }
 # Only the binary installs a subscriber; library callers bring their own.
 tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std", "ansi"], optional = true }
 unicode-normalization = { version = "0.1.26", optional = true }
-mimalloc = { version = "0.1.52", optional = true }
+mimalloc = { version = "3.7.3", optional = true }
 
 [dev-dependencies]
 proptest = "1.12.0"

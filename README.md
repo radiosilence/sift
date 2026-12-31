@@ -19,6 +19,12 @@ and build none of the tagger's dependencies:
 sift = { package = "sift-music", version = "0.18", default-features = false }
 ```
 
+The released binaries allocate with mimalloc, through the `mimalloc` feature.
+It is off by default, since cargo accepts one version of mimalloc's native
+library in a build and a library that required it would hold its callers to
+that version. `cargo install sift-music --features mimalloc` builds the binary
+as released.
+
 ```console
 $ mise use -g github:radiosilence/sift        # or brew install radiosilence/tap/sift,
                                               # or a static binary from the releases

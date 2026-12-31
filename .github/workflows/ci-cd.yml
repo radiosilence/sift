@@ -254,7 +254,7 @@ jobs:
           cache-on-failure: true
       # Offline: the MusicBrainz client is exercised against fixtures, never
       # the live service, which rate-limits and would fail CI for its outages.
-      - run: cargo test --locked
+      - run: cargo test --locked --all-features
 
   lint:
     name: Lint
@@ -275,7 +275,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
           shared-key: lint
           cache-on-failure: true
-      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo clippy --locked --all-targets --all-features -- -D warnings
       - name: Clippy (format only)
         run: cargo clippy --locked --lib --no-default-features -- -D warnings
 
@@ -379,7 +379,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
           shared-key: ${{ matrix.target }}
           cache-on-failure: true
-      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - run: cargo build --release --locked --features mimalloc --target ${{ matrix.target }}
       # Tarred, because an artifact does not keep the executable bit; the
       # tarball is the release's download as it stands.
       - name: Package
@@ -422,12 +422,12 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
           shared-key: apple
           cache-on-failure: true
-      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo clippy --locked --all-targets --all-features -- -D warnings
       - if: ${{ !cancelled() && steps.cache.outcome == 'success' }}
-        run: cargo test --locked
+        run: cargo test --locked --all-features
       - if: ${{ !cancelled() && steps.cache.outcome == 'success' }}
         run: |
-          cargo build --release --locked --target "$TARGET"
+          cargo build --release --locked --features mimalloc --target "$TARGET"
           tar -czf sift-macos-arm64.tar.gz -C "target/$TARGET/release" sift
           mkdir "$RUNNER_TEMP/unpacked"
           tar -xzf sift-macos-arm64.tar.gz -C "$RUNNER_TEMP/unpacked"
@@ -497,7 +497,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: apple-release
-      - run: cargo build --release --locked --target "$TARGET"
+      - run: cargo build --release --locked --features mimalloc --target "$TARGET"
       - name: Sign and notarise
         uses: radiosilence/blit-workflows/macos-notarise@c8a650dfa5a0fbe012c61eab28f615c1983aee18
         with:
