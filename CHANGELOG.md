@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.7
+
+### Changed
+
+- **mimalloc is a feature of its own, now at version 3.** The `tagger` feature required mimalloc 0.1, which only the `sift` binary uses, and cargo accepts one version of its native library in a build, so a program using the library could not move to mimalloc 3. The released binaries still use it; `cargo install sift-music` does with `--features mimalloc`.
+
 ## 0.18.6
 
 ### Fixed
