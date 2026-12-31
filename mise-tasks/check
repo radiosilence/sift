@@ -2,7 +2,7 @@
 #MISE description="What CI checks: format, lint with warnings as errors, tests"
 set -euo pipefail
 cargo fmt --all -- --check
-cargo clippy --all-targets -- -D warnings
+cargo clippy --all-targets --all-features -- -D warnings
 cargo clippy --lib --no-default-features -- -D warnings
-cargo test --locked
+cargo test --locked --all-features
 actionlint
